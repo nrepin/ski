@@ -34,6 +34,6 @@ docs/screenshot.png Скриншот лендинга
 - `assets/css/custom.css` — стили страниц и слайдеров.
 - `assets/js/app.js` — поведение интерфейса, анимации, Swiper, GSAP и ScrollTrigger. Подключается с атрибутом `defer`.
 
-При переносе сохраните пути к ресурсам в `assets/`, чтобы загружались шрифты, изображения и видео.
+При переносе сохраните пути к ресурсам в `assets/`, чтобы загружались шрифты и изображения. Видео этапов загружаются с `https://web-repin.ru/video/`.
 
 https://nrepin.github.io/ski/index.html 
