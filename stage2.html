@@ -25,8 +25,8 @@
             fetchpriority="high"
             href="assets/images/hero/stage2-skier.webp"
         />
-        <link href="assets/css/ski-season.css?v=d938b1d74259" rel="stylesheet" />
-        <script defer src="assets/js/ski-season.js?v=04cdcd4c646c"></script>
+        <link href="assets/css/custom.css?v=a0e33c412b0b" rel="stylesheet" />
+        <script defer src="assets/js/app.js?v=a66d5a371a0a"></script>
     </head>
     <body class="page__body page__body--stage2">
         <a class="skip" href="#about">К содержанию</a>
@@ -375,7 +375,7 @@
                     aria-label="Открыть видео гонки"
                     class="video-cover"
                     data-reveal=""
-                    data-video="assets/video/video.mp4"
+                    data-video="assets/video/video2.mp4"
                 >
                     <img
                         alt="Медали финишёров Ski Factory"
@@ -1252,31 +1252,31 @@
                             </div>
                         </div>
                     </div>
+                    <button
+                        type="button"
+                        class="photos__arrow photos__arrow--prev"
+                        data-photo-step="-1"
+                        aria-label="Предыдущее фото"
+                        hidden
+                    >
+                        <svg class="photos__arrow-icon" aria-hidden="true" preserveAspectRatio="none" width="43" height="268" viewBox="0 0 43 268" fill="none">
+                            <path d="M-0.471455 62.6363V11.4663C-0.471455 5.13362 -5.7385 0 -12.2357 0C-18.733 0 -24 5.13362 -24 11.4663V255.534C-24 261.866 -18.733 267 -12.2357 267C-5.7385 267 -0.471455 261.866 -0.471455 255.534V202.178C-0.471455 187.639 7.77398 174.291 20.9573 167.489C48.9259 153.057 49.6725 114.267 22.2787 98.823L20.2755 97.6936C7.43565 90.4548 -0.471455 77.0937 -0.471455 62.6363Z" fill="white"/>
+                            <path d="M25.0156 154L10.1634 137.745C6.67323 133.926 6.67323 128.074 10.1634 124.255L25.0156 108" stroke-width="4" stroke-linecap="round" stroke-linejoin="round" stroke="currentColor"/>
+                        </svg>
+                    </button>
+                    <button
+                        type="button"
+                        class="photos__arrow photos__arrow--next"
+                        data-photo-step="1"
+                        aria-label="Следующее фото"
+                        hidden
+                    >
+                        <svg class="photos__arrow-icon" aria-hidden="true" preserveAspectRatio="none" width="43" height="268" viewBox="1323 0 43 268" fill="none">
+                            <path d="M1365.85 205.364L1365.85 256.534C1365.85 262.866 1371.12 268 1377.62 268C1384.12 268 1389.38 262.866 1389.38 256.534L1389.38 12.4662C1389.38 6.13361 1384.12 1 1377.62 0.999999C1371.12 0.999998 1365.85 6.1336 1365.85 12.4662L1365.85 65.8217C1365.85 80.3607 1357.61 93.7086 1344.43 100.511C1316.46 114.943 1315.71 153.733 1343.1 169.177L1345.11 170.306C1357.95 177.545 1365.85 190.906 1365.85 205.364Z" fill="white"/>
+                            <path d="M1343 111L1357.85 127.255C1361.34 131.074 1361.34 136.926 1357.85 140.745L1343 157" stroke-width="4" stroke-linecap="round" stroke-linejoin="round" stroke="currentColor"/>
+                        </svg>
+                    </button>
                 </div>
-                <button
-                    type="button"
-                    class="photos__arrow photos__arrow--prev"
-                    data-photo-step="-1"
-                    aria-label="Предыдущее фото"
-                    hidden
-                >
-                    <svg class="photos__arrow-icon" aria-hidden="true" width="43" height="268" viewBox="0 0 43 268" fill="none">
-                        <path d="M-0.471455 62.6363V11.4663C-0.471455 5.13362 -5.7385 0 -12.2357 0C-18.733 0 -24 5.13362 -24 11.4663V255.534C-24 261.866 -18.733 267 -12.2357 267C-5.7385 267 -0.471455 261.866 -0.471455 255.534V202.178C-0.471455 187.639 7.77398 174.291 20.9573 167.489C48.9259 153.057 49.6725 114.267 22.2787 98.823L20.2755 97.6936C7.43565 90.4548 -0.471455 77.0937 -0.471455 62.6363Z" fill="white"/>
-                        <path d="M25.0156 154L10.1634 137.745C6.67323 133.926 6.67323 128.074 10.1634 124.255L25.0156 108" stroke-width="4" stroke-linecap="round" stroke-linejoin="round" stroke="currentColor"/>
-                    </svg>
-                </button>
-                <button
-                    type="button"
-                    class="photos__arrow photos__arrow--next"
-                    data-photo-step="1"
-                    aria-label="Следующее фото"
-                    hidden
-                >
-                    <svg class="photos__arrow-icon" aria-hidden="true" width="43" height="268" viewBox="1323 0 43 268" fill="none">
-                        <path d="M1365.85 205.364L1365.85 256.534C1365.85 262.866 1371.12 268 1377.62 268C1384.12 268 1389.38 262.866 1389.38 256.534L1389.38 12.4662C1389.38 6.13361 1384.12 1 1377.62 0.999999C1371.12 0.999998 1365.85 6.1336 1365.85 12.4662L1365.85 65.8217C1365.85 80.3607 1357.61 93.7086 1344.43 100.511C1316.46 114.943 1315.71 153.733 1343.1 169.177L1345.11 170.306C1357.95 177.545 1365.85 190.906 1365.85 205.364Z" fill="white"/>
-                        <path d="M1343 111L1357.85 127.255C1361.34 131.074 1361.34 136.926 1357.85 140.745L1343 157" stroke-width="4" stroke-linecap="round" stroke-linejoin="round" stroke="currentColor"/>
-                    </svg>
-                </button>
             </section>
             <section class="partners container page__section">
                 <h2 class="partners__title" data-reveal="">Партнёры гонки</h2>
