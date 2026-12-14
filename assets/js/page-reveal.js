@@ -115,7 +115,8 @@ function initPageReveal() {
             const refresh = () => {
                 clearTimeout(refreshTimer);
                 refreshTimer = setTimeout(() => {
-                    if (!context.isReverted) ScrollTrigger.refresh();
+                    // A forced refresh interrupts an active section scroll.
+                    if (!context.isReverted) ScrollTrigger.refresh(true);
                 }, 120);
             };
             const observer = new ResizeObserver(refresh);

@@ -120,7 +120,11 @@ function initHeroStagePicker(slider, stages) {
     const current = drum.querySelector(".hero-stages__current");
     const controls = Array.from(drum.querySelectorAll("[data-hero-stage]"));
     const count = stages.length;
+    const hero = slider.el.closest(".hero");
     const renderControls = (index) => {
+        const relay = stages[index] === 2;
+        hero.classList.toggle("hero--relay", relay);
+        hero.classList.toggle("hero--spring", stages[index] === 3);
         const focused = controls.indexOf(document.activeElement);
         const focusedStage = focused >= 0 ? Number(controls[focused].dataset.heroStage) : null;
         current.querySelector(".hero-stages__digit").textContent = stages[index];
@@ -154,8 +158,14 @@ function initHeroStagePicker(slider, stages) {
         const digit = document.createElement("span");
         digit.className = "hero-stages__reel-digit";
         digit.textContent = stage;
+        digit.dataset.stageNumber = stage;
         reel.append(digit);
     }
+    // While rolling, hit-test the visible digit in the moving reel.
+    reel.addEventListener("click", (event) => {
+        const digit = event.target.closest(".hero-stages__reel-digit");
+        if (digit) slider.slideToLoop(stages.indexOf(Number(digit.dataset.stageNumber)));
+    });
     mask.append(reel);
     drum.append(mask);
 
@@ -332,7 +342,7 @@ let menuNavigation = null;
 const menuMotionPreference = matchMedia("(prefers-reduced-motion: reduce)");
 const menuMotionItems = Array.from(
     menu.querySelectorAll(
-        ".burger-menu__brand, .burger-menu__link, .burger-menu__contacts, .burger-menu__social",
+        ".burger-menu__brand, .burger-menu__link, .burger-menu__home, .burger-menu__contacts, .burger-menu__social",
     ),
 );
 
@@ -396,7 +406,8 @@ function createMenuAnimation() {
         .fromTo(
             items,
             {
-                y: 18,
+                // Moving the bottom row past its padding creates temporary scroll overflow.
+                y: (_, item) => item.closest(".burger-menu__bottom") ? 0 : 18,
                 autoAlpha: 0,
             },
             {
@@ -426,7 +437,7 @@ function setMenuOpen(open, opener = menuToggle) {
         positionBurgerMenu();
         if (!menu.open) {
             menu.showModal();
-            menu.scrollTop = 0;
+            (menu.querySelector(".burger-menu__body") || menu).scrollTop = 0;
             menuAnimation?.kill();
             menuAnimation = animate ? createMenuAnimation() : null;
         }
@@ -514,7 +525,7 @@ menu.addEventListener("click", (event) => {
         const modified = event.ctrlKey || event.metaKey || event.shiftKey || event.altKey;
         if (local && !modified && !link.target) {
             event.preventDefault();
-            menuNavigation = () => {
+            menuNavigation = async () => {
                 const samePage = link.pathname === location.pathname &&
                     (href.startsWith("#") || link.search === location.search);
                 const target = samePage && link.hash &&
@@ -523,11 +534,23 @@ menu.addEventListener("click", (event) => {
                     location.assign(link.href);
                     return;
                 }
-                if (link.hash === "#number-pickup") setAccordionOpen(target, true);
+                if (link.hash === "#number-pickup") {
+                    // Measure the destination after the accordion has expanded.
+                    const disclosure = setAccordionOpen(target, true);
+                    if (disclosure) await Promise.allSettled([disclosure.finished]);
+                    if (menu.open) return;
+                }
                 history.pushState(null, "", link.hash);
-                target.scrollIntoView({
+                const reveal = target.closest("[data-reveal]");
+                const transform = reveal && getComputedStyle(reveal).transform;
+                const revealOffset = transform && transform !== "none"
+                    ? new DOMMatrixReadOnly(transform).m42
+                    : 0;
+                const top = target.getBoundingClientRect().top + scrollY - revealOffset;
+                const inset = desktopViewport.matches ? slidingFooter.offsetHeight + 24 : 24;
+                window.scrollTo({
+                    top: top - inset,
                     behavior: menuMotionPreference.matches ? "instant" : "smooth",
-                    block: "start",
                 });
             };
         }
@@ -651,9 +674,8 @@ document.querySelector("[data-video]")?.addEventListener("click", (event) => {
     const opener = event.currentTarget;
     const title = "Видео лыжной гонки";
     viewer.dataset.mode = "video";
-    viewer
-        .querySelector(".media-dialog__close")
-        .classList.add("media-dialog__close--video");
+    const closeButton = viewer.querySelector(".media-dialog__close");
+    closeButton.classList.add("media-dialog__close--video");
     viewer.setAttribute("aria-label", title);
     const player = document.createElement("div");
     player.className = "video-player";
@@ -680,7 +702,7 @@ document.querySelector("[data-video]")?.addEventListener("click", (event) => {
         status.hidden = false;
     }, { once: true });
 
-    player.append(video, status);
+    player.append(closeButton, video, status);
     viewerContent.replaceChildren(player);
     openViewer(opener);
     video.src = opener.dataset.video;
@@ -883,11 +905,13 @@ function slideToLogicalPhoto(slider, index) {
     slider.slideToLoop(closest);
 }
 
-// The overview remains visible until the visitor selects a distance.
+// Races without a combined map start on the first distance.
 const routeButtons = Array.from(document.querySelectorAll("[data-route]"));
 const routeOverview = document.querySelector("#routes-overview");
+const routeTemplate = routeOverview ?? document.querySelector("#route-panel-0");
 routeButtons.forEach((button, index) => {
-    const panel = routeOverview.cloneNode(true);
+    if (!routeOverview && index === 0) return;
+    const panel = routeTemplate.cloneNode(true);
     panel.id = button.getAttribute("aria-controls");
     panel.setAttribute("role", "tabpanel");
     panel.setAttribute("aria-labelledby", button.id);
@@ -898,14 +922,14 @@ routeButtons.forEach((button, index) => {
         panel.querySelector(".routes__text").textContent = routeDescription.trim();
         panel.querySelector(".stats-icon__em").textContent = `×${routeLaps}`;
         panel.querySelector(".route-stats__emphasis--laps").textContent =
-            `${routeLaps} ${routeLaps === "1" ? "круг" : "круга"}`;
+            `${routeLaps} ${routeLaps === "1" ? "круг" : Number(routeLaps) < 5 ? "круга" : "кругов"}`;
         panel.querySelector(".route-stats__emphasis--turns").textContent = routeTurns;
         panel.querySelector(".route-stats__emphasis--difficulty").textContent = routeDifficulty;
     }
     const image = panel.querySelector(".map-preview__image");
     image.src = routeMap;
     image.alt = `Схема трассы на ${route}`;
-    routeOverview.parentElement.append(panel);
+    routeTemplate.parentElement.append(panel);
 });
 let routeMapAnimation;
 let routeMapVersion = 0;
@@ -931,7 +955,7 @@ async function revealRouteMap(panel) {
 }
 function selectRoute(button, reset = false) {
     if (!reset && button.getAttribute("aria-selected") === "true") return;
-    routeOverview.hidden = !reset;
+    if (routeOverview) routeOverview.hidden = !reset;
     routeButtons.forEach((tab) => {
         const selected = !reset && tab === button;
         tab.setAttribute("aria-selected", String(selected));
@@ -943,7 +967,7 @@ function selectRoute(button, reset = false) {
 }
 routeButtons.forEach((button, index) => {
     button.addEventListener("click", () => {
-        selectRoute(button, button.getAttribute("aria-selected") === "true");
+        selectRoute(button, Boolean(routeOverview) && button.getAttribute("aria-selected") === "true");
     });
     button.addEventListener("keydown", (event) => {
         const offsets = {
@@ -996,6 +1020,7 @@ function setAccordionOpen(details, expanded) {
         animation.cancel();
         accordionAnimations.delete(details);
     };
+    return animation;
 }
 document.querySelectorAll(".information-panel__details").forEach((details) => {
     const trigger = details.querySelector(".information-panel__summary");
@@ -1031,6 +1056,8 @@ function preparePhotoCycle(cycle) {
 function initializePhotoMarquee() {
     const track = photoElement.querySelector(".race-photos__track");
     const cycle = track.firstElementChild;
+    const arrows = photoElement.parentElement.querySelectorAll("[data-photo-step]");
+    const controls = arrows.length ? photoElement.parentElement : photoElement;
     const reducedMotion = matchMedia("(prefers-reduced-motion: reduce)");
     const hoverPointer = matchMedia("(hover: hover)");
     const speed = Number(getComputedStyle(photoElement).getPropertyValue("--marquee-speed"));
@@ -1040,8 +1067,8 @@ function initializePhotoMarquee() {
 
     const updatePlayback = () => {
         if (!motion) return;
-        const hovering = hoverPointer.matches && photoElement.matches(":hover");
-        if (!visible || viewer.open || hovering || photoElement.matches(":focus-within")) {
+        const hovering = hoverPointer.matches && controls.matches(":hover");
+        if (!visible || viewer.open || hovering || controls.matches(":focus-within")) {
             motion.pause();
         } else {
             motion.play();
@@ -1051,8 +1078,12 @@ function initializePhotoMarquee() {
     const updateTrack = () => {
         const cycleWidth = cycle.getBoundingClientRect().width;
         if (!cycleWidth) return;
+        arrows.forEach((arrow) => {
+            arrow.hidden = reducedMotion.matches && cycleWidth <= photoElement.clientWidth;
+        });
         photoElement.classList.toggle("race-photos--animated", !reducedMotion.matches);
         if (reducedMotion.matches) {
+            if (motion) window.gsap?.killTweensOf(motion);
             motion?.cancel();
             motion = null;
             track.querySelectorAll(".race-photos__cycle--copy").forEach((copy) => copy.remove());
@@ -1071,6 +1102,7 @@ function initializePhotoMarquee() {
         }
         if (!motion || width !== cycleWidth) {
             const progress = motion?.effect.getComputedTiming().progress ?? 0;
+            if (motion) window.gsap?.killTweensOf(motion);
             motion?.cancel();
             width = cycleWidth;
             const duration = width / speed * 1000;
@@ -1083,9 +1115,28 @@ function initializePhotoMarquee() {
         updatePlayback();
     };
 
-    photoElement.addEventListener("pointerenter", updatePlayback);
-    photoElement.addEventListener("pointerleave", updatePlayback);
-    photoElement.addEventListener("focusin", (event) => {
+    arrows.forEach((arrow) => arrow.addEventListener("click", () => {
+        const step = Number(arrow.dataset.photoStep);
+        const distance = cycle.getBoundingClientRect().width / galleryPhotos.length;
+        if (!motion) {
+            const max = photoElement.scrollWidth - photoElement.clientWidth;
+            const left = photoElement.scrollLeft;
+            if (step > 0 && left >= max - 1) photoElement.scrollLeft = 0;
+            else if (step < 0 && left <= 1) photoElement.scrollLeft = max;
+            else photoElement.scrollLeft += distance * step;
+            return;
+        }
+
+        // Move along the same repeating timeline so automatic scrolling resumes in place.
+        const period = motion.effect.getTiming().duration;
+        motion.currentTime = period + motion.currentTime % period;
+        const currentTime = motion.currentTime - step * distance / speed * 1000;
+        if (window.gsap) gsap.to(motion, { currentTime, duration: 0.35, overwrite: true });
+        else motion.currentTime = currentTime;
+    }));
+    controls.addEventListener("pointerenter", updatePlayback);
+    controls.addEventListener("pointerleave", updatePlayback);
+    controls.addEventListener("focusin", (event) => {
         const card = event.target.closest(".race-photos__group");
         if (motion && card && event.target.matches(":focus-visible")) {
             const viewport = photoElement.getBoundingClientRect();
@@ -1098,7 +1149,7 @@ function initializePhotoMarquee() {
         }
         updatePlayback();
     });
-    photoElement.addEventListener("focusout", () => queueMicrotask(updatePlayback));
+    controls.addEventListener("focusout", () => queueMicrotask(updatePlayback));
     viewer.addEventListener("close", updatePlayback);
     reducedMotion.addEventListener("change", updateTrack);
     new ResizeObserver(updateTrack).observe(photoElement);
@@ -1111,4 +1162,37 @@ function initializePhotoMarquee() {
     updateTrack();
 }
 
-if (galleryPhotos.length) initializePhotoMarquee();
+function initializePhotoSlider(section) {
+    const track = section.querySelector(".race-photos__track");
+    const cycle = track.firstElementChild;
+    preparePhotoCycle(cycle);
+    if (!window.Swiper || galleryPhotos.length < 2) return;
+
+    const previous = section.querySelector(".photos__arrow--prev");
+    const next = section.querySelector(".photos__arrow--next");
+    const reduced = matchMedia("(prefers-reduced-motion: reduce)");
+    const slider = new Swiper(track, {
+        initialSlide: Math.floor((galleryPhotos.length - 1) / 2),
+        slidesPerView: 1.35,
+        centeredSlides: true,
+        spaceBetween: 10,
+        loop: true,
+        speed: reduced.matches ? 0 : 300,
+        breakpoints: {
+            480: { slidesPerView: 2.2 },
+            768: { slidesPerView: Math.min(3, galleryPhotos.length - 1), centeredSlides: false, spaceBetween: 7 },
+            1100: { slidesPerView: Math.min(4, galleryPhotos.length - 1), centeredSlides: false, spaceBetween: 7 },
+        },
+        navigation: { prevEl: previous, nextEl: next },
+        a11y: { prevSlideMessage: "Предыдущее фото", nextSlideMessage: "Следующее фото" },
+    });
+    reduced.addEventListener("change", () => { slider.params.speed = reduced.matches ? 0 : 300; });
+    previous.hidden = false;
+    next.hidden = false;
+}
+
+if (galleryPhotos.length) {
+    const section = photoElement.closest(".photos--slider");
+    if (section) initializePhotoSlider(section);
+    else initializePhotoMarquee();
+}

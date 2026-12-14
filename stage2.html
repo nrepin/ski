@@ -6,7 +6,7 @@
         <meta charset="utf-8" />
         <meta content="width=device-width,initial-scale=1" name="viewport" />
         <meta
-            content="Большая эстафета — Ski Factory, 13 февраля 2027, Одинцовский парк. Дистанции, программа и информация для участников."
+            content="Большая эстафета — Ski Factory, 14 февраля 2027, Одинцовский парк. Дистанции, программа и информация для участников."
             name="description"
         />
         <link href="assets/images/ski-factory-favicon.svg" rel="icon" />
@@ -25,46 +25,10 @@
             fetchpriority="high"
             href="assets/images/hero/stage2-skier.webp"
         />
-        <script>
-            const skiPage = document.documentElement;
-            skiPage.classList.add("ski-factory-2027", "ski-factory-race");
-            skiPage.removeAttribute("data-ski-page");
-            if (location.protocol === "http:" || location.protocol === "https:") {
-                for (const file of ["TT_Bluescreens_Pro_Extended_Medium.otf", "TT_Bluescreens_Pro_Extended_Bold.otf"]) {
-                    const preload = document.createElement("link");
-                    preload.rel = "preload";
-                    preload.as = "font";
-                    preload.type = "font/otf";
-                    preload.crossOrigin = "anonymous";
-                    preload.href = "assets/fonts/" + file;
-                    document.head.append(preload);
-                }
-            }
-        </script>
-        <link
-            href="assets/vendor/swiper/swiper-bundle.min.css?v=74ca6aae5468"
-            rel="stylesheet"
-        />
-        <link href="assets/css/custom.css?v=82e33f1bc48d" rel="stylesheet" />
-        <script>
-            document.documentElement.classList.add("page--js");
-            Promise.allSettled([
-                document.fonts.load('500 12px "Ski Factory 2027 TT Bluescreens Pro Extended"'),
-                document.fonts.load('700 14px "Ski Factory 2027 TT Bluescreens Pro Extended"'),
-            ]).then(() => {
-                // Failed fonts use the existing fallback without hiding navigation.
-                document.documentElement.classList.add("page--header-ready");
-            });
-            window.addEventListener("load", () => {
-                document.querySelectorAll(".slider-loading").forEach((element) => {
-                    if (!element.hasAttribute("aria-busy")) {
-                        element.dataset.sliderReady = "unavailable";
-                    }
-                });
-            }, { once: true });
-        </script>
+        <link href="assets/css/ski-season.css?v=d938b1d74259" rel="stylesheet" />
+        <script defer src="assets/js/ski-season.js?v=04cdcd4c646c"></script>
     </head>
-    <body class="page__body">
+    <body class="page__body page__body--stage2">
         <a class="skip" href="#about">К содержанию</a>
         <nav class="sliding-footer" aria-label="Быстрая навигация" inert>
             <a class="sliding-footer__brand" href="index.html" aria-label="Уралхим Ski Factory — главная">
@@ -155,7 +119,7 @@
                 </button>
             </div>
         </nav>
-        <header class="hero" id="top">
+        <header class="hero hero--relay" id="top">
             <div class="hero__inner">
                 <nav aria-label="Главная навигация" class="header">
                     <div class="header__actions">
@@ -264,7 +228,9 @@
                             <div class="hero-slider__heading hero-slider__heading--race">
                                 <h1 class="hero-slider__title hero-slider__title--race">
                                     <span class="hero-slider__title-text"
-                                        >Большая эстафета</span
+                                        >Большая эстафета
+                                        <img class="hero-slider__sponsor" src="assets/images/relay/uralchem.svg" alt="Уралхим" />
+                                    </span
                                     >
                                 </h1>
                                 <svg class="hero-slider__wordmark hero-slider__wordmark--race svg-icon" focusable="false" role="img" aria-label="Ski Factory" preserveAspectRatio="none" width="444.331" height="54.7889" viewBox="0 0 444.331 54.7889" fill="none" xmlns="http://www.w3.org/2000/svg">
@@ -327,13 +293,13 @@
                             <div class="hero-slider__bottom hero-slider__bottom--race">
                                 <div class="hero-slider__info hero-slider__info--race">
                                     <strong class="hero-slider__emphasis"
-                                        >13 февраля
+                                        >14 февраля
                                         <span class="hero-slider__year"
                                             >2027</span
                                         ></strong
                                     >
                                     <p class="hero-slider__text hero-slider__text--race">
-                                        Одинцовский парк культуры, спорта и&nbsp;отдыха
+                                        Одинцовский парк<br class="hero-slider__place-break" /> культуры, спорта и&nbsp;отдыха
                                     </p>
                                     <a
                                         class="button cyan hero-slider__link"
@@ -357,11 +323,10 @@
                     Присоединяйтесь к гонке!
                 </h2>
                 <p class="intro__text" data-reveal="">
-                    16 января 2027 года в Одинцовском парке культуры, спорта и
-                    отдыха пройдет традиционная «Лыжная гонка Уралхим Ski
-                    Factory», которая открывает серию гонок от Уралхим Ski
-                    Factory сезона 2027 года. Принять участие смогут все
-                    желающие — дети, любители и профессионалы.
+                    14 февраля 2027 года в Одинцовском парке культуры, спорта и отдыха пройдет традиционная
+                    «Большая эстафета Уралхим Ski Factory», на старт выйдут не только любители лыжных гонок,
+                    но и чемпионы олимпийских игр, чемпионатов мира, члены сборных команд России и СССР по
+                    лыжным гонкам и биатлону. Ждем всех желающих принять участие в нашем спортивном празднике
                 </p>
             </section>
             <section class="organizers container page__section">
@@ -413,9 +378,9 @@
                     data-video="assets/video/video.mp4"
                 >
                     <img
-                        alt="Участники гонки Ski Factory 2026"
+                        alt="Медали финишёров Ski Factory"
                         class="video-cover__image"
-                        src="assets/images/race-video-cover.webp"
+                        src="assets/images/relay/medals.webp"
                     /><span aria-hidden="true" class="video-play"
                         ><svg class="video-play__image svg-icon" aria-hidden="true" focusable="false" width="24" height="27" viewBox="0 0 24 27" fill="none" xmlns="http://www.w3.org/2000/svg">
 <path d="M22.8232 11.5068C24.2521 12.3233 24.2521 14.3837 22.8232 15.2002L3.18219 26.4236C1.76425 27.2338 8.97409e-08 26.21 1.61866e-07 24.5769L1.15322e-06 2.13005C1.22534e-06 0.49694 1.76425 -0.526891 3.18218 0.283356L22.8232 11.5068Z" fill="currentColor"/>
@@ -432,85 +397,87 @@
                     <div aria-label="Дистанции" class="tabs" role="tablist">
                         <button
                             aria-controls="route-panel-0"
-                            aria-selected="false"
+                            aria-selected="true"
                             class="tabs__button tabs__button--compact"
                             data-route="600 м"
                             data-route-map="assets/images/map/600.webp"
+                            data-route-laps="1"
+                            data-route-turns="Мало"
+                            data-route-difficulty="2/10"
+                            data-route-description=""
                             id="route-tab-0"
                             role="tab"
                             tabindex="0"
                         >
-                            600 м</button
-                        ><button
+                            600 м
+                        </button>
+                        <button
                             aria-controls="route-panel-1"
                             aria-selected="false"
                             class="tabs__button"
-                            data-route="2,5 км"
-                            data-route-map="assets/images/map/2km.webp"
+                            data-route="3 км"
+                            data-route-map="assets/images/map/3km.webp"
                             data-route-laps="1"
                             data-route-turns="Умеренно"
                             data-route-difficulty="5/10"
-                            data-route-description="Трасса длиной 2,5 километра — удлинённый, комфортный круг для юных лыжников.
-                                Она проходит по живописным участкам Одинцовского парка с мягкими, плавными подъемами, которые помогают почувствовать ритм скольжения.
-                                Широкое полотно и хорошее освещение делают трассу безопасной и комфортной для первых стартов и тренировок."
+                            data-route-description="Трасса длиной 3 километра — удлинённый, комфортный круг для юных лыжников. Она проходит по живописным участкам Одинцовского парка с мягкими, плавными подъемами, которые помогают почувствовать ритм скольжения. Широкое полотно и хорошее освещение делают трассу безопасной и комфортной для первых стартов и тренировок"
                             id="route-tab-1"
                             role="tab"
                             tabindex="-1"
                         >
-                            2,5 км</button
-                        ><button
+                            3 км
+                        </button>
+                        <button
                             aria-controls="route-panel-2"
                             aria-selected="false"
-                            class="tabs__button tabs__button--last-in-row"
-                            data-route="5 км"
-                            data-route-map="assets/images/map/5km.webp"
+                            class="tabs__button"
+                            data-route="6 км"
+                            data-route-map="assets/images/map/6km.webp"
                             data-route-laps="1"
                             data-route-turns="Интенсивно"
                             data-route-difficulty="5/10"
-                            data-route-description="Трасса длиной 5 километров — динамичный круг для взрослых любителей и спортсменов-новичков.
-                                Здесь сочетаются затяжные спуски для восстановления дыхания и несложные подъёмы, которые добавляют дистанции разнообразия.
-                                Маршрут проходит по основной дистанции знаменитой лыжероллерной трассы Одинцовского парка."
+                            data-route-description="Трасса длиной 6 километров — динамичный круг для взрослых любителей и спортсменов-новичков. Здесь сочетаются затяжные спуски для восстановления дыхания и несложные подъёмы, которые добавляют дистанции разнообразия. Маршрут проходит по основной дистанции знаменитой лыжероллерной трассы Одинцовского парка"
                             id="route-tab-2"
                             role="tab"
                             tabindex="-1"
                         >
-                            5 км</button
-                        ><button
+                            6 км
+                        </button>
+                        <button
                             aria-controls="route-panel-3"
                             aria-selected="false"
-                            class="tabs__button tabs__button--compact"
-                            data-route="10 км"
-                            data-route-map="assets/images/map/10km.webp"
-                            data-route-laps="2"
-                            data-route-turns="Интенсивно"
-                            data-route-difficulty="7/10"
-                            data-route-description="Трасса длиной 10 километров — предназначена для подготовленных лыжниц и тех кто хочет проверить свои силы на серьезной дистанции."
+                            class="tabs__button tabs__button--relay"
+                            data-route="Эстафета 600 м"
+                            data-route-map="assets/images/map/relay-600.webp"
+                            data-route-laps="6"
+                            data-route-turns="Мало"
+                            data-route-difficulty="4/10"
+                            data-route-description="Предлагаем посмотреть Олимпийскую эстафету, в которой принимают участие заслуженные чемпионы-олимпийцы и участники чемпионатов мира, которые выступают совместно с участниками спортивных школ"
                             id="route-tab-3"
                             role="tab"
                             tabindex="-1"
                         >
-                            10 км</button
-                        ><button
+                            Эстафета 600 м
+                        </button>
+                        <button
                             aria-controls="route-panel-4"
                             aria-selected="false"
-                            class="tabs__button"
-                            data-route="20 км"
-                            data-route-map="assets/images/map/20km.webp"
+                            class="tabs__button tabs__button--relay"
+                            data-route="Эстафета 6 км"
+                            data-route-map="assets/images/map/relay-6km.webp"
                             data-route-laps="4"
                             data-route-turns="Интенсивно"
-                            data-route-difficulty="9/10"
-                            data-route-description="Трасса длиной 20 километров — самая протяженная и требовательная дистанция мероприятия для мужчин.
-                                Это многогранный круг для опытных лыжников, где чередуются недолгие равнинные участки, затяжные подъёмы и техничные спуски.
-                                Трасса позволяет в полной мере ощутить рельеф подмосковного парка и проверить свою выносливость, оставаясь при этом безопасной: широкие участки и продуманные зоны поворотов помогают поддерживать темп гонки на всей дистанции."
+                            data-route-difficulty="8/10"
+                            data-route-description="Трасса проходит по живописным и динамичным участкам Одинцовского парка: здесь сочетаются плавные подъёмы, которые задают рабочий ритм, и комфортные спуски для восстановления дыхания. Атмосфера командной борьбы и поддержка товарищей добавляют гонке особый азарт, широкое полотно и продуманный рельеф делают дистанцию доступной для лыжников с разным уровнем подготовки."
                             id="route-tab-4"
                             role="tab"
                             tabindex="-1"
                         >
-                            20 км
+                            Эстафета 6 км
                         </button>
                     </div>
                 </div>
-                <div class="routes__panel" id="routes-overview">
+                <div class="routes__panel" id="route-panel-0" role="tabpanel" aria-labelledby="route-tab-0" tabindex="0">
                     <div class="routes__copy">
                         <p class="routes__text">
                             Трасса длиной 600 метров - это самый легкий и комфортный круг легендарного
@@ -554,10 +521,10 @@
                     </div>
                     <div class="map-preview">
                         <img
-                            alt="Схема трасс Одинцовского парка: 600 метров, 2,5, 5, 10 и 20 километров"
+                            alt="Схема трассы на 600 м"
                             class="map-preview__image"
                             loading="lazy"
-                            src="assets/images/race-tracks-map.webp"
+                            src="assets/images/map/600.webp"
                         />
                     </div>
                 </div>
@@ -566,103 +533,31 @@
                 class="dark-panel container page__section price-panel"
                 id="prices"
             >
-                <svg
-                    aria-hidden="true"
-                    class="price-definitions"
-                    focusable="false"
-                    height="0"
-                    width="0"
-                    >
-                    <defs>
-                        <clippath
-                        class="price-definitions__clippath"
-                        clippathunits="objectBoundingBox"
-                        id="price-panel-clip"
-                        >
-                        <path
-                        d="M583 0C618.018 1.60907e-05 628.524 12.3063 646.033 41.0205C660.041 65.6327 671.714 67 698.562 67H1117C1143.51 67.0002 1165 88.4905 1165 115V793.672C1165 817.973 1145.3 837.672 1121 837.672H698.562C671.714 837.672 660.041 839.04 646.033 863.652C628.524 892.366 618.019 904.672 583 904.672H43.9932C19.6926 904.672 1.04656e-06 884.973 0 860.672V44C0 19.6995 19.6995 4.54861e-06 44 0H583Z"
-                        transform="scale(.0008583690987124464 .0011053734392133281)"
-                        ></path>
-                    </clippath>
-                </defs>
-                </svg>
-                <div aria-hidden="true" class="price-artwork">
-                    <div class="price-decoration-frame">
-                        <div class="price-decoration"></div>
-                    </div>
-                </div>
+                <div aria-hidden="true" class="price-artwork"></div>
                 <div class="price-content">
                     <h2 class="price-content__title" data-reveal="">
                         Дистанции и цены
                     </h2>
                     <div class="price-content__group" id="price-rows">
                         <div class="data-row" data-reveal="">
-                            <span class="data-row__text">Маскарадный заезд</span
-                            ><strong class="data-row__emphasis">600 м</strong
-                            ><span
-                                class="data-row__price data-row__price--free"
-                                data-free=""
-                                >Бесплатно</span
-                            >
+                            <span class="data-row__text">Дети</span>
+                            <strong class="data-row__emphasis">600 м</strong>
+                            <span class="data-row__price">от 1 500 ₽</span>
                         </div>
                         <div class="data-row" data-reveal="">
-                            <span class="data-row__text">Дети</span
-                            ><strong class="data-row__emphasis">600 м</strong
-                            ><span
-                                class="data-row__price"
-                                >от 1 500 ₽</span
-                            >
+                            <span class="data-row__text">Юноши и девушки</span>
+                            <strong class="data-row__emphasis">6 км</strong>
+                            <span class="data-row__price">от 2 000 ₽</span>
                         </div>
                         <div class="data-row" data-reveal="">
-                            <span class="data-row__text">Дети</span
-                            ><strong class="data-row__emphasis">2,5 км</strong
-                            ><span
-                                class="data-row__price"
-                                >от 1 500 ₽</span
-                            >
+                            <span class="data-row__text">Взрослые</span>
+                            <strong class="data-row__emphasis">6 км и эстафеты</strong>
+                            <span class="data-row__price">от 2 500 ₽</span>
                         </div>
                         <div class="data-row" data-reveal="">
-                            <span class="data-row__text">Юноши и девушки</span
-                            ><strong class="data-row__emphasis">5 км</strong
-                            ><span
-                                class="data-row__price"
-                                >от 2 000 ₽</span
-                            >
-                        </div>
-                        <div class="data-row" data-reveal="">
-                            <span class="data-row__text">Мужчины и женщины</span
-                            ><strong class="data-row__emphasis">5 км</strong
-                            ><span
-                                class="data-row__price"
-                                >от 2 500 ₽</span
-                            >
-                        </div>
-                        <div class="data-row" data-reveal="">
-                            <span class="data-row__text">Женщины</span
-                            ><strong class="data-row__emphasis">10 км</strong
-                            ><span
-                                class="data-row__price"
-                                >от 2 500 ₽</span
-                            >
-                        </div>
-                        <div class="data-row" data-reveal="">
-                            <span class="data-row__text">Мужчины</span
-                            ><strong class="data-row__emphasis">20 км</strong
-                            ><span
-                                class="data-row__price"
-                                >от 2 500 ₽</span
-                            >
-                        </div>
-                        <div class="data-row" data-reveal="">
-                            <span class="data-row__text"
-                                >Участники с 1962 г.р. и старше</span
-                            ><strong class="data-row__emphasis"
-                                >5, 10, 20 км</strong
-                            ><span
-                                class="data-row__price data-row__price--free"
-                                data-free=""
-                                >Бесплатно</span
-                            >
+                            <span class="data-row__text">Участники с 1962 г.р. и старше</span>
+                            <strong class="data-row__emphasis">6 км и эстафеты</strong>
+                            <span class="data-row__price data-row__price--free">Бесплатно</span>
                         </div>
                     </div>
                     <ul class="fine" data-reveal="">
@@ -793,7 +688,7 @@
                             id="start-number-content-1"
                         >
                             <p class="information-panel__text information-panel__description">
-                                Получите стартовый номер в пятницу 15 января с 19:00 до 21:00 или в день старта 16 января с 9:00<br class="information-panel__break" />в административном здании Одинцовского парка
+                                Получите стартовый номер в субботу 13 февраля в административном здании Одинцовского парка
                             </p>
                         </div>
                     </details>
@@ -923,17 +818,18 @@
                             >
                         </p>
                         <p class="team-description team-grid__text--content">
-                            Итоги клубного зачёта рассчитываются исходя
-                            из количества участников<br class="team-description__break" />
-                            и преодоленной дистанции: участник, пробежавший основную дистанцию<br class="team-description__break" />
-                            (20&nbsp;км для мужчин или 10&nbsp;км для женщин) приносит клубу
-                            2 балла, участник, пробежавший дистанцию<br class="team-description__break" />
-                            5&nbsp;км
-                            <span class="team-grid__age-note">(возраст 18+) - 1 балл</span>
+                            Итоги клубного зачёта рассчитываются исходя из выступления в эстафетах и гонке спутник (18+):
+                            <span class="team-description__paragraph">
+                                Эстафетная команда (мужская, женская, смешанная) приносит клубу баллы исходя
+                                из итогового места команды (1 место - 60 очков, 2 место - 58 очков, 3 место - 56 и т.д.).
+                            </span>
+                            <span class="team-description__paragraph">
+                                Участник, пробежавший дистанцию спутник 6 км (возраст 18+) - 1 балл.
+                            </span>
                         </p>
                         <a
                             class="button team-grid__link"
-                            href="https://reg.place/events/gonka-uralhim-ski-factory-2027"
+                            href="https://reg.place/clubs"
                             target="_blank"
                             rel="noopener"
                             >Участвовать</a
@@ -941,7 +837,7 @@
                         <p
                             class="team-grid__text team-grid__text--content team-grid__note"
                         >
-                            3 клуба-победителя награждаются памятными кубками
+                            3 клуба-победителя награждаются памятными кубками и денежными сертификатами
                         </p>
                     </article>
                     <article
@@ -967,7 +863,7 @@
                         <p
                             class="team-lead team-lead--corporate team-grid__text--team-lead team-grid__text--content"
                         >
-                            Стоимость участия корпоративной команды: 3500 ₽/чел.
+                            Стоимость участия<span class="team-lead__company"> корпоративной команды</span>: 3500 ₽/чел.
                             на&nbsp;любую&nbsp;дистанцию
                         </p>
                         <p
@@ -977,6 +873,7 @@
                             стартовый пакет участника, лого компании на
                             официальной странице гонки, возможность разместить
                             флаг компании в стартовом городке соревнований
+                            (с 1 января 2026 г. стоимость слотов увеличивается на 500 ₽)
                         </p>
                         <a
                             class="button team-grid__link team-grid__link--corporate"
@@ -989,7 +886,7 @@
                             class="team-grid__text team-grid__text--content team-grid__note team-grid__note--corporate"
                         >
                             Команды победителей и призеры награждаются памятными
-                            кубками и денежными сертификатами
+                            кубками
                         </p>
                     </article>
                 </div>
@@ -1006,78 +903,45 @@
                     class="dark-panel__group schedule__rows"
                     id="schedule-rows"
                 >
-                    <div
-                        class="data-row schedule__row schedule__row--opening"
-                        data-reveal=""
-                    >
-                        <strong
-                            class="data-row__emphasis schedule__value schedule__time"
-                            >10:00</strong
-                        ><span class="data-row__text schedule__description"
-                            >Маскарадный заезд (участвуют все желающие без
-                            стартовых номеров)</span
-                        ><strong
-                            class="data-row__emphasis schedule__value schedule__distance"
-                            >600 м</strong
-                        >
+                    <div class="data-row schedule__row" data-reveal="">
+                        <strong class="data-row__emphasis schedule__value schedule__time">с 10:00</strong>
+                        <span class="data-row__text schedule__description">Детские старты</span>
+                        <strong class="data-row__emphasis schedule__value schedule__distance">600 м</strong>
                     </div>
                     <div class="data-row schedule__row" data-reveal="">
-                        <strong
-                            class="data-row__emphasis schedule__value schedule__time"
-                            >с 10:15</strong
-                        ><span class="data-row__text schedule__description"
-                            >Детские старты</span
-                        ><strong
-                            class="data-row__emphasis schedule__value schedule__distance"
-                            >600 м</strong
-                        >
+                        <strong class="data-row__emphasis schedule__value schedule__time">10:30</strong>
+                        <span class="data-row__text schedule__description">Олимпийская эстафета</span>
+                        <strong class="data-row__emphasis schedule__value schedule__distance">6 этапов × 600 м</strong>
                     </div>
                     <div class="data-row schedule__row" data-reveal="">
-                        <strong
-                            class="data-row__emphasis schedule__value schedule__time"
-                            >с 10:55</strong
-                        ><span class="data-row__text schedule__description"
-                            >Детские старты</span
-                        ><strong
-                            class="data-row__emphasis schedule__value schedule__distance"
-                            >2,5 км</strong
-                        >
+                        <strong class="data-row__emphasis schedule__value schedule__time">с 11:00</strong>
+                        <span class="data-row__text schedule__description">Детские старты</span>
+                        <strong class="data-row__emphasis schedule__value schedule__distance">3 км</strong>
                     </div>
                     <div class="data-row schedule__row" data-reveal="">
-                        <strong
-                            class="data-row__emphasis schedule__value schedule__time"
-                            >с 11:15</strong
-                        ><span class="data-row__text schedule__description"
-                            >Старты юношей и девушек</span
-                        ><strong
-                            class="data-row__emphasis schedule__value schedule__distance"
-                            >5 км</strong
-                        >
+                        <strong class="data-row__emphasis schedule__value schedule__time">11:20</strong>
+                        <span class="data-row__text schedule__description">Юноши и девушки</span>
+                        <strong class="data-row__emphasis schedule__value schedule__distance">6 км</strong>
                     </div>
                     <div class="data-row schedule__row" data-reveal="">
-                        <strong
-                            class="data-row__emphasis schedule__value schedule__time"
-                            >с 11:25</strong
-                        ><span class="data-row__text schedule__description"
-                            >Взрослые старты</span
-                        ><strong
-                            class="data-row__emphasis schedule__value schedule__distance"
-                            >5 км</strong
-                        >
+                        <strong class="data-row__emphasis schedule__value schedule__time">с 11:30</strong>
+                        <span class="data-row__text schedule__description">Мужчины и женщины</span>
+                        <strong class="data-row__emphasis schedule__value schedule__distance">6 км</strong>
                     </div>
-                    <div
-                        class="data-row schedule__row schedule__row--closing"
-                        data-reveal=""
-                    >
-                        <strong
-                            class="data-row__emphasis schedule__value schedule__time"
-                            >с 12:25</strong
-                        ><span class="data-row__text schedule__description"
-                            >Взрослые старты</span
-                        ><strong
-                            class="data-row__emphasis schedule__value schedule__distance"
-                            >10, 20 км</strong
-                        >
+                    <div class="data-row schedule__row" data-reveal="">
+                        <strong class="data-row__emphasis schedule__value schedule__time">12:00</strong>
+                        <span class="data-row__text schedule__description">Смешанная эстафета</span>
+                        <strong class="data-row__emphasis schedule__value schedule__distance">4 этапа × 6 км</strong>
+                    </div>
+                    <div class="data-row schedule__row" data-reveal="">
+                        <strong class="data-row__emphasis schedule__value schedule__time">14:00</strong>
+                        <span class="data-row__text schedule__description">Мужская эстафета</span>
+                        <strong class="data-row__emphasis schedule__value schedule__distance">4 этапа × 6 км</strong>
+                    </div>
+                    <div class="data-row schedule__row schedule__row--closing" data-reveal="">
+                        <strong class="data-row__emphasis schedule__value schedule__time">14:10</strong>
+                        <span class="data-row__text schedule__description">Женская эстафета</span>
+                        <strong class="data-row__emphasis schedule__value schedule__distance">4 этапа × 6 км</strong>
                     </div>
                 </div>
             </section>
@@ -1118,7 +982,7 @@
                     >Как добраться</a
                 >
                 <div class="transport">
-                    <article class="transport__article" data-reveal="">
+                    <article class="transport__article transport__article--auto" data-reveal="">
                         <h3 class="transport__subtitle">Авто</h3>
                         <p class="transport__text">
                             Самый короткий и быстрый путь — платная автодорога
@@ -1150,7 +1014,7 @@
                     </article>
                 </div>
             </section>
-            <section class="photos page__section">
+            <section class="photos photos--slider container page__section">
                 <h2 class="photos__title" data-reveal="">
                     Фотографии с Гонки Уралхим<br class="photos__break" />
                     Ski Factory 2026
@@ -1159,22 +1023,22 @@
                     aria-label="Фотографии с гонки"
                     class="race-photos"
                 >
-                    <div class="race-photos__track">
-                        <div class="race-photos__cycle">
-                            <div class="race-photos__group slider-loading">
+                    <div class="race-photos__track swiper">
+                        <div class="race-photos__cycle swiper-wrapper">
+                            <div class="race-photos__group swiper-slide slider-loading">
                                 <div class="slider-loading__skeleton" aria-hidden="true"></div>
                                 <button
                                     aria-label="Увеличить фотографию 1"
                                     class="race-photos__button slider-loading__content"
-                                    data-image="assets/images/originals/race-2026-gallery-01.webp"
+                                    data-image="assets/images/relay/photo-1.webp"
                                     data-photo-index="0"
                                 >
                                     <img
-                                        alt="Участники гонки Ski Factory 2026 — фото 1"
+                                        alt="Команда на финише с флагом"
                                         class="race-photos__image"
                                         decoding="async"
                                         loading="lazy"
-                                        src="assets/images/originals/race-2026-gallery-01-thumb.webp"
+                                        src="assets/images/relay/preview-1.webp"
                                     /><span
                                         aria-hidden="true"
                                         class="race-photos__zoom"
@@ -1186,20 +1050,20 @@
                                         </svg></span>
                                 </button>
                             </div>
-                            <div class="race-photos__group slider-loading">
+                            <div class="race-photos__group swiper-slide slider-loading">
                                 <div class="slider-loading__skeleton" aria-hidden="true"></div>
                                 <button
                                     aria-label="Увеличить фотографию 2"
                                     class="race-photos__button slider-loading__content"
-                                    data-image="assets/images/originals/race-2026-gallery-02.webp"
+                                    data-image="assets/images/relay/photo-2.webp"
                                     data-photo-index="1"
                                 >
                                     <img
-                                        alt="Участники гонки Ski Factory 2026 — фото 2"
+                                        alt="Награждение команды"
                                         class="race-photos__image"
                                         decoding="async"
                                         loading="lazy"
-                                        src="assets/images/originals/race-2026-gallery-02-thumb.webp"
+                                        src="assets/images/relay/preview-2.webp"
                                     /><span
                                         aria-hidden="true"
                                         class="race-photos__zoom"
@@ -1211,20 +1075,20 @@
                                         </svg></span>
                                 </button>
                             </div>
-                            <div class="race-photos__group slider-loading">
+                            <div class="race-photos__group swiper-slide slider-loading">
                                 <div class="slider-loading__skeleton" aria-hidden="true"></div>
                                 <button
                                     aria-label="Увеличить фотографию 3"
                                     class="race-photos__button slider-loading__content"
-                                    data-image="assets/images/originals/race-2026-gallery-03.webp"
+                                    data-image="assets/images/relay/photo-3.webp"
                                     data-photo-index="2"
                                 >
                                     <img
-                                        alt="Участники гонки Ski Factory 2026 — фото 3"
+                                        alt="Лыжник с номером 74 на трассе"
                                         class="race-photos__image"
                                         decoding="async"
                                         loading="lazy"
-                                        src="assets/images/originals/race-2026-gallery-03-thumb.webp"
+                                        src="assets/images/relay/preview-3.webp"
                                     /><span
                                         aria-hidden="true"
                                         class="race-photos__zoom"
@@ -1236,20 +1100,20 @@
                                         </svg></span>
                                 </button>
                             </div>
-                            <div class="race-photos__group slider-loading">
+                            <div class="race-photos__group swiper-slide slider-loading">
                                 <div class="slider-loading__skeleton" aria-hidden="true"></div>
                                 <button
                                     aria-label="Увеличить фотографию 4"
                                     class="race-photos__button slider-loading__content"
-                                    data-image="assets/images/originals/race-2026-gallery-04.webp"
+                                    data-image="assets/images/relay/photo-4.webp"
                                     data-photo-index="3"
                                 >
                                     <img
-                                        alt="Участники гонки Ski Factory 2026 — фото 4"
+                                        alt="Лыжники на лесном участке гонки"
                                         class="race-photos__image"
                                         decoding="async"
                                         loading="lazy"
-                                        src="assets/images/originals/race-2026-gallery-04-thumb.webp"
+                                        src="assets/images/relay/preview-4.webp"
                                     /><span
                                         aria-hidden="true"
                                         class="race-photos__zoom"
@@ -1261,20 +1125,20 @@
                                         </svg></span>
                                 </button>
                             </div>
-                            <div class="race-photos__group slider-loading">
+                            <div class="race-photos__group swiper-slide slider-loading">
                                 <div class="slider-loading__skeleton" aria-hidden="true"></div>
                                 <button
                                     aria-label="Увеличить фотографию 5"
                                     class="race-photos__button slider-loading__content"
-                                    data-image="assets/images/originals/race-2026-gallery-05.webp"
+                                    data-image="assets/images/relay/photo-5.webp"
                                     data-photo-index="4"
                                 >
                                     <img
-                                        alt="Участники гонки Ski Factory 2026 — фото 5"
+                                        alt="Участники эстафеты на дистанции"
                                         class="race-photos__image"
                                         decoding="async"
                                         loading="lazy"
-                                        src="assets/images/originals/race-2026-gallery-05-thumb.webp"
+                                        src="assets/images/relay/preview-5.webp"
                                     /><span
                                         aria-hidden="true"
                                         class="race-photos__zoom"
@@ -1286,20 +1150,20 @@
                                         </svg></span>
                                 </button>
                             </div>
-                            <div class="race-photos__group slider-loading">
+                            <div class="race-photos__group swiper-slide slider-loading">
                                 <div class="slider-loading__skeleton" aria-hidden="true"></div>
                                 <button
                                     aria-label="Увеличить фотографию 6"
                                     class="race-photos__button slider-loading__content"
-                                    data-image="assets/images/originals/race-2026-gallery-06.webp"
+                                    data-image="assets/images/relay/photo-6.webp"
                                     data-photo-index="5"
                                 >
                                     <img
-                                        alt="Участники гонки Ski Factory 2026 — фото 6"
+                                        alt="Награды и призы гонки"
                                         class="race-photos__image"
                                         decoding="async"
                                         loading="lazy"
-                                        src="assets/images/originals/race-2026-gallery-06-thumb.webp"
+                                        src="assets/images/relay/preview-6.webp"
                                     /><span
                                         aria-hidden="true"
                                         class="race-photos__zoom"
@@ -1311,20 +1175,20 @@
                                         </svg></span>
                                 </button>
                             </div>
-                            <div class="race-photos__group slider-loading">
+                            <div class="race-photos__group swiper-slide slider-loading">
                                 <div class="slider-loading__skeleton" aria-hidden="true"></div>
                                 <button
                                     aria-label="Увеличить фотографию 7"
                                     class="race-photos__button slider-loading__content"
-                                    data-image="assets/images/originals/race-2026-gallery-07.webp"
+                                    data-image="assets/images/relay/photo-7.webp"
                                     data-photo-index="6"
                                 >
                                     <img
-                                        alt="Участники гонки Ski Factory 2026 — фото 7"
+                                        alt="Лыжник перед зрителями на трассе"
                                         class="race-photos__image"
                                         decoding="async"
                                         loading="lazy"
-                                        src="assets/images/originals/race-2026-gallery-07-thumb.webp"
+                                        src="assets/images/relay/preview-7.webp"
                                     /><span
                                         aria-hidden="true"
                                         class="race-photos__zoom"
@@ -1336,20 +1200,20 @@
                                         </svg></span>
                                 </button>
                             </div>
-                            <div class="race-photos__group slider-loading">
+                            <div class="race-photos__group swiper-slide slider-loading">
                                 <div class="slider-loading__skeleton" aria-hidden="true"></div>
                                 <button
                                     aria-label="Увеличить фотографию 8"
                                     class="race-photos__button slider-loading__content"
-                                    data-image="assets/images/originals/race-2026-gallery-08.webp"
+                                    data-image="assets/images/relay/photo-8.webp"
                                     data-photo-index="7"
                                 >
                                     <img
-                                        alt="Участники гонки Ski Factory 2026 — фото 8"
+                                        alt="Финиш участников с поднятыми руками"
                                         class="race-photos__image"
                                         decoding="async"
                                         loading="lazy"
-                                        src="assets/images/originals/race-2026-gallery-08-thumb.webp"
+                                        src="assets/images/relay/preview-8.webp"
                                     /><span
                                         aria-hidden="true"
                                         class="race-photos__zoom"
@@ -1361,45 +1225,20 @@
                                         </svg></span>
                                 </button>
                             </div>
-                            <div class="race-photos__group slider-loading">
+                            <div class="race-photos__group swiper-slide slider-loading">
                                 <div class="slider-loading__skeleton" aria-hidden="true"></div>
                                 <button
                                     aria-label="Увеличить фотографию 9"
                                     class="race-photos__button slider-loading__content"
-                                    data-image="assets/images/originals/race-2026-gallery-09.webp"
+                                    data-image="assets/images/relay/photo-9.webp"
                                     data-photo-index="8"
                                 >
                                     <img
-                                        alt="Участники гонки Ski Factory 2026 — фото 9"
+                                        alt="Лыжники на подъёме в лесу"
                                         class="race-photos__image"
                                         decoding="async"
                                         loading="lazy"
-                                        src="assets/images/originals/race-2026-gallery-09-thumb.webp"
-                                    /><span
-                                        aria-hidden="true"
-                                        class="race-photos__zoom"
-                                        ><svg class="race-photos__zoom-icon svg-icon" focusable="false" aria-hidden="true" preserveAspectRatio="none" width="34.3487" height="34.3487" viewBox="0 0 34.3487 34.3487" fill="none" xmlns="http://www.w3.org/2000/svg">
-                                            <g>
-                                                <path class="svg-icon__shape svg-icon__shape--stroke" d="M31.4872 17.1733C31.4872 25.0776 25.0795 31.4853 17.1753 31.4853C9.27097 31.4853 2.86328 25.0776 2.86328 17.1733C2.86328 9.26901 9.27097 2.86133 17.1753 2.86133C25.0795 2.86133 31.4872 9.26901 31.4872 17.1733Z" stroke-width="1.39252" stroke="currentColor"/>
-                                                <path class="svg-icon__shape svg-icon__shape--stroke" d="M21.1374 13.2056L12.875 21.468M21.1374 18.3696C21.1522 17.3396 21.8606 13.9288 21.1374 13.2056C20.4143 12.4824 17.0034 13.1909 15.9734 13.2056" stroke-width="1.39252" stroke-linecap="round" stroke-linejoin="round" stroke="currentColor"/>
-                                            </g>
-                                        </svg></span>
-                                </button>
-                            </div>
-                            <div class="race-photos__group slider-loading">
-                                <div class="slider-loading__skeleton" aria-hidden="true"></div>
-                                <button
-                                    aria-label="Увеличить фотографию 10"
-                                    class="race-photos__button slider-loading__content"
-                                    data-image="assets/images/originals/race-2026-gallery-10.webp"
-                                    data-photo-index="9"
-                                >
-                                    <img
-                                        alt="Участники гонки Ski Factory 2026 — фото 10"
-                                        class="race-photos__image"
-                                        decoding="async"
-                                        loading="lazy"
-                                        src="assets/images/originals/race-2026-gallery-10-thumb.webp"
+                                        src="assets/images/relay/preview-9.webp"
                                     /><span
                                         aria-hidden="true"
                                         class="race-photos__zoom"
@@ -1414,16 +1253,54 @@
                         </div>
                     </div>
                 </div>
+                <button
+                    type="button"
+                    class="photos__arrow photos__arrow--prev"
+                    data-photo-step="-1"
+                    aria-label="Предыдущее фото"
+                    hidden
+                >
+                    <svg class="photos__arrow-icon" aria-hidden="true" width="43" height="268" viewBox="0 0 43 268" fill="none">
+                        <path d="M-0.471455 62.6363V11.4663C-0.471455 5.13362 -5.7385 0 -12.2357 0C-18.733 0 -24 5.13362 -24 11.4663V255.534C-24 261.866 -18.733 267 -12.2357 267C-5.7385 267 -0.471455 261.866 -0.471455 255.534V202.178C-0.471455 187.639 7.77398 174.291 20.9573 167.489C48.9259 153.057 49.6725 114.267 22.2787 98.823L20.2755 97.6936C7.43565 90.4548 -0.471455 77.0937 -0.471455 62.6363Z" fill="white"/>
+                        <path d="M25.0156 154L10.1634 137.745C6.67323 133.926 6.67323 128.074 10.1634 124.255L25.0156 108" stroke-width="4" stroke-linecap="round" stroke-linejoin="round" stroke="currentColor"/>
+                    </svg>
+                </button>
+                <button
+                    type="button"
+                    class="photos__arrow photos__arrow--next"
+                    data-photo-step="1"
+                    aria-label="Следующее фото"
+                    hidden
+                >
+                    <svg class="photos__arrow-icon" aria-hidden="true" width="43" height="268" viewBox="1323 0 43 268" fill="none">
+                        <path d="M1365.85 205.364L1365.85 256.534C1365.85 262.866 1371.12 268 1377.62 268C1384.12 268 1389.38 262.866 1389.38 256.534L1389.38 12.4662C1389.38 6.13361 1384.12 1 1377.62 0.999999C1371.12 0.999998 1365.85 6.1336 1365.85 12.4662L1365.85 65.8217C1365.85 80.3607 1357.61 93.7086 1344.43 100.511C1316.46 114.943 1315.71 153.733 1343.1 169.177L1345.11 170.306C1357.95 177.545 1365.85 190.906 1365.85 205.364Z" fill="white"/>
+                        <path d="M1343 111L1357.85 127.255C1361.34 131.074 1361.34 136.926 1357.85 140.745L1343 157" stroke-width="4" stroke-linecap="round" stroke-linejoin="round" stroke="currentColor"/>
+                    </svg>
+                </button>
             </section>
             <section class="partners container page__section">
                 <h2 class="partners__title" data-reveal="">Партнёры гонки</h2>
-                <div
-                    aria-hidden="true"
-                    class="partner-banner"
-                    data-reveal=""
-                ></div>
                 <div class="partner-grid">
-                    <a class="partner-card partner-card--link" href="https://park-1.ru/parks/?id=3018" target="_blank" rel="noopener" data-reveal="">
+                    <a
+                        class="partner-card partner-card--link partner-card--symbol"
+                        href="https://bivium.ru/"
+                        target="_blank"
+                        rel="noopener"
+                        data-reveal=""
+                    >
+                        <picture class="partner-symbol partner-card__logo">
+                            <source
+                                media="(width < 500px)"
+                                srcset="assets/images/figwright/bivium-logo-mobile.webp"
+                            />
+                            <img
+                                alt="БИВИУМ"
+                                class="partner-symbol__image"
+                                src="assets/images/originals/partner-symbol.webp"
+                            />
+                        </picture>
+                    </a>
+                    <a class="partner-card partner-card--link partner-card--park" href="https://park-1.ru/parks/?id=3018" target="_blank" rel="noopener" data-reveal="">
                         <svg class="partner-park partner-card__logo svg-icon" focusable="false" role="img" aria-label="Одинцовский парк культуры, спорта и отдыха" preserveAspectRatio="none" width="222.844" height="67.797" viewBox="0 0 222.844 67.797" fill="none" xmlns="http://www.w3.org/2000/svg">
                             <g>
                                 <path class="svg-icon__shape svg-icon__shape--fill" d="M1.78513 29.2168C1.85548 29.213 1.92169 29.2054 1.9879 29.1902V29.2016C2.15343 29.1863 2.31896 29.1787 2.48449 29.1787C2.6376 29.1787 2.79072 29.1863 2.94383 29.1978C4.206 29.3007 5.36884 29.8343 6.22546 30.6957C7.04897 31.5227 7.51246 32.5899 7.5497 33.7066C7.56211 33.8477 7.56625 34.0497 7.55798 34.305C7.5497 34.3508 7.54142 34.3927 7.54142 34.4384C7.54142 34.446 7.54142 34.4537 7.54142 34.4613C7.54142 34.5032 7.54142 34.5451 7.54142 34.5832C7.57453 35.2121 8.12078 35.7152 8.79945 35.7533V35.7648C8.79945 35.7648 8.84083 35.761 8.86566 35.7572C8.89877 35.7572 8.93601 35.7572 8.97326 35.7572C9.04774 35.7533 9.11809 35.7419 9.18844 35.7267C9.31259 35.719 9.4326 35.7152 9.55675 35.7152C9.61055 35.7152 9.66848 35.7152 9.72228 35.7152C10.4051 35.7343 11.0631 35.8791 11.6797 36.1421C12.2756 36.3936 12.8011 36.7481 13.2522 37.1864C13.6991 37.6285 14.0467 38.1354 14.2826 38.6995C14.5061 39.2331 14.6178 39.7934 14.6178 40.3651C14.6178 40.4413 14.622 40.5252 14.6178 40.6128C14.6178 40.6243 14.6137 40.6357 14.6095 40.6471C14.6054 40.6814 14.6013 40.7119 14.5971 40.7462C14.593 40.8072 14.5971 40.872 14.5971 40.933C14.6551 41.5428 15.1889 42.0269 15.8593 42.065C15.9131 42.065 15.9669 42.065 16.0248 42.065C16.0455 42.065 16.0662 42.065 16.0869 42.0612C16.1366 42.0573 16.1821 42.0497 16.2317 42.0383C16.3062 42.0383 16.3807 42.0345 16.4593 42.0345C16.72 42.0345 16.9849 42.0535 17.2456 42.0916C18.4622 42.267 19.5672 42.8463 20.3534 43.7191C22.1039 45.6629 21.0321 47.3399 21.2266 49.5734C21.3839 51.38 22.8198 52.2375 24.231 52.2566H24.2434H24.2558C25.6711 52.2375 27.107 51.38 27.2602 49.5734C27.4547 47.3399 26.3828 45.6591 28.1333 43.7191C28.9196 42.8463 30.0245 42.267 31.2411 42.0916C31.5019 42.0535 31.7667 42.0345 32.0274 42.0345C32.1019 42.0345 32.1764 42.0345 32.2509 42.0383C32.2964 42.0497 32.3461 42.0573 32.3957 42.0612C32.4164 42.0612 32.4371 42.0612 32.4578 42.065C32.5116 42.065 32.5695 42.065 32.6233 42.065C33.2896 42.0307 33.8276 41.5466 33.8855 40.933C33.8896 40.872 33.8938 40.811 33.8855 40.7462C33.8855 40.7119 33.8772 40.6814 33.8731 40.6471C33.8731 40.6357 33.8731 40.6243 33.8689 40.6128C33.8689 40.5252 33.8689 40.4413 33.8689 40.3651C33.8689 39.7934 33.9807 39.2331 34.2041 38.6995C34.44 38.1354 34.7876 37.6285 35.2346 37.1864C35.6815 36.7443 36.2112 36.3936 36.8071 36.1421C37.4237 35.8791 38.0817 35.7343 38.7645 35.7152C38.8183 35.7152 38.8762 35.7152 38.93 35.7152C39.0541 35.7152 39.1742 35.719 39.2983 35.7267C39.3687 35.7419 39.439 35.7533 39.5135 35.7572C39.5507 35.7572 39.5838 35.7572 39.617 35.7572C39.6376 35.7572 39.6625 35.761 39.6832 35.7648V35.7533C40.3618 35.7152 40.9039 35.2121 40.9412 34.5832C40.9412 34.5413 40.9412 34.5032 40.9412 34.4613C40.9412 34.4537 40.9412 34.446 40.9412 34.4384C40.9412 34.3927 40.9329 34.3469 40.9246 34.305C40.9122 34.0497 40.9205 33.8477 40.9288 33.7066C40.9619 32.5899 41.4295 31.5265 42.253 30.6957C43.1055 29.8343 44.2725 29.3045 45.5346 29.1978C45.6878 29.1863 45.8409 29.1787 45.994 29.1787C46.1595 29.1787 46.3292 29.1863 46.4947 29.2016V29.1902C46.5609 29.2054 46.6271 29.213 46.6975 29.2168C47.5003 29.2626 48.1624 28.6604 48.1252 27.921C48.1252 27.9134 48.1252 27.9057 48.1252 27.9019C48.1252 27.8676 48.1169 27.8295 48.1128 27.7952C48.1045 27.7571 48.1004 27.719 48.0879 27.6847C48.0672 27.5627 48.0466 27.4407 48.0259 27.3188C47.7734 25.8514 47.4093 24.4031 46.9251 22.9853V23.0157C46.7471 22.4783 46.1926 22.0934 45.5429 22.1315C45.3898 22.1391 45.2491 22.1734 45.1125 22.223C45.0712 22.2382 45.0298 22.2573 44.9884 22.2763C44.9594 22.2916 44.9305 22.3068 44.9015 22.3259C44.4504 22.5317 43.9538 22.6727 43.4324 22.7337C43.3041 22.7489 43.18 22.7528 43.0558 22.7528C42.3854 22.7528 41.7647 22.5698 41.0902 22.5698C41.0819 22.5698 41.0695 22.5698 41.0612 22.5698C39.6997 22.5812 38.5617 23.5417 38.4624 24.7652C38.3424 26.2325 38.7024 27.3493 37.6099 28.6337C37.014 29.335 36.1491 29.8762 35.2097 30.0973C34.9449 30.1582 34.68 30.1811 34.411 30.1811C33.7034 30.1811 32.9916 30.0172 32.2757 30.0096C31.6053 30.002 30.9349 30.2116 30.3969 30.5737C30.1321 30.7528 29.8962 30.9701 29.7183 31.2216C29.3707 31.7133 29.4079 32.2888 29.3914 32.8529C29.4741 35.7915 27.2395 37.9182 24.2475 37.9411H24.2351H24.2227C21.2307 37.9182 18.9961 35.7915 19.0788 32.8529C19.0623 32.2926 19.0995 31.7133 18.7519 31.2216C18.574 30.9701 18.3381 30.749 18.0733 30.5737C17.5353 30.2116 16.8649 30.002 16.1945 30.0096C15.4827 30.0172 14.7668 30.1811 14.0592 30.1811C13.7943 30.1811 13.5253 30.1582 13.2605 30.0973C12.3211 29.88 11.4562 29.335 10.8603 28.6337C9.7678 27.3493 10.1278 26.2325 10.0078 24.7652C9.9085 23.5417 8.77048 22.5812 7.409 22.5698C7.40072 22.5698 7.38831 22.5698 7.38831 22.5698C6.7055 22.5698 6.08476 22.7528 5.41436 22.7528C5.29022 22.7528 5.16607 22.7451 5.03779 22.7337C4.51223 22.6727 4.01978 22.5317 3.56871 22.3259C3.53974 22.3106 3.51077 22.2916 3.48181 22.2763C3.44042 22.2573 3.39904 22.2382 3.35766 22.223C3.22523 22.1696 3.0804 22.1391 2.92728 22.1315C2.28171 22.0934 1.72305 22.4783 1.55338 23.0157V22.9853C1.06507 24.4031 0.700905 25.8514 0.448472 27.3188C0.427781 27.4407 0.40709 27.5627 0.386399 27.6847C0.378122 27.7228 0.369846 27.7571 0.361569 27.7952C0.357431 27.8295 0.353293 27.8638 0.349155 27.9019C0.349155 27.9095 0.349155 27.9172 0.349155 27.921C0.31191 28.6566 0.974029 29.2626 1.77685 29.2168H1.78513Z" fill="#37742F"/>
@@ -1473,29 +1350,20 @@
                             </g>
                         </svg>
                     </a>
-                    <div
-                        aria-hidden="true"
-                        class="partner-card partner-empty partner-card--reserved"
-                        data-reveal=""
-                    ></div>
                     <a
-                        class="partner-card partner-card--link partner-card--symbol"
-                        href="https://bivium.ru/"
+                        class="partner-card partner-card--link partner-card--radio"
+                        href="https://silver.ru/"
                         target="_blank"
                         rel="noopener"
                         data-reveal=""
                     >
-                        <picture class="partner-symbol partner-card__logo">
-                            <source
-                                media="(width < 500px)"
-                                srcset="assets/images/figwright/bivium-logo-mobile.webp"
-                            />
-                            <img
-                                alt="БИВИУМ"
-                                class="partner-symbol__image"
-                                src="assets/images/originals/partner-symbol.webp"
-                            />
-                        </picture>
+                        <img
+                            class="partner-radio partner-card__logo"
+                            src="assets/images/relay/radio.webp"
+                            alt="Серебряный Дождь 100.1 FM"
+                            width="186"
+                            height="123"
+                        />
                     </a>
                     <a
                         class="partner-card partner-card--link partner-card--sport"
@@ -1545,99 +1413,6 @@
                             class="partner-race partner-card__logo"
                             src="assets/images/originals/race-time-logo.webp"
                         />
-                    </a>
-                    <a
-                        class="partner-card partner-card--link partner-card--radio"
-                        href="https://silver.ru/"
-                        target="_blank"
-                        rel="noopener"
-                        data-reveal=""
-                    >
-                        <svg xmlns="http://www.w3.org/2000/svg" class="partner-radio partner-card__logo" role="img" aria-label="Серебряный дождь 100.1 FM" focusable="false" width="181" height="125" viewBox="0 0 181 125" preserveAspectRatio="xMidYMid meet" fill="none">
-                            <defs>
-                                <clipPath id="partner-silver-rain-cloud-mask">
-                                    <path d="M113.053 25.7207C108.846 14.657 98.1489 6.79164 85.6093 6.79164C81.8903 6.79164 78.3362 7.49048 75.0624 8.7516C68.4642 3.28636 59.9949 0.000327555 50.7574 0.000327555C33.4742 0.000327555 18.8852 11.5031 14.2076 27.2682C5.83769 31.0011 0 39.3894 0 49.1459C0 60.2423 7.54843 69.5725 17.7895 72.2913L7.45351 94.6462L14.4485 94.478L2.86306 119.458L36.7019 85.1317L28.8021 85.3221L36.2856 75.6905C41.8779 77.1631 47.7428 77.9624 53.7987 77.9624C66.3588 77.9624 78.1308 74.5959 88.2675 68.7194C90.9663 69.7068 93.8815 70.2464 96.9222 70.2464C110.832 70.2464 122.109 58.9701 122.109 45.06C122.109 37.2884 118.586 30.3406 113.053 25.7207Z" />
-                                </clipPath>
-                            </defs>
-                            <g>
-                                <g>
-                                    <path d="M113.053 25.7207C108.846 14.657 98.1489 6.79164 85.6093 6.79164C81.8903 6.79164 78.3362 7.49048 75.0624 8.7516C68.4642 3.28636 59.9949 0.000327555 50.7574 0.000327555C33.4742 0.000327555 18.8852 11.5031 14.2076 27.2682C5.83769 31.0011 0 39.3894 0 49.1459C0 60.2423 7.54843 69.5725 17.7895 72.2913L7.45351 94.6462L14.4485 94.478L2.86306 119.458L36.7019 85.1317L28.8021 85.3221L36.2856 75.6905C41.8779 77.1631 47.7428 77.9624 53.7987 77.9624C66.3588 77.9624 78.1308 74.5959 88.2675 68.7194C90.9663 69.7068 93.8815 70.2464 96.9222 70.2464C110.832 70.2464 122.109 58.9701 122.109 45.06C122.109 37.2884 118.586 30.3406 113.053 25.7207Z" fill="#00249D" />
-                                </g>
-                                <g clip-path="url(#partner-silver-rain-cloud-mask)">
-                                    <g>
-                                        <path d="M71.1014 17.4739C70.0295 15.0365 68.5258 12.8457 66.4415 10.8874C66.1013 10.5327 65.7533 10.1869 65.3947 9.85161C64.1707 6.68881 62.4439 3.77634 60.3102 1.21469C57.2568 0.426485 54.0573 0.000191582 50.7574 0.000191582C33.4742 0.000191582 18.8858 11.5029 14.2082 27.2687C5.83824 31.001 0 39.3892 0 49.1463C0 55.2432 2.28245 60.8039 6.03474 65.0308C17.9499 64.5367 29.1196 61.1713 38.8767 55.6067C41.3995 56.3816 44.0777 56.8007 46.8547 56.8007C61.8428 56.8007 73.9938 44.6502 73.9938 29.6616C73.9938 25.2776 72.9475 21.1396 71.1014 17.4739Z" fill="#FF3600" />
-                                    </g>
-                                    <g>
-                                        <path d="M58.8558 77.71C69.516 76.9356 79.5045 73.744 88.2674 68.664C90.9662 69.6514 93.8809 70.191 96.9221 70.191C110.832 70.191 122.108 58.9141 122.108 45.0046C122.108 42.0732 121.596 39.2646 120.674 36.6491C118.501 36.4004 116.296 36.2583 114.057 36.2583C87.8767 36.2583 64.8562 51.2874 58.8558 77.71Z" fill="#0750FF" />
-                                    </g>
-                                </g>
-                                <g>
-                                    <g>
-                                        <path d="M55.2502 103.077C54.0906 103.077 53.0215 102.883 52.0441 102.497C51.0666 102.111 50.2262 101.57 49.524 100.875C48.8213 100.18 48.2729 99.3465 47.8794 98.3762C47.4853 97.4065 47.2882 96.3341 47.2882 95.1596C47.2882 94.0372 47.4758 92.9965 47.8516 92.0373C48.2268 91.0782 48.7603 90.2472 49.4513 89.5445C50.1429 88.8423 50.9794 88.2923 51.9608 87.8943C52.9422 87.4963 54.0423 87.2981 55.2613 87.2981C56.629 87.2981 57.8446 87.5507 58.9075 88.0558C59.971 88.562 60.8597 89.2903 61.573 90.2417L59.5658 91.948C59.053 91.3451 58.4374 90.8706 57.7202 90.5209C57.0025 90.1706 56.2054 89.9969 55.3284 89.9969C54.5924 89.9969 53.9158 90.1207 53.2985 90.3704C52.6813 90.6191 52.1501 90.9705 51.7044 91.424C51.2581 91.8769 50.9106 92.4214 50.6614 93.0575C50.4122 93.6931 50.2878 94.3942 50.2878 95.1596C50.2878 95.9328 50.416 96.6389 50.6725 97.2783C50.9289 97.9172 51.2858 98.4678 51.7432 98.9285C52.2006 99.3898 52.7412 99.7462 53.3657 99.9993C53.9901 100.252 54.6701 100.378 55.4061 100.378C55.8896 100.378 56.3525 100.322 56.7949 100.211C57.2368 100.099 57.6514 99.9488 58.0377 99.7595C58.4246 99.5696 58.7743 99.3454 59.0863 99.0851C59.3988 98.8247 59.6696 98.5422 59.9005 98.2369L61.8405 99.9549C61.4914 100.438 61.084 100.871 60.6199 101.254C60.1548 101.637 59.6419 101.964 59.0807 102.235C58.5195 102.507 57.9173 102.715 57.2745 102.859C56.6312 103.004 55.9562 103.077 55.2502 103.077Z" fill="black" />
-                                    </g>
-                                    <g>
-                                        <path d="M68.6284 93.7432C67.7736 93.7432 67.0859 93.9536 66.5652 94.3732C66.0451 94.7929 65.7032 95.3785 65.54 96.1295H71.6058C71.4571 95.3413 71.1246 94.7468 70.6078 94.3455C70.091 93.9436 69.4316 93.7432 68.6284 93.7432ZM68.8071 103.043C67.8774 103.043 67.0431 102.905 66.3032 102.631C65.5639 102.356 64.9333 101.968 64.4132 101.465C63.8931 100.964 63.4934 100.356 63.2142 99.642C62.9356 98.9287 62.7963 98.1333 62.7963 97.2557C62.7963 96.4303 62.9267 95.6627 63.187 94.9533C63.4468 94.2433 63.8259 93.6283 64.3238 93.1077C64.8217 92.5876 65.4356 92.1785 66.1639 91.881C66.8927 91.584 67.7292 91.4347 68.6734 91.4347C69.4688 91.4347 70.2026 91.5635 70.8753 91.8199C71.5481 92.0763 72.1281 92.4383 72.6149 92.9067C73.1023 93.3747 73.4831 93.9419 73.7584 94.6075C74.0331 95.2724 74.1708 96.0185 74.1708 96.8433C74.1708 96.9848 74.1669 97.1625 74.1597 97.3784C74.1525 97.5938 74.1369 97.8286 74.1147 98.0811H65.5061C65.6477 98.9431 65.9913 99.5942 66.538 100.032C67.0842 100.471 67.8369 100.691 68.796 100.691C69.5543 100.691 70.247 100.555 70.8753 100.283C71.5037 100.012 72.0449 99.672 72.4984 99.2629L73.9033 101.002C73.2194 101.672 72.444 102.179 71.5781 102.525C70.7121 102.871 69.7879 103.043 68.8071 103.043Z" fill="black" />
-                                    </g>
-                                    <g>
-                                        <path d="M81.8962 100.645C82.3425 100.645 82.7549 100.572 83.134 100.422C83.5131 100.274 83.8423 100.055 84.121 99.7645C84.4002 99.4748 84.6189 99.1179 84.7787 98.6943C84.9386 98.2703 85.0185 97.7835 85.0185 97.2328C85.0185 96.6833 84.9369 96.196 84.7732 95.7724C84.61 95.3489 84.3846 94.9937 84.0987 94.7073C83.8123 94.4214 83.476 94.2038 83.0896 94.0556C82.7027 93.9063 82.2826 93.8325 81.8296 93.8325C81.3611 93.8325 80.9298 93.9041 80.5357 94.0495C80.1416 94.1944 79.8014 94.4042 79.5155 94.6795C79.2291 94.9548 79.0082 95.2929 78.8522 95.6942C78.6957 96.096 78.618 96.5529 78.618 97.0658V97.3894C78.618 97.9022 78.7012 98.3613 78.8689 98.7665C79.0359 99.1717 79.2663 99.5142 79.5599 99.7923C79.8536 100.071 80.1994 100.283 80.5968 100.428C80.9948 100.573 81.4277 100.645 81.8962 100.645ZM75.9525 91.6688H78.573L78.5952 93.1741H78.618C78.8034 92.936 79.0232 92.7112 79.2757 92.4997C79.5283 92.2877 79.8147 92.1034 80.1344 91.9474C80.4541 91.7909 80.8127 91.6671 81.2107 91.5739C81.6081 91.4812 82.0483 91.4345 82.5318 91.4345C83.2678 91.4345 83.9572 91.565 84.6005 91.8248C85.2433 92.0851 85.805 92.4642 86.2846 92.9627C86.7636 93.4606 87.1411 94.0684 87.4164 94.7855C87.6912 95.5032 87.8288 96.3186 87.8288 97.2328C87.8288 98.1182 87.6928 98.9191 87.422 99.6363C87.1505 100.353 86.7747 100.966 86.2952 101.471C85.8156 101.976 85.2472 102.364 84.5894 102.636C83.9311 102.907 83.2123 103.043 82.4313 103.043C81.9856 103.043 81.571 103 81.188 102.915C80.8055 102.829 80.4558 102.713 80.14 102.564C79.8241 102.415 79.5394 102.244 79.2868 102.051C79.0343 101.857 78.8145 101.653 78.6291 101.438H78.618V107.147H75.9525V91.6688Z" fill="black" />
-                                    </g>
-                                    <g>
-                                        <path d="M94.8509 93.7432C93.9961 93.7432 93.3084 93.9536 92.7877 94.3732C92.2676 94.7929 91.9257 95.3785 91.7625 96.1295H97.8283C97.6796 95.3413 97.3471 94.7468 96.8303 94.3455C96.3136 93.9436 95.6541 93.7432 94.8509 93.7432ZM95.0297 103.043C94.0999 103.043 93.2657 102.905 92.5257 102.631C91.7864 102.356 91.1558 101.968 90.6357 101.465C90.1156 100.964 89.716 100.356 89.4368 99.642C89.1581 98.9287 89.0188 98.1333 89.0188 97.2557C89.0188 96.4303 89.1492 95.6627 89.4096 94.9533C89.6693 94.2433 90.0485 93.6283 90.5464 93.1077C91.0443 92.5876 91.6582 92.1785 92.3864 91.881C93.1152 91.584 93.9517 91.4347 94.8959 91.4347C95.6913 91.4347 96.4251 91.5635 97.0979 91.8199C97.7706 92.0763 98.3507 92.4383 98.8375 92.9067C99.3248 93.3747 99.7056 93.9419 99.9809 94.6075C100.256 95.2724 100.393 96.0185 100.393 96.8433C100.393 96.9848 100.389 97.1625 100.382 97.3784C100.375 97.5938 100.359 97.8286 100.337 98.0811H91.7287C91.8702 98.9431 92.2138 99.5942 92.7605 100.032C93.3067 100.471 94.0594 100.691 95.0186 100.691C95.7768 100.691 96.4695 100.555 97.0979 100.283C97.7262 100.012 98.2674 99.672 98.7209 99.2629L100.126 101.002C99.4419 101.672 98.6665 102.179 97.8006 102.525C96.9347 102.871 96.0105 103.043 95.0297 103.043Z" fill="black" />
-                                    </g>
-                                    <g>
-                                        <path d="M107.706 100.646C108.211 100.646 108.654 100.56 109.033 100.389C109.412 100.218 109.726 99.9878 109.975 99.698C110.224 99.4083 110.412 99.0719 110.538 98.6889C110.664 98.3054 110.728 97.8985 110.728 97.4678C110.728 97.0215 110.661 96.6068 110.527 96.2238C110.393 95.8414 110.198 95.5089 109.942 95.2264C109.685 94.9438 109.369 94.7229 108.994 94.5625C108.618 94.4027 108.185 94.3227 107.695 94.3227C107.189 94.3227 106.742 94.4043 106.351 94.5686C105.961 94.7318 105.63 94.9488 105.358 95.2203C105.087 95.4923 104.88 95.8081 104.739 96.1683C104.598 96.5291 104.528 96.9066 104.528 97.3001C104.528 97.7764 104.602 98.2166 104.751 98.6218C104.899 99.027 105.111 99.38 105.386 99.6814C105.661 99.9822 105.996 100.218 106.39 100.389C106.784 100.56 107.223 100.646 107.706 100.646ZM107.706 103.043C107.03 103.043 106.392 102.958 105.794 102.787C105.195 102.616 104.652 102.357 104.165 102.012C103.679 101.666 103.255 101.235 102.894 100.718C102.534 100.201 102.253 99.5937 102.052 98.8948C101.933 98.493 101.842 98.0528 101.779 97.5732C101.716 97.0936 101.684 96.5458 101.684 95.9285C101.684 95.0809 101.723 94.2578 101.801 93.459C101.879 92.6597 102.025 91.912 102.236 91.2171C102.448 90.5221 102.736 89.8955 103.1 89.3382C103.464 88.7809 103.933 88.3196 104.506 87.9555C104.825 87.7401 105.169 87.5692 105.537 87.442C105.905 87.316 106.275 87.2195 106.647 87.1523C107.018 87.0857 107.384 87.0413 107.745 87.0185C108.105 86.9963 108.438 86.9813 108.743 86.9741C109.576 86.9597 110.3 86.9219 110.917 86.8626C111.534 86.8032 112.085 86.6766 112.568 86.484V89.1039C112.01 89.2977 111.415 89.4203 110.784 89.4719C110.151 89.5241 109.52 89.5541 108.888 89.5613C108.316 89.5757 107.776 89.6152 107.271 89.6784C106.765 89.7417 106.334 89.8622 105.977 90.0409C105.62 90.2196 105.331 90.4572 105.107 90.7542C104.884 91.0522 104.706 91.3842 104.572 91.7527C104.439 92.1202 104.34 92.5071 104.277 92.9123C104.214 93.3175 104.163 93.7205 104.126 94.1223C104.528 93.4235 105.077 92.8829 105.777 92.4999C106.475 92.1163 107.316 91.9248 108.297 91.9248C109.04 91.9248 109.73 92.0464 110.366 92.2878C111.001 92.5293 111.553 92.8812 112.021 93.3414C112.49 93.8026 112.856 94.3638 113.12 95.0254C113.384 95.6871 113.516 96.4342 113.516 97.2668C113.516 98.085 113.376 98.8449 113.098 99.5476C112.819 100.25 112.427 100.861 111.921 101.382C111.415 101.902 110.806 102.309 110.093 102.602C109.379 102.896 108.583 103.043 107.706 103.043Z" fill="black" />
-                                    </g>
-                                    <g>
-                                        <path d="M121.241 100.645C121.687 100.645 122.099 100.572 122.478 100.422C122.858 100.274 123.187 100.055 123.465 99.7645C123.745 99.4748 123.963 99.1179 124.123 98.6943C124.283 98.2703 124.363 97.7835 124.363 97.2328C124.363 96.6833 124.281 96.196 124.118 95.7724C123.954 95.3489 123.729 94.9937 123.443 94.7073C123.157 94.4214 122.82 94.2038 122.434 94.0556C122.047 93.9063 121.627 93.8325 121.174 93.8325C120.705 93.8325 120.274 93.9041 119.88 94.0495C119.486 94.1944 119.146 94.4042 118.86 94.6795C118.573 94.9548 118.353 95.2929 118.197 95.6942C118.04 96.096 117.962 96.5529 117.962 97.0658V97.3894C117.962 97.9022 118.046 98.3613 118.213 98.7665C118.38 99.1717 118.611 99.5142 118.904 99.7923C119.198 100.071 119.544 100.283 119.941 100.428C120.339 100.573 120.772 100.645 121.241 100.645ZM115.297 91.6688H117.917L117.94 93.1741H117.962C118.148 92.936 118.368 92.7112 118.62 92.4997C118.873 92.2877 119.159 92.1034 119.479 91.9474C119.799 91.7909 120.157 91.6671 120.555 91.5739C120.953 91.4812 121.393 91.4345 121.876 91.4345C122.612 91.4345 123.302 91.565 123.945 91.8248C124.588 92.0851 125.149 92.4642 125.629 92.9627C126.108 93.4606 126.485 94.0684 126.761 94.7855C127.036 95.5032 127.173 96.3186 127.173 97.2328C127.173 98.1182 127.037 98.9191 126.766 99.6363C126.495 100.353 126.119 100.966 125.64 101.471C125.16 101.976 124.592 102.364 123.934 102.636C123.275 102.907 122.557 103.043 121.776 103.043C121.33 103.043 120.915 103 120.532 102.915C120.15 102.829 119.8 102.713 119.484 102.564C119.169 102.415 118.884 102.244 118.631 102.051C118.379 101.857 118.159 101.653 117.973 101.438H117.962V107.147H115.297V91.6688Z" fill="black" />
-                                    </g>
-                                    <g>
-                                        <path d="M136.042 96.9324V94.0555H133.566C132.844 94.0555 132.328 94.1815 132.016 94.434C131.704 94.6877 131.548 95.0474 131.548 95.5164C131.548 95.9327 131.708 96.273 132.027 96.5366C132.347 96.8009 132.834 96.9324 133.488 96.9324H136.042ZM131.213 98.8058C130.834 98.6948 130.49 98.5327 130.182 98.3212C129.873 98.1086 129.613 97.856 129.401 97.5624C129.189 97.2688 129.026 96.9363 128.91 96.5638C128.795 96.1925 128.738 95.7912 128.738 95.3599C128.738 94.8692 128.823 94.4007 128.994 93.9544C129.165 93.5093 129.44 93.1168 129.819 92.7782C130.198 92.4402 130.687 92.1704 131.285 91.9701C131.884 91.7697 132.607 91.6692 133.455 91.6692H138.707V102.798H136.042V99.1627H133.967L131.325 102.798H128.135L131.213 98.8058Z" fill="black" />
-                                    </g>
-                                    <g>
-                                        <path d="M141.172 91.6692H143.838V95.9399H149.001V91.6692H151.666V102.798H149.001V98.3262H143.838V102.798H141.172V91.6692Z" fill="black" />
-                                    </g>
-                                    <path d="M164.578 91.6692H167.243V102.798H164.578V91.6692ZM158.412 100.468C159.185 100.468 159.737 100.33 160.068 100.055C160.399 99.7794 160.564 99.3708 160.564 98.828C160.564 98.2857 160.396 97.8766 160.062 97.6018C159.728 97.3265 159.181 97.1889 158.423 97.1889H156.728V100.468H158.412ZM154.062 91.6692H156.728V94.8587H158.724C159.609 94.8587 160.346 94.9641 160.938 95.1762C161.529 95.3876 162.003 95.6763 162.359 96.0398C162.716 96.4045 162.969 96.8242 163.117 97.2999C163.267 97.7767 163.341 98.2779 163.341 98.8058C163.341 99.3414 163.259 99.8482 163.095 100.328C162.932 100.807 162.664 101.231 162.293 101.599C161.921 101.967 161.432 102.259 160.826 102.475C160.22 102.691 159.471 102.798 158.579 102.798H154.062V91.6692Z" fill="black" />
-                                    <g>
-                                        <path d="M174.971 90.2744C174.421 90.2744 173.907 90.2039 173.432 90.0629C172.956 89.9214 172.543 89.711 172.194 89.4329C171.845 89.1537 171.568 88.8045 171.363 88.3844C171.159 87.9647 171.056 87.4724 171.056 86.9073H173.421C173.428 87.3308 173.56 87.6783 173.816 87.9497C174.073 88.2212 174.458 88.3566 174.971 88.3566C175.491 88.3566 175.879 88.2212 176.136 87.9497C176.392 87.6783 176.524 87.3308 176.532 86.9073H178.907C178.907 87.4724 178.805 87.9647 178.6 88.3844C178.396 88.8045 178.117 89.1537 177.764 89.4329C177.411 89.711 176.995 89.9214 176.515 90.0629C176.036 90.2039 175.521 90.2744 174.971 90.2744ZM169.64 91.6687H172.306V98.772L177.993 91.6687H180.312V102.797H177.647V95.7052L171.948 102.797H169.64V91.6687Z" fill="black" />
-                                    </g>
-                                    <g>
-                                        <path d="M51.5921 114.518C51.5921 114.994 51.5683 115.496 51.52 116.023C51.4711 116.551 51.4023 117.07 51.3135 117.579C51.2241 118.089 51.1164 118.566 50.9899 119.012C50.8633 119.458 50.7223 119.841 50.5664 120.16H55.0713V113.804H51.5921V114.518ZM56.9225 122.547H49.0832V125H46.6631V120.16H47.9231C48.169 119.729 48.3716 119.261 48.5309 118.755C48.6908 118.25 48.8173 117.692 48.9106 117.082C49.0033 116.473 49.0699 115.802 49.111 115.07C49.152 114.338 49.1726 113.526 49.1726 112.633V111.418H57.7368V120.16H59.342V125H56.9225V122.547Z" fill="black" />
-                                    </g>
-                                    <g>
-                                        <path d="M66.2863 120.383C66.777 120.383 67.2211 120.304 67.6191 120.144C68.0165 119.984 68.3568 119.757 68.6393 119.464C68.9218 119.17 69.1389 118.817 69.2915 118.404C69.4436 117.991 69.5202 117.529 69.5202 117.015C69.5202 116.487 69.4386 116.012 69.2749 115.588C69.1117 115.165 68.8846 114.804 68.5943 114.506C68.3046 114.209 67.9627 113.981 67.5691 113.821C67.1745 113.661 66.7432 113.581 66.2752 113.581C65.8068 113.581 65.3738 113.661 64.9764 113.821C64.5784 113.981 64.2365 114.207 63.9501 114.501C63.6636 114.795 63.4388 115.153 63.2756 115.577C63.1119 116.001 63.0303 116.481 63.0303 117.015C63.0303 117.522 63.1097 117.981 63.2701 118.393C63.43 118.805 63.6531 119.159 63.939 119.452C64.2248 119.746 64.5667 119.974 64.9647 120.138C65.3627 120.302 65.8029 120.383 66.2863 120.383ZM66.2863 122.792C65.4093 122.792 64.5989 122.654 63.8551 122.38C63.1119 122.104 62.4708 121.712 61.9318 121.203C61.3928 120.694 60.9726 120.082 60.6712 119.368C60.3704 118.655 60.22 117.86 60.22 116.982C60.22 116.128 60.3671 115.345 60.6607 114.635C60.9538 113.925 61.3667 113.313 61.8985 112.8C62.4297 112.288 63.0669 111.89 63.8107 111.607C64.554 111.325 65.3755 111.183 66.2752 111.183C67.1672 111.183 67.9849 111.325 68.7287 111.607C69.4719 111.89 70.1113 112.288 70.6464 112.8C71.1821 113.313 71.5962 113.925 71.8898 114.635C72.1834 115.345 72.3305 116.128 72.3305 116.982C72.3305 117.86 72.1801 118.655 71.8787 119.368C71.5778 120.082 71.1599 120.694 70.6242 121.203C70.0891 121.712 69.4514 122.104 68.712 122.38C67.9721 122.654 67.1634 122.792 66.2863 122.792Z" fill="black" />
-                                    </g>
-                                    <g>
-                                        <path d="M79.331 117.027L75.5393 122.547H72.4392L76.5989 116.759L72.5952 111.418H75.7957L79.331 116.458V111.418H81.9959V116.469L85.6316 111.418H88.7206L84.7168 116.67L88.9659 122.547H85.7876L81.9959 117.004V122.547H79.331V117.027Z" fill="black" />
-                                    </g>
-                                    <g>
-                                        <path d="M93.8807 114.518C93.8807 114.994 93.8568 115.496 93.8085 116.023C93.7597 116.551 93.6909 117.07 93.6021 117.579C93.5127 118.089 93.405 118.566 93.2784 119.012C93.1519 119.458 93.0109 119.841 92.8549 120.16H97.3599V113.804H93.8807V114.518ZM99.2111 122.547H91.3718V125H88.9517V120.16H90.2117C90.4576 119.729 90.6602 119.261 90.8195 118.755C90.9793 118.25 91.1059 117.692 91.1991 117.082C91.2918 116.473 91.3585 115.802 91.3995 115.07C91.4406 114.338 91.4611 113.526 91.4611 112.633V111.418H100.025V120.16H101.631V125H99.2111V122.547Z" fill="black" />
-                                    </g>
-                                    <g>
-                                        <path d="M107.84 120.216C108.613 120.216 109.165 120.079 109.495 119.803C109.826 119.528 109.992 119.119 109.992 118.577C109.992 118.034 109.824 117.626 109.49 117.35C109.156 117.075 108.609 116.937 107.851 116.937H105.766V120.216H107.84ZM103.1 111.418H105.766V114.607H108.152C109.037 114.607 109.775 114.713 110.365 114.925C110.956 115.136 111.43 115.425 111.787 115.789C112.144 116.153 112.397 116.573 112.545 117.049C112.694 117.525 112.769 118.026 112.769 118.554C112.769 119.09 112.687 119.597 112.523 120.077C112.359 120.556 112.092 120.98 111.72 121.347C111.348 121.716 110.86 122.008 110.254 122.223C109.648 122.439 108.899 122.546 108.007 122.546H103.1V111.418Z" fill="black" />
-                                    </g>
-                                </g>
-                                <g>
-                                    <g>
-                                        <path d="M90.7544 45.1907H96.4322V46.6461H92.3752V47.9161H96.4322V49.3715H92.3752V51.2876H90.7544V45.1907Z" fill="white" />
-                                    </g>
-                                    <g>
-                                        <path d="M99.9165 45.1907L101.847 49.2777L103.907 45.1907H105.859V51.2876H104.238V47.648L102.463 51.2876H101.162L99.4203 47.648V51.2876H97.8439V45.1907H99.9165Z" fill="white" />
-                                    </g>
-                                    <g>
-                                        <path d="M77.0744 49.2217C77.0744 50.3624 76.1497 51.2871 75.009 51.2871C73.8684 51.2871 72.9436 50.3624 72.9436 49.2217C72.9436 48.081 73.8684 47.1563 75.009 47.1563C76.1497 47.1563 77.0744 48.081 77.0744 49.2217Z" fill="white" />
-                                    </g>
-                                    <g>
-                                        <path d="M30.9901 34.2058H28.6349H26.2353H26.2104C26.1504 35.5752 25.7324 36.7009 24.8138 37.6117C24.216 38.2045 23.5271 38.5931 22.7639 38.8162V40.0901C23.4311 40.0285 24.0983 39.8786 24.7655 39.6255C25.3006 39.4229 25.7863 39.1659 26.2353 38.8662V51.2876H32.3156V34.2058H30.9901Z" fill="white" />
-                                    </g>
-                                    <g>
-                                        <path d="M84.962 34.2058H82.6068H80.2073H80.1823C80.1223 35.5752 79.7044 36.7009 78.7857 37.6117C78.1879 38.2045 77.4991 38.5931 76.7358 38.8162V40.0901C77.403 40.0285 78.0702 39.8786 78.7374 39.6255C79.2725 39.4229 79.7582 39.1659 80.2073 38.8662V51.2876H86.2875V34.2058H84.962Z" fill="white" />
-                                    </g>
-                                    <g>
-                                        <path d="M71.7811 42.8749C71.4609 39.7765 68.7066 37.5662 65.5749 37.8688C64.1689 38.0047 63.0049 38.6936 61.8504 39.4124C59.912 40.6191 58.8896 40.5298 57.2521 38.9095C55.986 37.6562 54.8415 36.2696 53.5043 35.1012C51.3717 33.2378 48.7962 32.3574 46.2051 32.4796C46.1035 32.4768 46.0042 32.4646 45.902 32.4646C40.2814 32.4646 35.7253 37.0206 35.7253 42.6413C35.7253 42.7378 35.737 42.8311 35.7392 42.9266C35.7231 43.5022 35.7847 44.0728 35.9235 44.639C36.6712 48.3929 39.4854 51.3947 43.1294 52.4255C44.178 52.8007 45.317 53.01 46.5603 53.0278C49.893 53.0744 52.5268 51.5446 54.8426 49.2916C55.7557 48.4035 56.7176 47.5564 57.7228 46.7749C58.7947 45.9401 59.9459 46.0072 61.0583 46.7638C61.5201 47.078 61.963 47.4215 62.4304 47.7274C63.7465 48.59 65.1269 49.2444 66.5496 48.9968C69.8917 48.6233 72.0975 45.9389 71.7811 42.8749Z" fill="white" />
-                                    </g>
-                                </g>
-                            </g>
-                        </svg>
                     </a>
                 </div>
             </section>
@@ -1804,6 +1579,28 @@
                         <a class="footer-inquiry__link" href="mailto:ski_factory@mail.ru">ski_factory@mail.ru</a>
                     </p>
                 </div>
+                <ul class="footer-documents" aria-label="Документы">
+                    <li class="footer-documents__item">
+                        <a class="footer-documents__link" href="https://runfactory.ru/policy" target="_blank" rel="noopener">
+                            Политика в отношении обработки персональных данных
+                        </a>
+                    </li>
+                    <li class="footer-documents__item">
+                        <a class="footer-documents__link" href="https://runfactory.ru/oferta" target="_blank" rel="noopener">
+                            Правила клубов
+                        </a>
+                    </li>
+                    <li class="footer-documents__item">
+                        <a class="footer-documents__link" href="https://runfactory.ru/publicofert" target="_blank" rel="noopener">
+                            Публичная оферта
+                        </a>
+                    </li>
+                    <li class="footer-documents__item">
+                        <a class="footer-documents__link" href="https://runfactory.ru/cookies" target="_blank" rel="noopener">
+                            Политика обработки куки-файлов
+                        </a>
+                    </li>
+                </ul>
                 <div class="footer-bottom">
                     <ul class="hashtags" aria-label="Хештеги гонки">
                         <li class="hashtags__item">#Одинцовский<span class="hashtags__desktop">Парк</span><span class="hashtags__mobile"> парк</span></li>
@@ -1898,86 +1695,105 @@
             <button
                 aria-label="Закрыть меню"
                 autofocus=""
+                type="button"
                 class="burger-menu__close burger-menu__item"
             >
-                <svg class="burger-menu__close-icon" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" width="44" height="44" viewBox="0 0 44 44" fill="none">
-                    <path d="M2 2L42 42M42 2L2 42" stroke="currentColor" stroke-width="4"/>
+                <svg class="burger-menu__close-icon" aria-hidden="true" focusable="false" width="31" height="31" viewBox="0 0 31 31" fill="none" xmlns="http://www.w3.org/2000/svg">
+                    <path d="M23.4718 10.182C20.5366 13.1176 20.5366 17.8772 23.4718 20.8128L30.4497 27.7919C31.1834 28.5258 31.1834 29.7157 30.4497 30.4496C29.7159 31.1835 28.5262 31.1835 27.7924 30.4496L20.8145 23.4705C17.8794 20.5349 13.1206 20.5349 10.1855 23.4705L3.20759 30.4496C2.47381 31.1835 1.28412 31.1835 0.550336 30.4496C-0.183445 29.7157 -0.183445 28.5258 0.550336 27.7919L7.52823 20.8128C10.4634 17.8772 10.4634 13.1176 7.52823 10.182L0.555526 3.20813C-0.178255 2.47423 -0.178255 1.28433 0.555526 0.550428C1.28931 -0.183476 2.479 -0.183476 3.21278 0.550428L10.1855 7.5243C13.1206 10.4599 17.8794 10.4599 20.8145 7.5243L27.7872 0.550429C28.521 -0.183476 29.7107 -0.183476 30.4445 0.550428C31.1783 1.28433 31.1783 2.47423 30.4445 3.20813L23.4718 10.182Z" fill="currentColor"/>
                 </svg>
-            </button
-            ><a class="burger-menu__brand burger-menu__item" href="index.html"
-                ><svg class="burger-menu__brand-image page__dialog-image svg-icon svg-icon--hoverable" focusable="false" role="img" aria-label="Уралхим Ski Factory" width="137" height="33" viewBox="0 0 137 33" fill="none" xmlns="http://www.w3.org/2000/svg">
-                    <path class="svg-icon__shape svg-icon__shape--fill" d="M58.4084 0.00012207V9.27735H58.4034C58.3134 10.591 57.9252 11.8754 56.1875 11.8754V15.2785C62.0887 15.2785 62.2786 13.0717 62.2786 9.27735V3.40329H69.4827V15.2785H73.4979V0.00012207H58.4084Z" fill="#091D40"/>
-                    <path class="svg-icon__shape svg-icon__shape--fill" d="M36.4118 4.87507C36.4118 0.0653169 32.0301 0.0620572 28.3864 0.00012207H20.0078V15.2785H24.023V9.75165H28.3864C32.0318 9.69134 36.4118 9.68645 36.4118 4.8767V4.87507ZM28.2398 6.81788H24.023V2.93226H28.2398C31.1704 2.93226 32.3683 2.93226 32.3683 4.87507C32.3683 6.81788 31.1721 6.81788 28.2398 6.81788Z" fill="#091D40"/>
-                    <path class="svg-icon__shape svg-icon__shape--fill" d="M9.47322 7.19112L5.04316 0.00012207H0L7.12074 11.0914L4.68829 15.2785H9.49988L18.5899 0.00012207H13.7783L9.47322 7.19112Z" fill="#091D40"/>
-                    <path class="svg-icon__shape svg-icon__shape--fill" d="M42.1501 0.000244141L34.9844 15.2787H39.3411L40.664 12.3465H48.9393L50.3171 15.2787H54.9438L47.4798 0.000244141H42.1501ZM41.9885 9.41275L44.7192 3.36267L47.5631 9.41275H41.9885Z" fill="#091D40"/>
-                    <path class="svg-icon__shape svg-icon__shape--fill" d="M130.639 0.000244141L125.831 12.1623L121.024 0.000244141H114.656V15.2787H118.67V4.21672L123.24 15.2787H128.336L132.985 4.02603V15.2787H137V0.000244141H130.639Z" fill="#091D40"/>
-                    <path class="svg-icon__shape svg-icon__shape--fill" d="M99.148 10.5682V0.00012207H95.1328V15.2785H99.5512L107.857 4.87344V15.2785H111.87V0.00012207H107.395L99.148 10.5682Z" fill="#091D40"/>
-                    <path class="svg-icon__shape svg-icon__shape--fill" d="M88.6044 0.00012207L84.5143 4.71045L80.5624 0.00012207H75.3359L81.8935 7.72734L75.3359 15.2785H79.841L84.1127 10.459L88.1546 15.2785H93.381L86.7601 7.47145L93.381 0.00012207H88.6044Z" fill="#091D40"/>
-                    <path class="svg-icon__shape svg-icon__shape--fill" d="M32.1446 25.1959H27.8445C27.8012 25.1959 27.7629 25.1959 27.7262 25.1959C27.8795 24.6956 28.2027 24.5766 28.8158 24.5766H36.4048L36.7246 23.5563H28.8158C27.6613 23.5563 26.9932 24.0371 26.65 25.1161C26.6033 25.2611 26.5367 25.6295 26.6066 25.8088C26.7433 26.1543 27.2781 26.2162 27.8445 26.2162H32.1446C33.3575 26.2162 34.1706 26.5047 34.6304 27.098C35.0236 27.6065 35.1036 28.2764 34.867 29.0881C34.3005 30.8972 33.4425 31.6323 30.0954 31.6323H20.5855L20.2656 32.6526H30.0937C33.6424 32.6526 35.0986 31.8279 35.8633 29.3863L35.8666 29.3765L35.8699 29.3668C36.2815 27.9504 35.8749 27.0165 35.4618 26.4819C34.792 25.6164 33.7074 25.1959 32.1463 25.1959H32.1446Z" fill="#21DBFF"/>
-                    <path class="svg-icon__shape svg-icon__shape--fill" d="M33.5283 28.7013C33.5999 28.4536 33.6282 28.201 33.4949 27.9695C33.4 27.8033 33.1417 27.5735 32.1388 27.5735H27.7004C26.6358 27.5735 25.881 27.2883 25.4562 26.7243C25.1013 26.2533 25.1047 25.3846 25.3179 24.7098C25.8411 23.0636 27.049 22.1933 28.81 22.1933H37.1436L37.4635 21.173H28.81C26.5791 21.173 24.9847 22.322 24.3216 24.4066C24.06 25.2281 23.9817 26.4864 24.6165 27.329C25.2479 28.1668 26.2842 28.5921 27.6987 28.5921H32.1371C32.1371 28.5921 32.3803 28.597 32.467 28.6036C32.4703 28.703 32.4203 28.8676 32.312 28.9507C32.0521 29.1512 31.5173 29.2506 30.0895 29.2506H23.0621L22.7422 30.2709H30.0895C33.0451 30.2709 33.2134 29.7102 33.5283 28.6997V28.7013Z" fill="#21DBFF"/>
-                    <path class="svg-icon__shape svg-icon__shape--fill" d="M38.9327 23.5543L36.0938 32.6506H37.1834L40.0223 23.5543H38.9327Z" fill="#21DBFF"/>
-                    <path class="svg-icon__shape svg-icon__shape--fill" d="M48.2821 21.1744L42.311 24.3837L43.3123 21.1744H39.6802L39.362 22.1947H41.9044L40.5649 26.4846L48.5837 22.1947H55.9727L53.0271 31.6317H51.5742L54.095 23.554H53.0054L50.4846 31.6317H49.7999L44.2986 27.0974L50.7462 23.554H48.6187L42.4759 26.9295L48.1822 31.6317H46.1212L40.4033 27.0012L38.6406 32.6504H39.7302L40.9448 28.7631L45.7447 32.6504H53.7984L57.3805 21.1744H48.2821Z" fill="#21DBFF"/>
-                    <path class="svg-icon__shape svg-icon__shape--fill" d="M64.3988 25.9576H60.9633L61.8447 23.0842H65.7633L66.3514 21.174H59.6788L56.1484 32.6499H58.9008L60.3752 27.8678H63.8106L64.3988 25.9576Z" fill="#091D40"/>
-                    <path class="svg-icon__shape svg-icon__shape--fill" d="M62.822 32.6503H65.4643L66.6906 30.3718H69.3546L69.0747 32.6503H71.8487L72.8533 21.176H69.0347L62.8203 32.6503H62.822ZM67.6386 28.6131L70.2526 23.0846H70.3242L69.5545 28.6131H67.6386Z" fill="#091D40"/>
-                    <path class="svg-icon__shape svg-icon__shape--fill" d="M79.9845 20.9899H79.9628C77.8703 20.9899 75.936 21.4902 75.1229 24.0557L73.3752 29.7341C72.7155 31.879 74.2266 32.8325 76.3192 32.8325H76.3408C78.3667 32.8325 80.306 32.3289 81.0774 29.7504L81.4956 28.3944H78.8532L78.4667 29.651C78.2135 30.4725 77.6387 30.8408 76.9773 30.8408H76.9556C76.3175 30.8408 75.9143 30.5051 76.1775 29.651L77.8686 24.1567C78.1218 23.3353 78.7416 22.9669 79.4014 22.9669H79.423C80.0611 22.9669 80.411 23.3353 80.1578 24.1567L79.7512 25.4802H82.3936L82.8318 24.0557C83.4866 21.9287 82.0354 20.9899 79.9878 20.9899H79.9845Z" fill="#091D40"/>
-                    <path class="svg-icon__shape svg-icon__shape--fill" d="M92.3265 21.174H84.5743L83.9879 23.0842H86.497L83.5547 32.6499H86.2854L89.2276 23.0842H91.7384L92.3265 21.174Z" fill="#091D40"/>
-                    <path class="svg-icon__shape svg-icon__shape--fill" d="M97.2355 20.9899H97.2138C95.0779 20.9899 93.052 21.5717 92.2739 24.0883L90.5479 29.6999C89.8781 31.8774 91.4343 32.8325 93.5701 32.8325H93.5918C95.7277 32.8325 97.622 32.4104 98.5633 29.6999L100.289 24.0883C100.944 21.9613 99.3714 20.9899 97.2355 20.9899ZM97.4687 24.173L95.7877 29.6347C95.5244 30.4888 94.8663 30.8408 94.1832 30.8408H94.1616C93.5235 30.8408 93.0803 30.4888 93.3435 29.6347L95.0246 24.173C95.2828 23.3353 95.9459 22.9669 96.6074 22.9669H96.629C97.3121 22.9669 97.727 23.3353 97.4687 24.173Z" fill="#091D40"/>
-                    <path class="svg-icon__shape svg-icon__shape--fill" d="M106.142 21.1736H102.64L99.1094 32.6479H101.84L103.083 28.6107H103.399L104.491 32.6479H107.301L105.934 28.2766C107.228 27.8528 108.179 27.0037 108.566 25.7454L109.071 24.1041C109.716 22.0098 108.278 21.172 106.142 21.172V21.1736ZM106.292 24.1905L105.817 25.7324C105.585 26.4854 105.007 26.7869 104.171 26.7869H103.643L104.782 23.0838H105.267C106.127 23.0838 106.54 23.3854 106.292 24.1889V24.1905Z" fill="#091D40"/>
-                    <path class="svg-icon__shape svg-icon__shape--fill" d="M115.84 21.174L112.93 25.4801L112.758 21.174H109.918L110.782 28.0259L109.359 32.6499H112.09L113.511 28.0259L118.571 21.174H115.84Z" fill="#091D40"/>
-                </svg></a>
-            <nav
-                aria-label="Этапы и кемпы"
-                class="burger-menu__links burger-menu__item"
-            >
-                <a class="burger-menu__link" href="stage1.html">Гонка Уралхим</a>
-                <a
-                    class="burger-menu__link"
-                    href="https://skifactory.ru/camp_malinovka"
-                    target="_blank"
-                    rel="noopener"
-                >Кемпы</a>
-            </nav>
-            <div class="burger-menu__contacts burger-menu__item">
-                <a
-                    class="burger-menu__contact-link"
-                    href="mailto:ski_factory@mail.ru"
-                    ><svg class="burger-menu__mail-icon page__dialog-image burger-menu__image svg-icon svg-icon--hoverable" focusable="false" aria-hidden="true" width="25" height="18" viewBox="0 0 25 18" fill="none" xmlns="http://www.w3.org/2000/svg">
-                        <path class="svg-icon__shape svg-icon__shape--fill" d="M19.8574 0C20.7719 0 21.5588 -0.00221143 22.1855 0.0820312C22.8409 0.170178 23.4689 0.369388 23.9785 0.878906C24.4881 1.38848 24.6872 2.01648 24.7754 2.67188C24.8597 3.29862 24.8574 4.08546 24.8574 5V13C24.8574 13.9145 24.8597 14.7014 24.7754 15.3281C24.6872 15.9835 24.4881 16.6115 23.9785 17.1211C23.4689 17.6306 22.8409 17.8298 22.1855 17.918C21.5588 18.0022 20.7719 18 19.8574 18H5C4.08553 18 3.29859 18.0022 2.67188 17.918C2.01653 17.8298 1.38845 17.6306 0.878906 17.1211C0.369389 16.6115 0.17018 15.9835 0.0820312 15.3281C-0.00222898 14.7014 -1.77149e-08 13.9145 0 13V5C-9.11984e-09 4.08547 -0.00223073 3.29862 0.0820312 2.67188C0.17018 2.0165 0.369382 1.38847 0.878906 0.878906C1.38845 0.369366 2.01653 0.170195 2.67188 0.0820312C3.29859 -0.00222807 4.08553 -2.59318e-07 5 0H19.8574ZM13.6973 10.8447C12.8932 11.2199 11.9642 11.2199 11.1602 10.8447L2 6.56934V13C2 13.9711 2.00227 14.599 2.06445 15.0615C2.12275 15.4949 2.21687 15.6309 2.29297 15.707C2.36907 15.7831 2.50506 15.8772 2.93848 15.9355C3.40096 15.9977 4.02901 16 5 16H19.8574C20.8284 16 21.4565 15.9977 21.9189 15.9355C22.3523 15.8773 22.4883 15.7831 22.5645 15.707C22.6406 15.6309 22.7347 15.495 22.793 15.0615C22.8552 14.599 22.8574 13.9711 22.8574 13V6.56934L13.6973 10.8447ZM5 2C4.02901 2 3.40096 2.00227 2.93848 2.06445C2.50505 2.12277 2.36907 2.21687 2.29297 2.29297C2.21687 2.36909 2.12275 2.50508 2.06445 2.93848C2.01703 3.29122 2.0072 3.74022 2.00391 4.36426L12.0059 9.03223C12.2739 9.15729 12.5835 9.15725 12.8516 9.03223L22.8525 4.36426C22.8492 3.74022 22.8404 3.29122 22.793 2.93848C22.7347 2.50495 22.6406 2.36908 22.5645 2.29297C22.4883 2.21687 22.3523 2.12275 21.9189 2.06445C21.4565 2.00229 20.8284 2 19.8574 2H5Z" fill="currentColor"/>
-                    </svg>ski_factory@mail.ru</a
-                ><a class="burger-menu__contact-link" href="tel:+79167373050"
-                    ><svg class="burger-menu__contact-icon page__dialog-image burger-menu__image svg-icon svg-icon--hoverable" focusable="false" aria-hidden="true" width="25" height="25" viewBox="0 0 25 25" fill="none" xmlns="http://www.w3.org/2000/svg">
-                        <path class="svg-icon__shape svg-icon__shape--fill" d="M24.0558 17.4667C24.6604 18.073 24.9999 18.8944 24.9999 19.7507C24.9999 20.607 24.6604 21.4284 24.0558 22.0347L23.1042 23.1303C14.558 31.3086 -6.23515 10.5207 1.81961 1.94904L3.01843 0.905628C3.62577 0.317948 4.43985 -0.00729417 5.28491 0.000124169C6.12998 0.0075425 6.93823 0.347026 7.53515 0.945278C7.56645 0.977623 9.4998 3.49016 9.4998 3.49016C10.0733 4.09268 10.3927 4.89299 10.3915 5.72484C10.3903 6.55668 10.0687 7.3561 9.49354 7.95701L8.28429 9.47726C8.95292 11.102 9.93599 12.5785 11.177 13.8221C12.418 15.0657 13.8926 16.0518 15.5158 16.7238L17.0444 15.5082C17.6452 14.9333 18.4443 14.6119 19.2759 14.6107C20.1075 14.6095 20.9075 14.9287 21.51 15.5019C21.51 15.5019 24.0234 17.4354 24.0558 17.4667ZM22.6211 18.9838C22.6211 18.9838 20.1244 17.0618 20.092 17.0305C19.8771 16.8174 19.5866 16.6978 19.2839 16.6978C18.9812 16.6978 18.6908 16.8174 18.4759 17.0305C18.4477 17.0576 16.3432 18.7355 16.3432 18.7355C16.2014 18.8483 16.0326 18.9223 15.8535 18.9501C15.6744 18.978 15.4911 18.9586 15.3218 18.8941C13.2175 18.1115 11.3063 16.8854 9.71771 15.2989C8.12916 13.7125 6.9005 11.8028 6.11513 9.6995C6.04643 9.52851 6.02423 9.34237 6.05081 9.16001C6.07738 8.97765 6.15177 8.80558 6.26642 8.66131C6.26642 8.66131 7.94311 6.55675 7.97128 6.52857C8.1844 6.31362 8.30398 6.02316 8.30398 5.72045C8.30398 5.41774 8.1844 5.12729 7.97128 4.91233C7.93998 4.88103 6.0181 2.3831 6.0181 2.3831C5.80007 2.18733 5.51541 2.08238 5.22248 2.08975C4.92955 2.09712 4.65054 2.21626 4.44262 2.42275L3.2438 3.46616C-2.64494 10.5426 15.3771 27.5669 21.5778 21.7071L22.5293 20.6115C22.7537 20.4056 22.8888 20.1203 22.9059 19.8163C22.9231 19.5123 22.8209 19.2136 22.6211 18.9838Z" fill="currentColor"/>
-                    </svg>+7 (916) 737-30-50</a
+            </button>
+            <div class="burger-menu__body">
+                <a class="burger-menu__brand burger-menu__item" href="index.html"
                 >
-            </div>
-            <div class="burger-menu__social burger-menu__item">
-                <a
-                    aria-label="MAX"
-                    class="burger-menu__social-link"
-                    href="https://max.ru/join/lQbtulagemr9bK25ak_lU7vqefffJF-DYezmSN6OV84"
-                    rel="noopener"
-                    target="_blank"
-                    ><svg class="burger-menu__social-image page__dialog-image" aria-hidden="true" focusable="false" width="41" height="41" viewBox="0 0 41 41" fill="none" xmlns="http://www.w3.org/2000/svg">
-                        <path d="M30.1699 0C35.7144 1.95854e-05 40.2087 4.49461 40.209 10.0391V30.1699C40.209 35.7146 35.7146 40.209 30.1699 40.209H10.0391C4.49461 40.2087 1.95848e-05 35.7144 0 30.1699V10.0391C0.000250476 4.49475 4.49475 0.000250471 10.0391 0H30.1699ZM20.3506 4.80566C11.8825 4.80583 4.73537 11.3591 4.73535 20.0693C4.73535 23.7162 5.41053 26.2331 6.00488 28.4932C6.50387 30.3277 6.94432 32.0085 6.94434 33.9971C7.15716 36.6462 12.0371 35.0975 13.5781 33.1162C16.0143 34.8774 17.4157 35.3184 20.4316 35.3184C28.7687 35.2739 35.496 28.4875 35.4678 20.1504C35.4678 11.6822 28.8261 4.80566 20.3506 4.80566ZM20.5566 12.335V12.3418C24.8302 12.5867 28.12 16.21 27.9531 20.4873C27.6662 24.7557 24.0152 28.0091 19.7422 27.8037C18.4044 27.6965 17.1179 27.2384 16.0137 26.4756C15.346 27.1432 14.2754 28.0086 13.8496 27.9062C12.9617 27.6714 11.9198 23.1589 12.5068 19.4531C13.2186 14.9768 16.4326 12.1222 20.5566 12.335Z" fill="currentColor"/>
-                    </svg></a
-                ><a
-                    aria-label="ВКонтакте"
-                    class="burger-menu__social-link"
-                    href="https://vk.ru/uralchem.skifactory"
-                    rel="noopener"
-                    target="_blank"
-                    ><svg class="burger-menu__social-image page__dialog-image" aria-hidden="true" focusable="false" width="41" height="41" viewBox="0 0 41 41" fill="none" xmlns="http://www.w3.org/2000/svg">
-                        <path d="M20.8574 0C29.9335 0 34.4714 0.000718594 37.291 2.82031C40.1105 5.63992 40.1104 10.1779 40.1104 19.2539V20.8584C40.1104 29.9344 40.1106 34.4724 37.291 37.292C34.4714 40.1115 29.9334 40.1113 20.8574 40.1113H19.2529C10.1769 40.1113 5.63893 40.1115 2.81934 37.292C-0.000224375 34.4724 2.5245e-10 29.9344 0 20.8584V19.2539C0 10.1779 -9.42347e-05 5.63993 2.81934 2.82031C5.63892 0.000724912 10.1769 0 19.2529 0H20.8574ZM6.7627 12.1963C6.98001 22.625 12.1942 28.8924 21.3359 28.8926H21.8545V22.9258C25.2138 23.2601 27.7539 25.7171 28.7734 28.8926H33.5205C32.217 24.1464 28.7906 21.5225 26.6514 20.5195C28.7906 19.2827 31.7989 16.2741 32.5176 12.1963H28.2051C27.2691 15.5054 24.4951 18.5137 21.8545 18.7979V12.1963H17.542V23.7617C14.868 23.093 11.4922 19.8504 11.3418 12.1963H6.7627Z" fill="currentColor"/>
-                    </svg></a
-                ><a
-                    aria-label="Telegram"
-                    class="burger-menu__social-link"
-                    href="https://t.me/skifactory"
-                    rel="noopener"
-                    target="_blank"
-                    ><svg class="burger-menu__social-image page__dialog-image" aria-hidden="true" focusable="false" width="41" height="41" viewBox="0 0 41 41" fill="none" xmlns="http://www.w3.org/2000/svg">
-                        <path d="M20.8584 0C29.9341 5.37343e-10 34.4724 -2.54636e-05 37.292 2.81934C40.1116 5.63896 40.1113 10.1777 40.1113 19.2539V20.8584C40.1113 29.9344 40.1115 34.4724 37.292 37.292C34.4724 40.1116 29.9343 40.1113 20.8584 40.1113H19.2539C10.1777 40.1113 5.63896 40.1116 2.81934 37.292C-1.33914e-05 34.4723 1.1917e-10 29.9342 0 20.8584V19.2539C0 10.1777 -0.000279188 5.63896 2.81934 2.81934C5.63897 -0.000198111 10.1778 0 19.2539 0H20.8584ZM30.3877 10.5508C29.5103 10.5664 28.1636 11.0377 21.6855 13.7471C19.4165 14.6961 14.882 16.6605 8.08203 19.6396C6.97777 20.0812 6.39934 20.5132 6.34668 20.9355C6.25785 21.6493 7.14691 21.9307 8.35742 22.3135C8.52196 22.3655 8.69242 22.4194 8.86719 22.4766C10.0581 22.8658 11.6601 23.3206 12.4932 23.3389C13.2487 23.3553 14.0925 23.0423 15.0234 22.3994C21.3772 18.0866 24.6574 15.9064 24.8633 15.8594C25.0085 15.8262 25.2094 15.7854 25.3457 15.9072C25.4819 16.0291 25.4685 16.2591 25.4541 16.3213C25.366 16.6988 21.8763 19.9611 20.0703 21.6494C19.5074 22.1757 19.108 22.5495 19.0264 22.6348C18.8436 22.8256 18.6575 23.0062 18.4785 23.1797C17.372 24.2523 16.5423 25.0566 18.5244 26.3701C19.477 27.0014 20.2395 27.5242 21 28.0449C21.8304 28.6135 22.6589 29.1804 23.7305 29.8867C24.0035 30.0667 24.2646 30.2535 24.5186 30.4355C25.485 31.1284 26.3531 31.7516 27.4258 31.6523C28.0491 31.5946 28.6925 31.0048 29.0195 29.2471C29.7923 25.0928 31.312 16.092 31.6631 12.3828C31.6938 12.0578 31.6551 11.6416 31.624 11.459C31.593 11.2765 31.5277 11.0167 31.292 10.8242C31.0125 10.5962 30.5807 10.5474 30.3877 10.5508Z" fill="currentColor"/>
+                    <svg class="burger-menu__brand-image page__dialog-image svg-icon svg-icon--hoverable" focusable="false" role="img" aria-label="Уралхим Ski Factory" width="137" height="33" viewBox="0 0 137 33" fill="none" xmlns="http://www.w3.org/2000/svg">
+                        <path class="svg-icon__shape svg-icon__shape--fill" d="M58.4084 0.00012207V9.27735H58.4034C58.3134 10.591 57.9252 11.8754 56.1875 11.8754V15.2785C62.0887 15.2785 62.2786 13.0717 62.2786 9.27735V3.40329H69.4827V15.2785H73.4979V0.00012207H58.4084Z" fill="#091D40"/>
+                        <path class="svg-icon__shape svg-icon__shape--fill" d="M36.4118 4.87507C36.4118 0.0653169 32.0301 0.0620572 28.3864 0.00012207H20.0078V15.2785H24.023V9.75165H28.3864C32.0318 9.69134 36.4118 9.68645 36.4118 4.8767V4.87507ZM28.2398 6.81788H24.023V2.93226H28.2398C31.1704 2.93226 32.3683 2.93226 32.3683 4.87507C32.3683 6.81788 31.1721 6.81788 28.2398 6.81788Z" fill="#091D40"/>
+                        <path class="svg-icon__shape svg-icon__shape--fill" d="M9.47322 7.19112L5.04316 0.00012207H0L7.12074 11.0914L4.68829 15.2785H9.49988L18.5899 0.00012207H13.7783L9.47322 7.19112Z" fill="#091D40"/>
+                        <path class="svg-icon__shape svg-icon__shape--fill" d="M42.1501 0.000244141L34.9844 15.2787H39.3411L40.664 12.3465H48.9393L50.3171 15.2787H54.9438L47.4798 0.000244141H42.1501ZM41.9885 9.41275L44.7192 3.36267L47.5631 9.41275H41.9885Z" fill="#091D40"/>
+                        <path class="svg-icon__shape svg-icon__shape--fill" d="M130.639 0.000244141L125.831 12.1623L121.024 0.000244141H114.656V15.2787H118.67V4.21672L123.24 15.2787H128.336L132.985 4.02603V15.2787H137V0.000244141H130.639Z" fill="#091D40"/>
+                        <path class="svg-icon__shape svg-icon__shape--fill" d="M99.148 10.5682V0.00012207H95.1328V15.2785H99.5512L107.857 4.87344V15.2785H111.87V0.00012207H107.395L99.148 10.5682Z" fill="#091D40"/>
+                        <path class="svg-icon__shape svg-icon__shape--fill" d="M88.6044 0.00012207L84.5143 4.71045L80.5624 0.00012207H75.3359L81.8935 7.72734L75.3359 15.2785H79.841L84.1127 10.459L88.1546 15.2785H93.381L86.7601 7.47145L93.381 0.00012207H88.6044Z" fill="#091D40"/>
+                        <path class="svg-icon__shape svg-icon__shape--fill" d="M32.1446 25.1959H27.8445C27.8012 25.1959 27.7629 25.1959 27.7262 25.1959C27.8795 24.6956 28.2027 24.5766 28.8158 24.5766H36.4048L36.7246 23.5563H28.8158C27.6613 23.5563 26.9932 24.0371 26.65 25.1161C26.6033 25.2611 26.5367 25.6295 26.6066 25.8088C26.7433 26.1543 27.2781 26.2162 27.8445 26.2162H32.1446C33.3575 26.2162 34.1706 26.5047 34.6304 27.098C35.0236 27.6065 35.1036 28.2764 34.867 29.0881C34.3005 30.8972 33.4425 31.6323 30.0954 31.6323H20.5855L20.2656 32.6526H30.0937C33.6424 32.6526 35.0986 31.8279 35.8633 29.3863L35.8666 29.3765L35.8699 29.3668C36.2815 27.9504 35.8749 27.0165 35.4618 26.4819C34.792 25.6164 33.7074 25.1959 32.1463 25.1959H32.1446Z" fill="#21DBFF"/>
+                        <path class="svg-icon__shape svg-icon__shape--fill" d="M33.5283 28.7013C33.5999 28.4536 33.6282 28.201 33.4949 27.9695C33.4 27.8033 33.1417 27.5735 32.1388 27.5735H27.7004C26.6358 27.5735 25.881 27.2883 25.4562 26.7243C25.1013 26.2533 25.1047 25.3846 25.3179 24.7098C25.8411 23.0636 27.049 22.1933 28.81 22.1933H37.1436L37.4635 21.173H28.81C26.5791 21.173 24.9847 22.322 24.3216 24.4066C24.06 25.2281 23.9817 26.4864 24.6165 27.329C25.2479 28.1668 26.2842 28.5921 27.6987 28.5921H32.1371C32.1371 28.5921 32.3803 28.597 32.467 28.6036C32.4703 28.703 32.4203 28.8676 32.312 28.9507C32.0521 29.1512 31.5173 29.2506 30.0895 29.2506H23.0621L22.7422 30.2709H30.0895C33.0451 30.2709 33.2134 29.7102 33.5283 28.6997V28.7013Z" fill="#21DBFF"/>
+                        <path class="svg-icon__shape svg-icon__shape--fill" d="M38.9327 23.5543L36.0938 32.6506H37.1834L40.0223 23.5543H38.9327Z" fill="#21DBFF"/>
+                        <path class="svg-icon__shape svg-icon__shape--fill" d="M48.2821 21.1744L42.311 24.3837L43.3123 21.1744H39.6802L39.362 22.1947H41.9044L40.5649 26.4846L48.5837 22.1947H55.9727L53.0271 31.6317H51.5742L54.095 23.554H53.0054L50.4846 31.6317H49.7999L44.2986 27.0974L50.7462 23.554H48.6187L42.4759 26.9295L48.1822 31.6317H46.1212L40.4033 27.0012L38.6406 32.6504H39.7302L40.9448 28.7631L45.7447 32.6504H53.7984L57.3805 21.1744H48.2821Z" fill="#21DBFF"/>
+                        <path class="svg-icon__shape svg-icon__shape--fill" d="M64.3988 25.9576H60.9633L61.8447 23.0842H65.7633L66.3514 21.174H59.6788L56.1484 32.6499H58.9008L60.3752 27.8678H63.8106L64.3988 25.9576Z" fill="#091D40"/>
+                        <path class="svg-icon__shape svg-icon__shape--fill" d="M62.822 32.6503H65.4643L66.6906 30.3718H69.3546L69.0747 32.6503H71.8487L72.8533 21.176H69.0347L62.8203 32.6503H62.822ZM67.6386 28.6131L70.2526 23.0846H70.3242L69.5545 28.6131H67.6386Z" fill="#091D40"/>
+                        <path class="svg-icon__shape svg-icon__shape--fill" d="M79.9845 20.9899H79.9628C77.8703 20.9899 75.936 21.4902 75.1229 24.0557L73.3752 29.7341C72.7155 31.879 74.2266 32.8325 76.3192 32.8325H76.3408C78.3667 32.8325 80.306 32.3289 81.0774 29.7504L81.4956 28.3944H78.8532L78.4667 29.651C78.2135 30.4725 77.6387 30.8408 76.9773 30.8408H76.9556C76.3175 30.8408 75.9143 30.5051 76.1775 29.651L77.8686 24.1567C78.1218 23.3353 78.7416 22.9669 79.4014 22.9669H79.423C80.0611 22.9669 80.411 23.3353 80.1578 24.1567L79.7512 25.4802H82.3936L82.8318 24.0557C83.4866 21.9287 82.0354 20.9899 79.9878 20.9899H79.9845Z" fill="#091D40"/>
+                        <path class="svg-icon__shape svg-icon__shape--fill" d="M92.3265 21.174H84.5743L83.9879 23.0842H86.497L83.5547 32.6499H86.2854L89.2276 23.0842H91.7384L92.3265 21.174Z" fill="#091D40"/>
+                        <path class="svg-icon__shape svg-icon__shape--fill" d="M97.2355 20.9899H97.2138C95.0779 20.9899 93.052 21.5717 92.2739 24.0883L90.5479 29.6999C89.8781 31.8774 91.4343 32.8325 93.5701 32.8325H93.5918C95.7277 32.8325 97.622 32.4104 98.5633 29.6999L100.289 24.0883C100.944 21.9613 99.3714 20.9899 97.2355 20.9899ZM97.4687 24.173L95.7877 29.6347C95.5244 30.4888 94.8663 30.8408 94.1832 30.8408H94.1616C93.5235 30.8408 93.0803 30.4888 93.3435 29.6347L95.0246 24.173C95.2828 23.3353 95.9459 22.9669 96.6074 22.9669H96.629C97.3121 22.9669 97.727 23.3353 97.4687 24.173Z" fill="#091D40"/>
+                        <path class="svg-icon__shape svg-icon__shape--fill" d="M106.142 21.1736H102.64L99.1094 32.6479H101.84L103.083 28.6107H103.399L104.491 32.6479H107.301L105.934 28.2766C107.228 27.8528 108.179 27.0037 108.566 25.7454L109.071 24.1041C109.716 22.0098 108.278 21.172 106.142 21.172V21.1736ZM106.292 24.1905L105.817 25.7324C105.585 26.4854 105.007 26.7869 104.171 26.7869H103.643L104.782 23.0838H105.267C106.127 23.0838 106.54 23.3854 106.292 24.1889V24.1905Z" fill="#091D40"/>
+                        <path class="svg-icon__shape svg-icon__shape--fill" d="M115.84 21.174L112.93 25.4801L112.758 21.174H109.918L110.782 28.0259L109.359 32.6499H112.09L113.511 28.0259L118.571 21.174H115.84Z" fill="#091D40"/>
                     </svg></a>
+                <div class="burger-menu__links">
+                    <nav class="burger-menu__group burger-menu__group--sections" aria-label="Разделы гонки">
+                        <a class="burger-menu__link" href="#routes">Схемы трасс</a>
+                        <a class="burger-menu__link" href="#prices">Дистанции и цены</a>
+                        <a class="burger-menu__link" href="#info">Информация о получении стартового номера</a>
+                        <a class="burger-menu__link" href="#number-pickup">Получение стартового номера</a>
+                        <a class="burger-menu__link" href="#teams">Клубный и Корпоративный зачёт</a>
+                        <a class="burger-menu__link" href="#schedule">Регламент стартов</a>
+                        <a class="burger-menu__link" href="#location">Как добраться</a>
+                        <a class="burger-menu__link" href="#merch">Мерч</a>
+                        <a class="burger-menu__link" href="#contacts">Контакты</a>
+                    </nav>
+                    <nav class="burger-menu__group burger-menu__group--races" aria-label="Этапы сезона">
+                        <a class="burger-menu__link burger-menu__link--race" href="stage1.html">Гонка Уралхим Ski Factory</a>
+                        <a class="burger-menu__link burger-menu__link--race" href="stage2.html">
+                            Большая Эстафета Уралхим <span class="burger-menu__link-suffix">Ski Factory</span>
+                        </a>
+                        <a class="burger-menu__link burger-menu__link--race" href="stage3.html">
+                            Весенняя гонка Уралхим <span class="burger-menu__link-suffix">Ski Factory</span>
+                        </a>
+                    </nav>
+                </div>
+                <div class="burger-menu__bottom">
+                    <a class="button burger-menu__home" href="index.html">Главная</a>
+                    <div class="burger-menu__footer">
+                        <div class="burger-menu__social burger-menu__item">
+                            <a
+                                aria-label="MAX"
+                                class="burger-menu__social-link"
+                                href="https://max.ru/join/lQbtulagemr9bK25ak_lU7vqefffJF-DYezmSN6OV84"
+                                rel="noopener"
+                                target="_blank"
+                                ><svg class="burger-menu__social-image page__dialog-image" aria-hidden="true" focusable="false" width="41" height="41" viewBox="0 0 41 41" fill="none" xmlns="http://www.w3.org/2000/svg">
+                                    <path d="M30.1699 0C35.7144 1.95854e-05 40.2087 4.49461 40.209 10.0391V30.1699C40.209 35.7146 35.7146 40.209 30.1699 40.209H10.0391C4.49461 40.2087 1.95848e-05 35.7144 0 30.1699V10.0391C0.000250476 4.49475 4.49475 0.000250471 10.0391 0H30.1699ZM20.3506 4.80566C11.8825 4.80583 4.73537 11.3591 4.73535 20.0693C4.73535 23.7162 5.41053 26.2331 6.00488 28.4932C6.50387 30.3277 6.94432 32.0085 6.94434 33.9971C7.15716 36.6462 12.0371 35.0975 13.5781 33.1162C16.0143 34.8774 17.4157 35.3184 20.4316 35.3184C28.7687 35.2739 35.496 28.4875 35.4678 20.1504C35.4678 11.6822 28.8261 4.80566 20.3506 4.80566ZM20.5566 12.335V12.3418C24.8302 12.5867 28.12 16.21 27.9531 20.4873C27.6662 24.7557 24.0152 28.0091 19.7422 27.8037C18.4044 27.6965 17.1179 27.2384 16.0137 26.4756C15.346 27.1432 14.2754 28.0086 13.8496 27.9062C12.9617 27.6714 11.9198 23.1589 12.5068 19.4531C13.2186 14.9768 16.4326 12.1222 20.5566 12.335Z" fill="currentColor"/>
+                                </svg></a
+                            ><a
+                                aria-label="ВКонтакте"
+                                class="burger-menu__social-link"
+                                href="https://vk.ru/uralchem.skifactory"
+                                rel="noopener"
+                                target="_blank"
+                                ><svg class="burger-menu__social-image page__dialog-image" aria-hidden="true" focusable="false" width="41" height="41" viewBox="0 0 41 41" fill="none" xmlns="http://www.w3.org/2000/svg">
+                                    <path d="M20.8574 0C29.9335 0 34.4714 0.000718594 37.291 2.82031C40.1105 5.63992 40.1104 10.1779 40.1104 19.2539V20.8584C40.1104 29.9344 40.1106 34.4724 37.291 37.292C34.4714 40.1115 29.9334 40.1113 20.8574 40.1113H19.2529C10.1769 40.1113 5.63893 40.1115 2.81934 37.292C-0.000224375 34.4724 2.5245e-10 29.9344 0 20.8584V19.2539C0 10.1779 -9.42347e-05 5.63993 2.81934 2.82031C5.63892 0.000724912 10.1769 0 19.2529 0H20.8574ZM6.7627 12.1963C6.98001 22.625 12.1942 28.8924 21.3359 28.8926H21.8545V22.9258C25.2138 23.2601 27.7539 25.7171 28.7734 28.8926H33.5205C32.217 24.1464 28.7906 21.5225 26.6514 20.5195C28.7906 19.2827 31.7989 16.2741 32.5176 12.1963H28.2051C27.2691 15.5054 24.4951 18.5137 21.8545 18.7979V12.1963H17.542V23.7617C14.868 23.093 11.4922 19.8504 11.3418 12.1963H6.7627Z" fill="currentColor"/>
+                                </svg></a
+                            ><a
+                                aria-label="Telegram"
+                                class="burger-menu__social-link"
+                                href="https://t.me/skifactory"
+                                rel="noopener"
+                                target="_blank"
+                                ><svg class="burger-menu__social-image page__dialog-image" aria-hidden="true" focusable="false" width="41" height="41" viewBox="0 0 41 41" fill="none" xmlns="http://www.w3.org/2000/svg">
+                                    <path d="M20.8584 0C29.9341 5.37343e-10 34.4724 -2.54636e-05 37.292 2.81934C40.1116 5.63896 40.1113 10.1777 40.1113 19.2539V20.8584C40.1113 29.9344 40.1115 34.4724 37.292 37.292C34.4724 40.1116 29.9343 40.1113 20.8584 40.1113H19.2539C10.1777 40.1113 5.63896 40.1116 2.81934 37.292C-1.33914e-05 34.4723 1.1917e-10 29.9342 0 20.8584V19.2539C0 10.1777 -0.000279188 5.63896 2.81934 2.81934C5.63897 -0.000198111 10.1778 0 19.2539 0H20.8584ZM30.3877 10.5508C29.5103 10.5664 28.1636 11.0377 21.6855 13.7471C19.4165 14.6961 14.882 16.6605 8.08203 19.6396C6.97777 20.0812 6.39934 20.5132 6.34668 20.9355C6.25785 21.6493 7.14691 21.9307 8.35742 22.3135C8.52196 22.3655 8.69242 22.4194 8.86719 22.4766C10.0581 22.8658 11.6601 23.3206 12.4932 23.3389C13.2487 23.3553 14.0925 23.0423 15.0234 22.3994C21.3772 18.0866 24.6574 15.9064 24.8633 15.8594C25.0085 15.8262 25.2094 15.7854 25.3457 15.9072C25.4819 16.0291 25.4685 16.2591 25.4541 16.3213C25.366 16.6988 21.8763 19.9611 20.0703 21.6494C19.5074 22.1757 19.108 22.5495 19.0264 22.6348C18.8436 22.8256 18.6575 23.0062 18.4785 23.1797C17.372 24.2523 16.5423 25.0566 18.5244 26.3701C19.477 27.0014 20.2395 27.5242 21 28.0449C21.8304 28.6135 22.6589 29.1804 23.7305 29.8867C24.0035 30.0667 24.2646 30.2535 24.5186 30.4355C25.485 31.1284 26.3531 31.7516 27.4258 31.6523C28.0491 31.5946 28.6925 31.0048 29.0195 29.2471C29.7923 25.0928 31.312 16.092 31.6631 12.3828C31.6938 12.0578 31.6551 11.6416 31.624 11.459C31.593 11.2765 31.5277 11.0167 31.292 10.8242C31.0125 10.5962 30.5807 10.5474 30.3877 10.5508Z" fill="currentColor"/>
+                                </svg></a>
+                        </div>
+                        <div class="burger-menu__contacts burger-menu__item">
+                            <a
+                                class="burger-menu__contact-link"
+                                href="mailto:ski_factory@mail.ru"
+                                ><svg class="burger-menu__mail-icon page__dialog-image burger-menu__image svg-icon svg-icon--hoverable" focusable="false" aria-hidden="true" width="25" height="18" viewBox="0 0 25 18" fill="none" xmlns="http://www.w3.org/2000/svg">
+                                    <path class="svg-icon__shape svg-icon__shape--fill" d="M19.8574 0C20.7719 0 21.5588 -0.00221143 22.1855 0.0820312C22.8409 0.170178 23.4689 0.369388 23.9785 0.878906C24.4881 1.38848 24.6872 2.01648 24.7754 2.67188C24.8597 3.29862 24.8574 4.08546 24.8574 5V13C24.8574 13.9145 24.8597 14.7014 24.7754 15.3281C24.6872 15.9835 24.4881 16.6115 23.9785 17.1211C23.4689 17.6306 22.8409 17.8298 22.1855 17.918C21.5588 18.0022 20.7719 18 19.8574 18H5C4.08553 18 3.29859 18.0022 2.67188 17.918C2.01653 17.8298 1.38845 17.6306 0.878906 17.1211C0.369389 16.6115 0.17018 15.9835 0.0820312 15.3281C-0.00222898 14.7014 -1.77149e-08 13.9145 0 13V5C-9.11984e-09 4.08547 -0.00223073 3.29862 0.0820312 2.67188C0.17018 2.0165 0.369382 1.38847 0.878906 0.878906C1.38845 0.369366 2.01653 0.170195 2.67188 0.0820312C3.29859 -0.00222807 4.08553 -2.59318e-07 5 0H19.8574ZM13.6973 10.8447C12.8932 11.2199 11.9642 11.2199 11.1602 10.8447L2 6.56934V13C2 13.9711 2.00227 14.599 2.06445 15.0615C2.12275 15.4949 2.21687 15.6309 2.29297 15.707C2.36907 15.7831 2.50506 15.8772 2.93848 15.9355C3.40096 15.9977 4.02901 16 5 16H19.8574C20.8284 16 21.4565 15.9977 21.9189 15.9355C22.3523 15.8773 22.4883 15.7831 22.5645 15.707C22.6406 15.6309 22.7347 15.495 22.793 15.0615C22.8552 14.599 22.8574 13.9711 22.8574 13V6.56934L13.6973 10.8447ZM5 2C4.02901 2 3.40096 2.00227 2.93848 2.06445C2.50505 2.12277 2.36907 2.21687 2.29297 2.29297C2.21687 2.36909 2.12275 2.50508 2.06445 2.93848C2.01703 3.29122 2.0072 3.74022 2.00391 4.36426L12.0059 9.03223C12.2739 9.15729 12.5835 9.15725 12.8516 9.03223L22.8525 4.36426C22.8492 3.74022 22.8404 3.29122 22.793 2.93848C22.7347 2.50495 22.6406 2.36908 22.5645 2.29297C22.4883 2.21687 22.3523 2.12275 21.9189 2.06445C21.4565 2.00229 20.8284 2 19.8574 2H5Z" fill="currentColor"/>
+                                </svg>ski_factory@mail.ru</a
+                            ><a class="burger-menu__contact-link" href="tel:+79167373050"
+                                ><svg class="burger-menu__contact-icon page__dialog-image burger-menu__image svg-icon svg-icon--hoverable" focusable="false" aria-hidden="true" width="25" height="25" viewBox="0 0 25 25" fill="none" xmlns="http://www.w3.org/2000/svg">
+                                    <path class="svg-icon__shape svg-icon__shape--fill" d="M24.0558 17.4667C24.6604 18.073 24.9999 18.8944 24.9999 19.7507C24.9999 20.607 24.6604 21.4284 24.0558 22.0347L23.1042 23.1303C14.558 31.3086 -6.23515 10.5207 1.81961 1.94904L3.01843 0.905628C3.62577 0.317948 4.43985 -0.00729417 5.28491 0.000124169C6.12998 0.0075425 6.93823 0.347026 7.53515 0.945278C7.56645 0.977623 9.4998 3.49016 9.4998 3.49016C10.0733 4.09268 10.3927 4.89299 10.3915 5.72484C10.3903 6.55668 10.0687 7.3561 9.49354 7.95701L8.28429 9.47726C8.95292 11.102 9.93599 12.5785 11.177 13.8221C12.418 15.0657 13.8926 16.0518 15.5158 16.7238L17.0444 15.5082C17.6452 14.9333 18.4443 14.6119 19.2759 14.6107C20.1075 14.6095 20.9075 14.9287 21.51 15.5019C21.51 15.5019 24.0234 17.4354 24.0558 17.4667ZM22.6211 18.9838C22.6211 18.9838 20.1244 17.0618 20.092 17.0305C19.8771 16.8174 19.5866 16.6978 19.2839 16.6978C18.9812 16.6978 18.6908 16.8174 18.4759 17.0305C18.4477 17.0576 16.3432 18.7355 16.3432 18.7355C16.2014 18.8483 16.0326 18.9223 15.8535 18.9501C15.6744 18.978 15.4911 18.9586 15.3218 18.8941C13.2175 18.1115 11.3063 16.8854 9.71771 15.2989C8.12916 13.7125 6.9005 11.8028 6.11513 9.6995C6.04643 9.52851 6.02423 9.34237 6.05081 9.16001C6.07738 8.97765 6.15177 8.80558 6.26642 8.66131C6.26642 8.66131 7.94311 6.55675 7.97128 6.52857C8.1844 6.31362 8.30398 6.02316 8.30398 5.72045C8.30398 5.41774 8.1844 5.12729 7.97128 4.91233C7.93998 4.88103 6.0181 2.3831 6.0181 2.3831C5.80007 2.18733 5.51541 2.08238 5.22248 2.08975C4.92955 2.09712 4.65054 2.21626 4.44262 2.42275L3.2438 3.46616C-2.64494 10.5426 15.3771 27.5669 21.5778 21.7071L22.5293 20.6115C22.7537 20.4056 22.8888 20.1203 22.9059 19.8163C22.9231 19.5123 22.8209 19.2136 22.6211 18.9838Z" fill="currentColor"/>
+                                </svg>+7 (916) 737-30-50</a
+                            >
+                        </div>
+                    </div>
+                </div>
             </div>
         </dialog>
         <!-- Stage media dialog -->
@@ -1991,17 +1807,12 @@
                 class="media-dialog__close"
                 type="button"
             >
-<svg class="media-dialog__close-icon svg-icon" focusable="false" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" width="44" height="44" viewBox="0 0 44 44" fill="none">
-    <path class="svg-icon__shape svg-icon__shape--stroke" d="M2 2L42 42M42 2L2 42" stroke="currentColor" stroke-width="4"/>
-</svg>
+                <svg class="media-dialog__close-icon svg-icon" focusable="false" aria-hidden="true" width="24" height="24" viewBox="0 0 23.7165 23.7165" fill="none" xmlns="http://www.w3.org/2000/svg">
+                    <path d="M17.9571 7.78843C15.7115 10.0339 15.7115 13.6746 17.9571 15.9202L23.2955 21.2586C23.8569 21.82 23.8569 22.7301 23.2955 23.2915C22.7341 23.8529 21.8239 23.8529 21.2626 23.2915L15.9241 17.9531C13.6786 15.7076 10.0379 15.7076 7.7924 17.9531L2.45397 23.2915C1.89259 23.8529 0.982413 23.8529 0.421034 23.2915C-0.140345 22.7301 -0.140345 21.82 0.421034 21.2586L5.75947 15.9202C8.00498 13.6746 8.00498 10.0339 5.75947 7.78843L0.425005 2.45397C-0.136374 1.89259 -0.136374 0.982413 0.425005 0.421034C0.986383 -0.140345 1.89656 -0.140345 2.45794 0.421034L7.7924 5.7555C10.0379 8.00101 13.6786 8.00101 15.9241 5.7555L21.2586 0.421034C21.82 -0.140344 22.7301 -0.140345 23.2915 0.421034C23.8529 0.982413 23.8529 1.89259 23.2915 2.45397L17.9571 7.78843Z" fill="currentColor"/>
+                </svg>
             </button>
             <div class="media-dialog__content" id="dialog-content"></div>
         </dialog>
         <!-- Site scripts -->
-        <script src="assets/vendor/swiper/swiper-bundle.min.js?v=985f1224c0ee"></script>
-        <script src="assets/vendor/gsap/gsap.min.js?v=3d1bea374ab1"></script>
-        <script src="assets/vendor/gsap/ScrollTrigger.min.js?v=b5bb360661f4"></script>
-        <script src="assets/js/app.js?v=be434937b709"></script>
-        <script src="assets/js/page-reveal.js?v=62b40fec94ab"></script>
     </body>
 </html>

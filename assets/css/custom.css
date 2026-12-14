@@ -992,6 +992,31 @@ dialog:where(.ski-factory-2027, .ski-factory-2027 *, [data-ski-page], [data-ski-
     .team-description:where(.ski-factory-2027, .ski-factory-2027 *, [data-ski-page], [data-ski-page] *) {
         margin-block-end: 36px;
     }
+
+    /* Both articles share rows so longer copy cannot shift a single button. */
+    .teams--aligned .team-grid {
+        grid-template-rows: repeat(6, auto);
+        row-gap: 0;
+    }
+
+    .teams--aligned .team-grid__article {
+        display: grid;
+        grid-row: span 6;
+        grid-template-rows: subgrid;
+        justify-items: start;
+    }
+
+    .teams--aligned .team-grid__link {
+        margin-block-start: 0;
+    }
+
+    .teams--aligned .team-grid__image--desktop {
+        color: #1685a8;
+    }
+
+    .teams--aligned .team-grid__image--desktop .svg-icon__shape--fill {
+        fill: currentColor;
+    }
 }
 
 /* Schedule */
@@ -2648,15 +2673,15 @@ dialog:where(.ski-factory-2027, .ski-factory-2027 *, [data-ski-page], [data-ski-
 
 .media-dialog__close:where(.ski-factory-2027, .ski-factory-2027 *, [data-ski-page], [data-ski-page] *) {
     position: absolute;
-    right: 12px;
-    top: 8px;
-    width: 44px;
-    height: 44px;
+    inset: 24px 22px auto auto;
+    width: 46px;
+    height: 46px;
     padding: 0;
     border: 0;
+    border-radius: 6.46875px;
     display: grid;
     place-items: center;
-    background: none;
+    background: #161616cc;
     color: white;
     transition: color 200ms ease;
     z-index: 5;
@@ -2684,12 +2709,6 @@ dialog:where(.ski-factory-2027, .ski-factory-2027 *, [data-ski-page], [data-ski-
     color: white;
     overflow: auto;
     overscroll-behavior: contain;
-}
-.gallery__close:where(.ski-factory-2027, .ski-factory-2027 *, [data-ski-page], [data-ski-page] *) {
-    position: relative;
-    display: grid;
-    inset: auto;
-    margin: 0 0 8px auto;
 }
 .gallery__stage:where(.ski-factory-2027, .ski-factory-2027 *, [data-ski-page], [data-ski-page] *) {
     position: relative;
@@ -2778,8 +2797,8 @@ dialog:where(.ski-factory-2027, .ski-factory-2027 *, [data-ski-page], [data-ski-
 }
 /* Mobile — Media Dialog */
 @media (width < 768px) {
-    .gallery__close:where(.ski-factory-2027, .ski-factory-2027 *, [data-ski-page], [data-ski-page] *) {
-        right: 8px;
+    .media-dialog__close:where(.ski-factory-2027, .ski-factory-2027 *, [data-ski-page], [data-ski-page] *) {
+        inset: 8px 8px auto auto;
     }
     .gallery__stage:where(.ski-factory-2027, .ski-factory-2027 *, [data-ski-page], [data-ski-page] *) {
         width: min(100%, calc((100dvh - 120px) * 320 / 345));
@@ -2817,15 +2836,6 @@ dialog:where(.ski-factory-2027, .ski-factory-2027 *, [data-ski-page], [data-ski-
 }
 .media-dialog[data-mode="video"]:where(.ski-factory-2027, .ski-factory-2027 *, [data-ski-page], [data-ski-page] *)::backdrop {
     background: #141414d9;
-}
-.media-dialog__close--video:where(.ski-factory-2027, .ski-factory-2027 *, [data-ski-page], [data-ski-page] *) {
-    position: relative;
-    display: grid;
-    float: none;
-    margin: 0 0 8px auto;
-    inset: auto;
-    color: white;
-    z-index: 2;
 }
 .video-player:where(.ski-factory-2027, .ski-factory-2027 *, [data-ski-page], [data-ski-page] *) {
     position: relative;
@@ -2880,9 +2890,6 @@ dialog:where(.ski-factory-2027, .ski-factory-2027 *, [data-ski-page], [data-ski-
     .video-player:where(.ski-factory-2027, .ski-factory-2027 *, [data-ski-page], [data-ski-page] *) {
         border-radius: 0;
     }
-    .media-dialog__close--video:where(.ski-factory-2027, .ski-factory-2027 *, [data-ski-page], [data-ski-page] *) {
-        margin-right: 12px;
-    }
 }
 
 /* Reduced Motion — Popup Close */
@@ -2897,8 +2904,8 @@ dialog:where(.ski-factory-2027, .ski-factory-2027 *, [data-ski-page], [data-ski-
 
 /* Inline SVG — popup and gallery controls */
 .media-dialog__close-icon:where(.ski-factory-2027, .ski-factory-2027 *, [data-ski-page], [data-ski-page] *) {
-    width: 30px;
-    height: 30px;
+    width: 23.7165px;
+    height: 23.7165px;
 }
 .gallery__arrow:where(.ski-factory-2027, .ski-factory-2027 *, [data-ski-page], [data-ski-page] *) {
     color: var(--navy);
@@ -3281,12 +3288,6 @@ dialog:where(.ski-factory-2027, .ski-factory-2027 *, [data-ski-page], [data-ski-
 }
 
 /* Hero — Relay and Spring Race */
-.hero-slider__content--relay:where(.ski-factory-2027, .ski-factory-2027 *, [data-ski-page], [data-ski-page] *) {
-    --race-heading-top: 8.8973cqw;
-    --race-title-size: 15.1766cqw;
-    --race-title-line: 16.5022cqw;
-    --race-title-row: 16.0463cqw;
-}
 .hero-slider__content--spring:where(.ski-factory-2027, .ski-factory-2027 *, [data-ski-page], [data-ski-page] *) {
     --race-heading-top: 6.4613cqw;
     --race-title-size: 18.2338cqw;
@@ -3305,8 +3306,8 @@ dialog:where(.ski-factory-2027, .ski-factory-2027 *, [data-ski-page], [data-ski-
 }
 .hero-slider__figure--relay:where(.ski-factory-2027, .ski-factory-2027 *, [data-ski-page], [data-ski-page] *) {
     --hero-figure-top: 23.918%;
-    --hero-figure-left: 36.2134%;
-    --hero-figure-width: 37.1901%;
+    --hero-figure-left: 36.2891%;
+    --hero-figure-width: 36.8852%;
     --hero-figure-height: 73.2346%;
 }
 .hero-slider__figure--spring:where(.ski-factory-2027, .ski-factory-2027 *, [data-ski-page], [data-ski-page] *) {
@@ -3567,12 +3568,8 @@ dialog:where(.ski-factory-2027, .ski-factory-2027 *, [data-ski-page], [data-ski-
     }
 
     /* Mobile — Relay and Spring Race */
-    .hero-slider__content--relay:where(.ski-factory-2027, .ski-factory-2027 *, [data-ski-page], [data-ski-page] *) {
-        --hero-scene-center: 72%;
-        --race-mobile-title-size: 20.5cqw;
-    }
     .hero-slider__title--race:where(.ski-factory-2027, .ski-factory-2027 *, [data-ski-page], [data-ski-page] *) {
-        font-size: var(--race-mobile-title-size, 23.125cqw);
+        font-size: 23.125cqw;
         line-height: 20.8cqw;
         text-transform: uppercase;
     }
@@ -3711,18 +3708,16 @@ dialog:where(.ski-factory-2027, .ski-factory-2027 *, [data-ski-page], [data-ski-
     position: fixed;
     inset: var(--menu-top, 11px) auto auto var(--menu-left, 0px);
     width: 543px;
-    min-height: min(751px, calc(100dvh - var(--menu-top, 11px)));
+    height: min(860px, calc(100dvh - var(--menu-top, 11px)));
     max-width: var(--menu-width, 543px);
     max-height: calc(100dvh - var(--menu-top, 11px));
     margin: 0;
-    padding: 24px 31px 24.72px 16px;
+    padding: 0;
     border: 2px solid #d7d7d7;
     border-radius: var(--menu-radius, 37px);
     color: var(--navy);
     background: #fff;
-    overflow: auto;
-    scrollbar-width: thin;
-    overscroll-behavior: contain;
+    overflow: hidden;
 }
 .burger-menu:where(.ski-factory-2027, .ski-factory-2027 *, [data-ski-page], [data-ski-page] *)::backdrop {
     background: transparent;
@@ -3733,16 +3728,28 @@ dialog:where(.ski-factory-2027, .ski-factory-2027 *, [data-ski-page], [data-ski-
     will-change: clip-path;
 }
 
+.burger-menu--animating .burger-menu__body:where(.ski-factory-2027, .ski-factory-2027 *, [data-ski-page], [data-ski-page] *) {
+    scrollbar-color: transparent transparent;
+}
+
 .burger-menu[open]:where(.ski-factory-2027, .ski-factory-2027 *, [data-ski-page], [data-ski-page] *) {
     display: flex;
     flex-direction: column;
-    align-items: start;
 }
-.burger-menu__item:where(.ski-factory-2027, .ski-factory-2027 *, [data-ski-page], [data-ski-page] *) {
-    flex-shrink: 0;
+.burger-menu__body:where(.ski-factory-2027, .ski-factory-2027 *, [data-ski-page], [data-ski-page] *) {
+    display: flex;
+    flex: 1 1 auto;
+    flex-direction: column;
+    align-items: start;
+    min-height: 0;
+    padding: 24px 19px 21px 16px;
+    overflow: auto;
+    scrollbar-width: thin;
+    overscroll-behavior: contain;
 }
 .burger-menu__brand:where(.ski-factory-2027, .ski-factory-2027 *, [data-ski-page], [data-ski-page] *) {
     display: block;
+    flex: none;
     width: 201.568px;
     height: 48.306px;
     margin-inline-start: 32.392px;
@@ -3754,30 +3761,75 @@ dialog:where(.ski-factory-2027, .ski-factory-2027 *, [data-ski-page], [data-ski-
 .burger-menu__links:where(.ski-factory-2027, .ski-factory-2027 *, [data-ski-page], [data-ski-page] *) {
     display: flex;
     flex-direction: column;
+    flex: none;
     width: 100%;
-    gap: 11px;
-    margin-top: 36.694px;
+    gap: 2px;
+    margin-top: 12.694px;
+}
+.burger-menu__group:where(.ski-factory-2027, .ski-factory-2027 *, [data-ski-page], [data-ski-page] *) {
+    display: flex;
+    flex-direction: column;
 }
 .burger-menu__link:where(.ski-factory-2027, .ski-factory-2027 *, [data-ski-page], [data-ski-page] *) {
-    padding: 11px 83px 12px 31px;
+    padding: 10px 0 10px 31px;
     border-radius: 36px;
     font-family: "Ski Factory 2027 TT Bluescreens Pro Extended", sans-serif;
     font-weight: 700;
     letter-spacing: 0.02em;
     text-decoration: none;
     font-size: 16px;
-    min-height: 43px;
-    line-height: 19.3265px;
+    min-height: 40px;
+    line-height: 20px;
     transition: background-color 200ms ease;
 }
+.burger-menu__link--race:where(.ski-factory-2027, .ski-factory-2027 *, [data-ski-page], [data-ski-page] *) {
+    color: #20dbfe;
+    font-weight: 800;
+}
+.burger-menu__bottom:where(.ski-factory-2027, .ski-factory-2027 *, [data-ski-page], [data-ski-page] *) {
+    flex: none;
+    width: 100%;
+    margin-top: auto;
+    padding: 20px 0 0 31px;
+}
+.burger-menu__home:where(.ski-factory-2027, .ski-factory-2027 *, [data-ski-page], [data-ski-page] *) {
+    width: 329px;
+    min-height: 44px;
+    margin-bottom: 32px;
+    padding: 12px 20px;
+    background: #091d40;
+    font-size: 12px;
+    line-height: 20px;
+}
+.burger-menu__footer:where(.ski-factory-2027, .ski-factory-2027 *, [data-ski-page], [data-ski-page] *) {
+    display: flex;
+    gap: 24px 49px;
+    align-items: end;
+    flex-wrap: wrap;
+}
 .burger-menu__contacts:where(.ski-factory-2027, .ski-factory-2027 *, [data-ski-page], [data-ski-page] *) {
-    display: none;
+    display: flex;
+    flex-direction: column;
+    gap: 23px;
+    font: 700 14px/20px "Ski Factory 2027 TT Bluescreens Pro Extended", sans-serif;
+}
+.burger-menu__contact-link:where(.ski-factory-2027, .ski-factory-2027 *, [data-ski-page], [data-ski-page] *) {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    text-decoration: none;
+}
+.burger-menu__image:where(.ski-factory-2027, .ski-factory-2027 *, [data-ski-page], [data-ski-page] *) {
+    flex: 0 0 25px;
+    width: 25px;
+    height: 25px;
+}
+.burger-menu__mail-icon:where(.ski-factory-2027, .ski-factory-2027 *, [data-ski-page], [data-ski-page] *) {
+    height: 18px;
 }
 .burger-menu__social:where(.ski-factory-2027, .ski-factory-2027 *, [data-ski-page], [data-ski-page] *) {
     display: flex;
     gap: 21.733px;
-    margin-top: 76px;
-    margin-inline-start: 31px;
 }
 .burger-menu__social-link:where(.ski-factory-2027, .ski-factory-2027 *, [data-ski-page], [data-ski-page] *) {
     transition: color 200ms ease;
@@ -3798,6 +3850,7 @@ dialog:where(.ski-factory-2027, .ski-factory-2027 *, [data-ski-page], [data-ski-
 }
 .burger-menu__close:where(.ski-factory-2027, .ski-factory-2027 *, [data-ski-page], [data-ski-page] *) {
     position: absolute;
+    z-index: 1;
     top: var(--menu-close-top, 20px);
     left: var(--menu-close-left, auto);
     right: auto;
@@ -3821,57 +3874,52 @@ dialog:where(.ski-factory-2027, .ski-factory-2027 *, [data-ski-page], [data-ski-
         min-height: 0;
         max-width: none;
         max-height: 100dvh;
-        padding: 37.709px 20px 35.791px;
         border: 0;
         border-radius: 0;
+    }
+    .burger-menu__body:where(.ski-factory-2027, .ski-factory-2027 *, [data-ski-page], [data-ski-page] *) {
+        padding: 23.711px 20px 14.791px;
     }
     .burger-menu__brand:where(.ski-factory-2027, .ski-factory-2027 *, [data-ski-page], [data-ski-page] *) {
         width: 137px;
         height: 32.832px;
-        margin-inline-start: 0;
+        margin-inline-start: 4.188px;
     }
     .burger-menu__links:where(.ski-factory-2027, .ski-factory-2027 *, [data-ski-page], [data-ski-page] *) {
-        gap: 18px;
-        max-width: 282px;
-        margin-top: 27.459px;
+        gap: 0;
+        margin-top: 11.457px;
     }
     .burger-menu__link:where(.ski-factory-2027, .ski-factory-2027 *, [data-ski-page], [data-ski-page] *) {
-        max-width: 244px;
-        min-height: 20px;
-        padding: 0;
+        min-height: 30px;
+        padding: 5px 0;
         border-radius: 0;
         font-size: 15px;
         line-height: 19.3265px;
     }
-    .burger-menu__contacts:where(.ski-factory-2027, .ski-factory-2027 *, [data-ski-page], [data-ski-page] *) {
+    .burger-menu__link-suffix:where(.ski-factory-2027, .ski-factory-2027 *, [data-ski-page], [data-ski-page] *) {
+        display: block;
+    }
+    .burger-menu__bottom:where(.ski-factory-2027, .ski-factory-2027 *, [data-ski-page], [data-ski-page] *) {
         display: flex;
         flex-direction: column;
-        gap: 23px;
-        margin-top: 37px;
-        margin-inline: auto;
-        font-family: "Ski Factory 2027 TT Bluescreens Pro Extended", sans-serif;
-        font-weight: 700;
-        font-size: 14px;
-        line-height: 20px;
-    }
-    .burger-menu__contact-link:where(.ski-factory-2027, .ski-factory-2027 *, [data-ski-page], [data-ski-page] *) {
-        display: flex;
         align-items: center;
-        white-space: nowrap;
-        text-decoration: none;
+        margin-top: 0;
+        padding: 12px 0 0;
+    }
+    .burger-menu__home:where(.ski-factory-2027, .ski-factory-2027 *, [data-ski-page], [data-ski-page] *) {
+        width: 276px;
+        margin-bottom: 17px;
+        background: var(--ink);
+    }
+    .burger-menu__footer:where(.ski-factory-2027, .ski-factory-2027 *, [data-ski-page], [data-ski-page] *) {
+        flex-direction: column-reverse;
+        align-items: center;
+    }
+    .burger-menu__contacts:where(.ski-factory-2027, .ski-factory-2027 *, [data-ski-page], [data-ski-page] *) {
         gap: 12px;
-    }
-    .burger-menu__image:where(.ski-factory-2027, .ski-factory-2027 *, [data-ski-page], [data-ski-page] *) {
-        width: 25px;
-        height: 25px;
-    }
-    .burger-menu__mail-icon:where(.ski-factory-2027, .ski-factory-2027 *, [data-ski-page], [data-ski-page] *) {
-        height: 18px;
     }
     .burger-menu__social:where(.ski-factory-2027, .ski-factory-2027 *, [data-ski-page], [data-ski-page] *) {
         gap: 30px;
-        margin-top: 34px;
-        margin-inline: auto;
     }
     .burger-menu__social-link:where(.ski-factory-2027, .ski-factory-2027 *, [data-ski-page], [data-ski-page] *) {
         width: 40.209px;
@@ -3901,15 +3949,8 @@ dialog:where(.ski-factory-2027, .ski-factory-2027 *, [data-ski-page], [data-ski-
     place-items: center;
 }
 .burger-menu__close-icon:where(.ski-factory-2027, .ski-factory-2027 *, [data-ski-page], [data-ski-page] *) {
-    width: 30px;
-    height: 30px;
-}
-@media (width < 768px) {
-    /* Mobile — Burger Menu Close */
-    .burger-menu__close-icon:where(.ski-factory-2027, .ski-factory-2027 *, [data-ski-page], [data-ski-page] *) {
-        width: 22px;
-        height: 22px;
-    }
+    width: min(31px, 100%);
+    height: min(31px, 100%);
 }
 @media (prefers-reduced-motion: reduce) {
     .burger-menu__link:where(.ski-factory-2027, .ski-factory-2027 *, [data-ski-page], [data-ski-page] *),
@@ -3991,7 +4032,7 @@ dialog:where(.ski-factory-2027, .ski-factory-2027 *, [data-ski-page], [data-ski-
 .footer-inquiry:where(.ski-factory-2027, .ski-factory-2027 *, [data-ski-page], [data-ski-page] *) {
     justify-self: end;
     width: min(100%, 309px);
-    margin-block-start: 4px;
+    grid-area: 1 / 3;
     text-align: end;
 }
 
@@ -4004,23 +4045,47 @@ dialog:where(.ski-factory-2027, .ski-factory-2027 *, [data-ski-page], [data-ski-
     text-decoration: none;
 }
 
-.footer-bottom:where(.ski-factory-2027, .ski-factory-2027 *, [data-ski-page], [data-ski-page] *) {
-    grid-column: 1 / -1;
+.footer-documents:where(.ski-factory-2027, .ski-factory-2027 *, [data-ski-page], [data-ski-page] *) {
     display: grid;
-    grid-template-columns: minmax(0, 1fr) max-content minmax(0, 1fr);
+    gap: 7px;
+    max-width: 370px;
+    margin-block-start: 17px;
+    font: 700 10px/20px "Ski Factory 2027 TT Bluescreens Pro Extended", sans-serif;
+    letter-spacing: 0.02em;
+}
+
+.footer-documents__link:where(.ski-factory-2027, .ski-factory-2027 *, [data-ski-page], [data-ski-page] *) {
+    color: inherit;
+    text-decoration: none;
+}
+
+.footer-documents__link:focus-visible:where(.ski-factory-2027, .ski-factory-2027 *, [data-ski-page], [data-ski-page] *) {
+    color: var(--hover-cyan);
+    outline-offset: 4px;
+}
+
+@media (hover: hover) {
+    .footer-documents__link:hover:where(.ski-factory-2027, .ski-factory-2027 *, [data-ski-page], [data-ski-page] *) {
+        color: var(--hover-cyan);
+    }
+}
+
+.footer-bottom:where(.ski-factory-2027, .ski-factory-2027 *, [data-ski-page], [data-ski-page] *) {
+    grid-area: 1 / 3 / 3 / 4;
+    display: flex;
+    flex-direction: column;
     align-items: end;
-    margin-block-start: 55px;
+    gap: 25px;
+    margin-block-start: 87px;
 }
 
 .hashtags:where(.ski-factory-2027, .ski-factory-2027 *, [data-ski-page], [data-ski-page] *) {
-    grid-column: 2;
     display: flex;
-    justify-content: center;
-    gap: 29px;
-    margin: 0;
-    padding: 0;
-    list-style: none;
-    font: 500 14px / 23px "Ski Factory 2027 TT Bluescreens Pro Extended", sans-serif;
+    flex-direction: column;
+    align-items: end;
+    gap: 7px;
+    font: 500 12px/23px "Ski Factory 2027 TT Bluescreens Pro Extended", sans-serif;
+    letter-spacing: 0.02em;
 }
 
 .hashtags__mobile:where(.ski-factory-2027, .ski-factory-2027 *, [data-ski-page], [data-ski-page] *) {
@@ -4028,8 +4093,6 @@ dialog:where(.ski-factory-2027, .ski-factory-2027 *, [data-ski-page], [data-ski-
 }
 
 .footer-social:where(.ski-factory-2027, .ski-factory-2027 *, [data-ski-page], [data-ski-page] *) {
-    grid-column: 3;
-    justify-self: end;
     display: flex;
     align-items: center;
     gap: 18.52px;
@@ -4050,14 +4113,15 @@ dialog:where(.ski-factory-2027, .ski-factory-2027 *, [data-ski-page], [data-ski-
 .footer-credit:where(.ski-factory-2027, .ski-factory-2027 *, [data-ski-page], [data-ski-page] *) {
     position: relative;
     isolation: isolate;
-    grid-column: 1 / -1;
+    grid-area: 2 / 2 / 3 / 3;
+    align-self: end;
     justify-self: center;
     display: flex;
     align-items: end;
     justify-content: center;
-    width: min(412px, 100%);
+    width: min(412px, 40cqw);
     min-height: 44px;
-    margin-block-start: 10px;
+    margin-block-start: 102px;
     padding-block-end: 7px;
     color: #07173a;
 }
@@ -4108,16 +4172,33 @@ dialog:where(.ski-factory-2027, .ski-factory-2027 *, [data-ski-page], [data-ski-
         }
 
         .footer-bottom:where(.ski-factory-2027, .ski-factory-2027 *, [data-ski-page], [data-ski-page] *) {
-            display: flex;
-            flex-direction: column;
-            align-items: center;
-            gap: 18px;
-            margin-block-start: 34px;
+            grid-area: 2 / 3;
+            margin-block-start: 20px;
+        }
+
+        .footer-documents:where(.ski-factory-2027, .ski-factory-2027 *, [data-ski-page], [data-ski-page] *) {
+            margin-block: 20px 28px;
+        }
+
+        .footer-inquiry__text:where(.ski-factory-2027, .ski-factory-2027 *, [data-ski-page], [data-ski-page] *) {
+            font-size: 15px;
+            line-height: 20px;
         }
 
         .hashtags:where(.ski-factory-2027, .ski-factory-2027 *, [data-ski-page], [data-ski-page] *) {
-            flex-wrap: wrap;
-            gap: 6px 20px;
+            font-size: 10px;
+        }
+
+        .footer-social:where(.ski-factory-2027, .ski-factory-2027 *, [data-ski-page], [data-ski-page] *) {
+            gap: 10px;
+        }
+
+        .footer-credit__mark:where(.ski-factory-2027, .ski-factory-2027 *, [data-ski-page], [data-ski-page] *) {
+            width: min(60%, 166px);
+        }
+
+        .footer-credit:where(.ski-factory-2027, .ski-factory-2027 *, [data-ski-page], [data-ski-page] *) {
+            width: 100%;
         }
     }
 }
@@ -4127,7 +4208,7 @@ dialog:where(.ski-factory-2027, .ski-factory-2027 *, [data-ski-page], [data-ski-
     .page__footer:where(.ski-factory-2027, .ski-factory-2027 *, [data-ski-page], [data-ski-page] *) {
         width: 100%;
         margin-inline: 0;
-        border-radius: 20px 20px 0 0;
+        border-radius: 16px;
         background-image: url("../images/footer-shade-mobile.webp");
     }
 
@@ -4135,7 +4216,7 @@ dialog:where(.ski-factory-2027, .ski-factory-2027 *, [data-ski-page], [data-ski-
         display: flex;
         flex-direction: column;
         align-items: center;
-        padding: 34.4px 0 0;
+        padding: 62px 20px 0;
         text-align: center;
     }
 
@@ -4152,26 +4233,32 @@ dialog:where(.ski-factory-2027, .ski-factory-2027 *, [data-ski-page], [data-ski-
     }
 
     .footer-inquiry:where(.ski-factory-2027, .ski-factory-2027 *, [data-ski-page], [data-ski-page] *) {
-        width: min(calc(100% - 10px), 309px);
+        width: 100%;
         margin-block-start: 24px;
         text-align: center;
     }
 
     .footer-inquiry__text:where(.ski-factory-2027, .ski-factory-2027 *, [data-ski-page], [data-ski-page] *),
     .hashtags:where(.ski-factory-2027, .ski-factory-2027 *, [data-ski-page], [data-ski-page] *) {
-        font: 500 12px / 16px "Ski Factory 2027 TT Bluescreens Pro Expanded", sans-serif;
+        font: 500 12px/16px "Ski Factory 2027 TT Bluescreens Pro Expanded", sans-serif;
+    }
+
+    .footer-documents:where(.ski-factory-2027, .ski-factory-2027 *, [data-ski-page], [data-ski-page] *) {
+        max-width: 280px;
+        margin-block-start: 24px;
+        gap: 6px;
+        line-height: 22px;
     }
 
     .footer-bottom:where(.ski-factory-2027, .ski-factory-2027 *, [data-ski-page], [data-ski-page] *) {
         display: flex;
-        flex-direction: column;
         align-items: center;
-        gap: 22.3px;
-        margin-block-start: 24.6px;
+        gap: 24px;
+        margin-block-start: 24px;
     }
 
     .hashtags:where(.ski-factory-2027, .ski-factory-2027 *, [data-ski-page], [data-ski-page] *) {
-        flex-direction: column;
+        align-items: center;
         gap: 8px;
     }
 
@@ -4192,10 +4279,11 @@ dialog:where(.ski-factory-2027, .ski-factory-2027 *, [data-ski-page], [data-ski-
     }
 
     .footer-credit:where(.ski-factory-2027, .ski-factory-2027 *, [data-ski-page], [data-ski-page] *) {
-        width: min(320px, 100%);
-        min-height: 34px;
-        margin-block-start: 34px;
-        padding-block-end: 5px;
+        align-self: center;
+        width: min(284px, 100%);
+        min-height: 39px;
+        margin-block-start: 24px;
+        padding-block-end: 9px;
     }
 
     .footer-credit__mark:where(.ski-factory-2027, .ski-factory-2027 *, [data-ski-page], [data-ski-page] *) {
@@ -4580,7 +4668,7 @@ main:where(.ski-factory-2027, .ski-factory-2027 *, [data-ski-page], [data-ski-pa
 /* Home — Page */
 @media (width < 768px) {
     .page__home:where(.ski-factory-home, .ski-factory-home *, [data-ski-page="home"], [data-ski-page="home"] *) {
-        margin-block-end: 10px;
+        margin-block-end: 40px;
     }
 }
 
@@ -4596,13 +4684,6 @@ main:where(.ski-factory-2027, .ski-factory-2027 *, [data-ski-page], [data-ski-pa
     fill: var(--navy);
 }
 
-/* Home — Burger Menu */
-@media (min-width: 768px) {
-    .burger-menu__social:where(.ski-factory-home, .ski-factory-home *, [data-ski-page="home"], [data-ski-page="home"] *) {
-        margin-block-start: auto;
-    }
-}
-
 .hero__park-mark:where(.ski-factory-home, .ski-factory-home *, [data-ski-page="home"], [data-ski-page="home"] *) {
     display: none;
 }
@@ -4613,6 +4694,33 @@ main:where(.ski-factory-2027, .ski-factory-2027 *, [data-ski-page], [data-ski-pa
 }
 
 /* Home — Hero Slider */
+.hero--home .hero-slider__slide {
+    display: flex;
+    height: auto;
+}
+
+.hero--home .hero-slider__slide[hidden] {
+    display: none;
+}
+
+.hero--home .hero-slider__content {
+    flex: 1 1 auto;
+    min-width: 0;
+    padding-inline: 6.781cqw;
+    padding-block-end: 8.793cqw;
+}
+
+.hero--home .hero-slider__bottom {
+    padding-inline-start: 0;
+}
+
+@media (width < 768px) {
+    .hero--home .hero-slider__content {
+        padding-inline: 6.25cqw;
+        padding-block-end: 4.375cqw;
+    }
+}
+
 .hero-slider__note:where(.ski-factory-home, .ski-factory-home *, [data-ski-page="home"], [data-ski-page="home"] *) {
     display: none;
 }
@@ -4703,6 +4811,8 @@ main:where(.ski-factory-2027, .ski-factory-2027 *, [data-ski-page], [data-ski-pa
 
 .hero-stages__drum--rolling .hero-stages__mask:where(.ski-factory-home, .ski-factory-home *, [data-ski-page="home"], [data-ski-page="home"] *) {
     visibility: visible;
+    pointer-events: auto;
+    cursor: pointer;
 }
 
 .hero-stages__drum--rolling .hero-stages__digit:where(.ski-factory-home, .ski-factory-home *, [data-ski-page="home"], [data-ski-page="home"] *) {
@@ -4813,5 +4923,1275 @@ main:where(.ski-factory-2027, .ski-factory-2027 *, [data-ski-page], [data-ski-pa
         margin-block-start: 10.67px;
         font-size: 12.81px;
         line-height: 10.31px;
+    }
+}
+
+/* Relay — Header and Hero Slider */
+:is(.hero--relay, .hero--spring) .header__logo-mark {
+    fill: var(--cyan);
+}
+
+:is(.hero--relay, .hero--spring):where(:not(.hero--home)) .hero__park-mark,
+:is(.hero--relay, .hero--spring):where(:not(.hero--home)) .header__action-link--partnership,
+:is(.hero--relay, .hero--spring):where(:not(.hero--home)) .header__action-link--volunteer,
+:is(.page__body--stage2, .page__body--stage3) .hero-slider__link {
+    display: none;
+}
+
+:is(.hero--relay, .hero--spring) .hero-slider__arrow {
+    color: var(--navy);
+}
+
+:is(.hero--relay, .hero--spring) .hero-slider__arrow:hover {
+    color: var(--hover-cyan);
+}
+
+:is(.hero--relay, .hero--spring) .hero-slider__outline-shape {
+    fill-opacity: 1;
+}
+
+.hero-slider__sponsor:where(.ski-factory-2027 *, [data-ski-page] *) {
+    display: block;
+    width: 30.105cqw;
+    height: auto;
+}
+
+:is(.hero-slider__content--relay, .hero-slider__content--event):where(.ski-factory-2027 *, [data-ski-page] *) {
+    --race-heading-top: 8.824cqw;
+    --race-title-size: 15.052cqw;
+    --race-title-line: 16.367cqw;
+    --race-title-row: 25.527cqw;
+}
+
+:is(.hero-slider__content--relay, .hero-slider__content--event) .hero-slider__scene {
+    --hero-scene-width: max(100cqw, 152.8474cqh);
+    --hero-scene-ratio: 1342 / 878;
+}
+
+@media (width >= 768px) {
+    /* Desktop — Relay Header */
+    @container (width >= 1150px) {
+        :is(.hero--relay, .hero--spring):where(:not(.hero--home)) .header {
+            grid-template-columns: 156px minmax(0, 1fr) var(--header-brand-width) minmax(0, 1fr) 36px;
+        }
+
+        :is(.hero--relay, .hero--spring):where(:not(.hero--home)) .header__actions {
+            justify-content: stretch;
+        }
+
+        :is(.hero--relay, .hero--spring):where(:not(.hero--home)) .header__action-link--participation {
+            width: 100%;
+        }
+
+        :is(.hero--relay, .hero--spring):where(:not(.hero--home)) .header__brand {
+            grid-column: 3;
+        }
+
+        :is(.hero--relay, .hero--spring):where(:not(.hero--home)) .header__contact {
+            display: contents;
+        }
+
+        :is(.hero--relay, .hero--spring):where(:not(.hero--home)) .header__phone,
+        :is(.hero--relay, .hero--spring):where(:not(.hero--home)) .header__social,
+        :is(.hero--relay, .hero--spring):where(:not(.hero--home)) .header__menu-toggle {
+            margin-block-start: calc(23 * var(--header-unit));
+        }
+
+        :is(.hero--relay, .hero--spring):where(:not(.hero--home)) .header__phone {
+            grid-area: 1 / 2;
+            width: 256px;
+            margin-inline-start: min(3cqw, 40px);
+        }
+
+        :is(.hero--relay, .hero--spring):where(:not(.hero--home)) .header__social {
+            gap: 18.33px;
+            justify-self: end;
+            margin-inline-end: 60px;
+        }
+
+        :is(.hero--relay, .hero--spring):where(:not(.hero--home)) .header__social-link {
+            width: 36.5px;
+        }
+    }
+
+    /* Desktop — Relay Hero */
+    :is(.hero-slider__content--relay, .hero-slider__content--event) .hero-slider__place-break {
+        display: none;
+    }
+
+    :is(.hero-slider__content--relay, .hero-slider__content--event) .hero-slider__sponsor {
+        position: absolute;
+        inset-block-start: 15.95cqw;
+        inset-inline-start: 0.3cqw;
+    }
+
+    :is(.hero-slider__content--relay, .hero-slider__content--event) .hero-slider__title {
+        height: var(--race-title-row);
+    }
+
+    :is(.hero-slider__content--relay, .hero-slider__content--event) .hero-slider__title-text {
+        position: relative;
+        height: 100%;
+    }
+
+    :is(.hero-slider__content--relay, .hero-slider__content--event) .hero-slider__wordmark {
+        width: 33.11cqw;
+        height: 4.083cqw;
+        margin-inline-start: 0.3cqw;
+    }
+
+    :is(.hero-slider__content--relay, .hero-slider__content--event):where(.ski-factory-2027 *, [data-ski-page] *) {
+        min-height: 65.5224cqw;
+        padding-block-end: 8.793cqw;
+    }
+
+    :is(.hero-slider__content--relay, .hero-slider__content--event) .hero-slider__bottom {
+        padding-block-start: 3.43cqw;
+    }
+
+    :is(.page__body--stage2, .page__body--stage3) .hero-slider__info {
+        align-self: start;
+    }
+
+    :is(.page__body--stage2, .page__body--stage3) .hero-slider__text {
+        margin: 0;
+    }
+
+    :is(.page__body--stage2, .page__body--stage3) .hero-slider__bottom {
+        min-height: calc(198px + 3.43cqw);
+    }
+}
+
+@media (width < 768px) {
+    /* Mobile — Relay Header and Hero */
+    :is(.hero--relay, .hero--spring):where(:not(.hero--home)) {
+        border-radius: 20px;
+    }
+
+    :is(.hero--relay, .hero--spring):where(:not(.hero--home)) .header {
+        height: 51px;
+        padding-inline: 20px 22px;
+        background-image: url("../images/relay/header-mobile.svg");
+    }
+
+    :is(.hero-slider__content--relay, .hero-slider__content--event):where(.ski-factory-2027 *, [data-ski-page] *) {
+        --hero-scene-center: 50%;
+        min-height: max(520px, 154.933cqw);
+        padding: 19.733cqw 5.333cqw 3.733cqw;
+    }
+
+    :is(.hero-slider__content--relay, .hero-slider__content--event) .hero-slider__title {
+        font-size: 22.219cqw;
+        line-height: 18.334cqw;
+        max-width: 65.07cqw;
+    }
+
+    :is(.hero-slider__content--relay, .hero-slider__content--event) .hero-slider__sponsor {
+        width: 38.5cqw;
+        margin-block: 1.33cqw 2.8cqw;
+    }
+
+    :is(.hero-slider__content--relay, .hero-slider__content--event) .hero-slider__wordmark {
+        width: 40.8cqw;
+        height: 5.04cqw;
+    }
+
+    :is(.hero-slider__content--relay, .hero-slider__content--event) .hero-slider__bottom {
+        padding-block-start: 0;
+        padding-inline-start: 1px;
+    }
+
+    :is(.hero-slider__content--relay, .hero-slider__content--event) .hero-slider__text {
+        margin-block-start: 0;
+    }
+
+    :is(.hero-slider__content--relay, .hero-slider__content--event) .hero-slider__scene {
+        --hero-scene-width: max(100cqw, 64.544cqh);
+        --hero-scene-ratio: 375 / 581;
+    }
+
+    :is(.hero-slider__content--relay, .hero-slider__content--event) .hero-slider__backdrop {
+        position: absolute;
+        max-width: none;
+        width: 227.84%;
+        height: 96.21%;
+        left: -63.52%;
+        bottom: 0;
+    }
+
+    :is(.hero-slider__content--relay, .hero-slider__content--event) .hero-slider__scene::before {
+        background-color: var(--navy);
+        height: 4%;
+    }
+
+    :is(.hero-slider__content--relay, .hero-slider__content--event) .hero-slider__scene::after {
+        opacity: 0.45;
+    }
+
+    .hero-slider__figure--relay:where(.ski-factory-2027 *, [data-ski-page] *) {
+        --hero-figure-top: 26.678%;
+        --hero-figure-left: 18.933%;
+        --hero-figure-width: 84.533%;
+        --hero-figure-height: 70.91%;
+    }
+
+    :is(.page__body--stage2, .page__body--stage3) .hero-slider__stage {
+        display: none;
+    }
+
+    :is(.page__body--stage2, .page__body--stage3) .hero-slider__text {
+        margin-block-end: 67px;
+    }
+}
+
+/* Relay — Organizers and Video */
+:is(.page__body--stage2, .page__body--stage3) .organizers {
+    border-radius: 42px;
+}
+
+:is(.page__body--stage2, .page__body--stage3) .video {
+    grid-template-columns: minmax(0, 1fr);
+    max-width: 1136px;
+    gap: 40px;
+}
+
+:is(.page__body--stage2, .page__body--stage3) .video__title {
+    font-size: 72px;
+    line-height: 74px;
+    text-align: center;
+}
+
+:is(.page__body--stage2, .page__body--stage3) .video-cover {
+    aspect-ratio: 1136 / 640;
+    border-radius: 42px;
+}
+
+:is(.page__body--stage2, .page__body--stage3) .video-play {
+    width: 127px;
+}
+
+:is(.page__body--stage2, .page__body--stage3) .video-play__image {
+    width: 48px;
+    height: 55px;
+}
+
+@media (width >= 768px) {
+    /* Desktop — Relay Intro and Video */
+    :is(.page__body--stage2, .page__body--stage3) .intro {
+        margin-block: 74px 106px;
+    }
+
+    :is(.page__body--stage2, .page__body--stage3) .video-cover::after {
+        content: none;
+    }
+}
+
+/* Relay — Tracks */
+:is(.page__body--stage2, .page__body--stage3) .tabs {
+    max-width: 454px;
+}
+
+:is(.page__body--stage2, .page__body--stage3) .tabs__button {
+    padding-inline: 8px;
+    min-width: 0;
+}
+
+:is(.page__body--stage2, .page__body--stage3) .tabs__button--relay {
+    width: auto;
+    padding-inline: 15px;
+}
+
+:is(.page__body--stage2, .page__body--stage3) .map-preview {
+    margin-block-start: 0;
+    border: 0;
+    border-radius: 42px;
+    background: linear-gradient(140.16deg, #05d3ff, #105a7d);
+    padding: 4px;
+}
+
+:is(.page__body--stage2, .page__body--stage3) .map-preview__image {
+    border-radius: 38px;
+    object-fit: cover;
+}
+
+@media (width >= 768px) {
+    :is(.page__body--stage2, .page__body--stage3) .routes {
+        grid-template-columns: minmax(395px, 454fr) minmax(0, 619fr);
+        row-gap: 43px;
+    }
+
+    :is(.page__body--stage2, .page__body--stage3) .routes__copy {
+        gap: var(--route-stats-gap, 36px);
+    }
+
+    /* Reserve space for the longest relay description after leaving the short course. */
+    :is(.page__body--stage2, .page__body--stage3) .routes:has(.tabs__button--compact[aria-selected="false"]) {
+        --route-stats-gap: 30px;
+        min-height: 706px;
+        row-gap: 42px;
+    }
+
+    :is(.page__body--stage2, .page__body--stage3) .tabs__button {
+        letter-spacing: 0.02em;
+    }
+
+    :is(.page__body--stage2, .page__body--stage3) .tabs__button--compact {
+        width: 115px;
+    }
+
+    :is(.page__body--stage2, .page__body--stage3) .tabs {
+        column-gap: clamp(8px, 4vw - 35px, 18px);
+    }
+}
+
+/* Relay — Prices and Schedule */
+:is(.page__body--stage2, .page__body--stage3) .price-artwork {
+    clip-path: none;
+    background:
+        url("../images/relay/prices.webp") center / 100% 100% no-repeat,
+        url("../images/relay/prices.svg") center / 100% 100% no-repeat;
+}
+
+:is(.page__body--stage2, .page__body--stage3) .schedule-art {
+    background:
+        url("../images/relay/starts.webp") center / 100% 100% no-repeat,
+        url("../images/relay/starts.svg") center / 100% 100% no-repeat;
+}
+
+@media (width >= 768px) {
+    :is(.page__body--stage2, .page__body--stage3) .price-panel {
+        max-width: 1165px;
+    }
+
+    :is(.page__body--stage2, .page__body--stage3) .price-content {
+        padding-bottom: 38px;
+    }
+
+    :is(.page__body--stage2, .page__body--stage3) .price-content__title {
+        margin-bottom: 34px;
+    }
+
+    :is(.page__body--stage2, .page__body--stage3) .price-content__group {
+        border-top: 1px solid var(--white);
+    }
+
+    :is(.page__body--stage2, .page__body--stage3) .fine {
+        max-width: 50%;
+        margin-top: 45px;
+    }
+
+    :is(.page__body--stage2, .page__body--stage3) .data-row__price {
+        text-align: end;
+    }
+
+    :is(.page__body--stage2, .page__body--stage3) .schedule__title {
+        margin-bottom: 42px;
+    }
+
+    :is(.page__body--stage2, .page__body--stage3) .schedule__rows {
+        display: grid;
+        gap: 40px;
+        padding-bottom: 125px;
+    }
+
+    :is(.page__body--stage2, .page__body--stage3) .schedule__row {
+        min-height: 30px;
+        grid-template-columns: 24.6% 1fr auto;
+    }
+
+    :is(.page__body--stage2, .page__body--stage3) .schedule__value {
+        line-height: 30px;
+    }
+}
+
+@media (768px <= width < 1100px) {
+    /* Compact Desktop — Relay Team Buttons */
+    :is(.page__body--stage2, .page__body--stage3) .team-grid__note {
+        min-height: 100px;
+    }
+
+    /* Compact Desktop — Relay Prices and Schedule */
+    :is(.page__body--stage2, .page__body--stage3) .schedule__title {
+        padding-inline: 40% 40px;
+    }
+
+    :is(.page__body--stage2, .page__body--stage3) .schedule__rows {
+        padding-inline: 9% 8%;
+    }
+
+    :is(.page__body--stage2, .page__body--stage3) .schedule__row {
+        column-gap: 12px;
+    }
+
+    :is(.page__body--stage2, .page__body--stage3) .schedule__value {
+        font-size: 20px;
+    }
+
+    :is(.page__body--stage2, .page__body--stage3) .price-content {
+        padding-bottom: 70px;
+    }
+
+    :is(.page__body--stage2, .page__body--stage3) .fine {
+        max-width: none;
+    }
+
+    :is(.page__body--stage2, .page__body--stage3) .tabs__button--relay {
+        font-size: 16px;
+        padding-inline: 10px;
+    }
+
+    :is(.page__body--stage2, .page__body--stage3) .data-row:not(.schedule__row) {
+        grid-template-columns: minmax(0, 1fr) 215px 170px;
+        column-gap: 10px;
+    }
+}
+
+@media (width >= 1100px) {
+    :is(.page__body--stage2, .page__body--stage3) .data-row:not(.schedule__row) {
+        grid-template-columns: 47.65% 30% 1fr;
+    }
+}
+
+/* Relay — Teams */
+:is(.page__body--stage2, .page__body--stage3) .team-description__paragraph {
+    display: block;
+    margin-top: 10px;
+}
+
+:is(.page__body--stage2, .page__body--stage3) .team-grid__note {
+    min-height: 75px;
+}
+
+@media (width >= 768px) {
+    /* Desktop — Relay Benefits and Start Number */
+    :is(.page__body--stage2, .page__body--stage3) .benefits {
+        margin-top: 80px;
+    }
+
+    :is(.page__body--stage2, .page__body--stage3) .information-panel {
+        padding-block: 65px 71px;
+    }
+
+    :is(.page__body--stage2, .page__body--stage3) .information-panel:has(.information-panel__summary[aria-expanded="true"]) {
+        padding-block-start: 121px;
+        border-radius: 42px;
+    }
+
+    :is(.page__body--stage2, .page__body--stage3) .information-panel::before,
+    :is(.page__body--stage2, .page__body--stage3) .information-panel::after {
+        top: calc(50% + 44px);
+    }
+
+    :is(.page__body--stage2, .page__body--stage3) .information-panel:has(.information-panel__summary[aria-expanded="true"])::before,
+    :is(.page__body--stage2, .page__body--stage3) .information-panel:has(.information-panel__summary[aria-expanded="true"])::after {
+        top: calc(50% + 25.5px);
+    }
+
+    :is(.page__body--stage2, .page__body--stage3) .information-panel__glow--bottom {
+        bottom: -186.15px;
+    }
+
+    :is(.page__body--stage2, .page__body--stage3) .information-panel__summary {
+        min-height: 45px;
+    }
+
+    :is(.page__body--stage2, .page__body--stage3) .information-panel__summary[aria-expanded="true"],
+    :is(.page__body--stage2, .page__body--stage3) .information-panel__summary--last {
+        min-height: 33px;
+    }
+
+    :is(.page__body--stage2, .page__body--stage3) .information-panel__icon {
+        margin-inline-end: 5px;
+    }
+
+    :is(.page__body--stage2, .page__body--stage3) .information-panel__details--last {
+        margin-top: 32px;
+    }
+
+    :is(.page__body--stage2, .page__body--stage3) .information-panel__details--last:has(.information-panel__summary[aria-expanded="true"]) {
+        margin-top: 25px;
+    }
+
+    :is(.page__body--stage2, .page__body--stage3) .team-lead__company {
+        display: none;
+    }
+
+    :is(.page__body--stage2, .page__body--stage3) .team-description {
+        margin-block-end: 49px;
+    }
+
+    /* Desktop — Relay Location */
+    :is(.page__body--stage2, .page__body--stage3) .location {
+        max-width: 1165px;
+    }
+
+    :is(.page__body--stage2, .page__body--stage3) .location-copy {
+        align-self: start;
+        padding-block-start: 16px;
+    }
+
+    :is(.page__body--stage2, .page__body--stage3) .transport__subtitle {
+        line-height: 21px;
+    }
+}
+
+/* Desktop — Relay Accordion Motion */
+@media (width >= 768px) and (prefers-reduced-motion: no-preference) {
+    :is(.page__body--stage2, .page__body--stage3) .information-panel {
+        transition: padding-block-start 280ms ease-in-out;
+    }
+
+    :is(.page__body--stage2, .page__body--stage3) .information-panel::before,
+    :is(.page__body--stage2, .page__body--stage3) .information-panel::after {
+        transition: top 280ms ease-in-out;
+    }
+
+    :is(.page__body--stage2, .page__body--stage3) .information-panel__summary {
+        transition: min-height 280ms ease-in-out;
+    }
+
+    :is(.page__body--stage2, .page__body--stage3) .information-panel__details--last {
+        transition: margin-top 280ms ease-in-out;
+    }
+}
+
+/* Relay — Merch Banner */
+@media (min-width: 1200px) {
+    :is(.page__body--stage2, .page__body--stage3) .merch {
+        min-height: 594px;
+        justify-content: space-between;
+        gap: 0;
+    }
+}
+
+/* Relay — Photos and Partners */
+:is(.page__body--stage2, .page__body--stage3) .photos {
+    position: relative;
+}
+
+:is(.page__body--stage2, .page__body--stage3) .photos__arrow {
+    display: none;
+    position: absolute;
+    bottom: 34px;
+    padding: 0;
+    border: 0;
+    background: transparent;
+    color: #08183b;
+    cursor: pointer;
+}
+
+@media (min-width: 768px) {
+    :is(.page__body--stage2, .page__body--stage3) .photos__arrow:not([hidden]) {
+        display: flex;
+    }
+}
+
+:is(.page__body--stage2, .page__body--stage3) .photos__arrow--prev {
+    left: 0;
+}
+
+:is(.page__body--stage2, .page__body--stage3) .photos__arrow--next {
+    right: 0;
+}
+
+:is(.page__body--stage2, .page__body--stage3) .photos__arrow:is(:hover, :focus-visible) {
+    color: #0074cb;
+}
+
+:is(.page__body--stage2, .page__body--stage3) .race-photos__button {
+    border-radius: 42px;
+}
+
+/* Relay — Partners */
+:is(.page__body--stage2, .page__body--stage3) .partners__title {
+    margin-bottom: 36px;
+}
+
+:is(.page__body--stage2, .page__body--stage3) .partner-grid {
+    grid-template-columns: repeat(6, minmax(0, 1fr));
+}
+
+:is(.page__body--stage2, .page__body--stage3) .partner-card {
+    grid-column: span 2;
+    height: 150px;
+    aspect-ratio: auto;
+    order: initial;
+}
+
+:is(.page__body--stage2, .page__body--stage3) .partner-card--park,
+:is(.page__body--stage2, .page__body--stage3) .partner-card--symbol {
+    grid-column: span 3;
+}
+
+:is(.page__body--stage2, .page__body--stage3) .partner-radio,
+:is(.page__body--stage2, .page__body--stage3) .partner-race {
+    height: auto;
+}
+
+:is(.page__body--stage2, .page__body--stage3) .partner-radio {
+    width: min(186px, 90%);
+    mix-blend-mode: multiply;
+}
+
+:is(.page__body--stage2, .page__body--stage3) .partner-race {
+    width: min(114.593px, 85%);
+}
+
+@media (min-width: 768px) {
+    :is(.page__body--stage2, .page__body--stage3) .partners {
+        max-width: 1167px;
+    }
+
+    :is(.page__body--stage2, .page__body--stage3) .partner-symbol {
+        width: 73.405px;
+        height: auto;
+    }
+
+    :is(.page__body--stage2, .page__body--stage3) .partner-park {
+        width: min(222.844px, 85%);
+        height: auto;
+    }
+
+    :is(.page__body--stage2, .page__body--stage3) .partner-sport--wide {
+        width: min(252.598px, 85%);
+        height: auto;
+    }
+}
+
+@media (width >= 1280px) {
+    /* Desktop — Relay Intro and Location */
+    :is(.page__body--stage2, .page__body--stage3) .intro {
+        padding-inline-start: 96px;
+        max-width: 1060px;
+    }
+
+    :is(.page__body--stage2, .page__body--stage3) .transport {
+        gap: 64px;
+        grid-template-columns: 483px 1fr;
+    }
+
+    :is(.page__body--stage2, .page__body--stage3) .transport__text {
+        letter-spacing: normal;
+    }
+}
+
+@media (width < 768px) {
+    /* Mobile — Relay Intro, Organizers and Video */
+    :is(.page__body--stage2, .page__body--stage3) .intro__title,
+    :is(.page__body--stage2, .page__body--stage3) .benefits__title,
+    :is(.page__body--stage2, .page__body--stage3) .teams__title {
+        max-width: 335px;
+    }
+
+    :is(.page__body--stage2, .page__body--stage3) .organizers {
+        flex-direction: row;
+        padding: 23px 16px;
+        gap: 10px;
+        border-radius: 16px;
+    }
+
+    :is(.page__body--stage2, .page__body--stage3) .organizers__group {
+        gap: 15px;
+        width: min(40%, 121px);
+        line-height: 0;
+    }
+
+    :is(.page__body--stage2, .page__body--stage3) .organizers__link {
+        width: 100%;
+    }
+
+    :is(.page__body--stage2, .page__body--stage3) .organizers__image {
+        max-width: 100%;
+        width: 121px;
+    }
+
+    :is(.page__body--stage2, .page__body--stage3) .organizers__image--secondary {
+        width: 113px;
+        height: 32px;
+    }
+
+    :is(.page__body--stage2, .page__body--stage3) .organizers__image:not(.organizers__image--secondary) {
+        height: 33px;
+    }
+
+    :is(.page__body--stage2, .page__body--stage3) .video {
+        gap: 20px;
+    }
+
+    :is(.page__body--stage2, .page__body--stage3) .video__title {
+        max-width: none;
+        text-align: left;
+        font-size: 32px;
+        line-height: 30px;
+    }
+
+    :is(.page__body--stage2, .page__body--stage3) .video-cover {
+        border-radius: 16px;
+    }
+
+    :is(.page__body--stage2, .page__body--stage3) .video-play {
+        width: 50px;
+    }
+
+    :is(.page__body--stage2, .page__body--stage3) .video-play__image {
+        width: 19px;
+        height: 22px;
+    }
+
+    /* Mobile — Relay Tracks */
+    :is(.page__body--stage2, .page__body--stage3) .routes,
+    :is(.page__body--stage2, .page__body--stage3) .route-heading,
+    :is(.page__body--stage2, .page__body--stage3) .routes__copy {
+        gap: 20px;
+    }
+
+    :is(.page__body--stage2, .page__body--stage3) .tabs {
+        display: flex;
+        max-width: 335px;
+    }
+
+    :is(.page__body--stage2, .page__body--stage3) .tabs__button {
+        white-space: nowrap;
+    }
+
+    :is(.page__body--stage2, .page__body--stage3) .tabs__button--relay {
+        width: max-content;
+        padding-inline: 12px;
+    }
+
+    :is(.page__body--stage2, .page__body--stage3) .map-preview {
+        border-radius: 16px;
+        padding: 2px;
+    }
+
+    :is(.page__body--stage2, .page__body--stage3) .map-preview__image {
+        border-radius: 14px;
+    }
+
+    :is(.page__body--stage2, .page__body--stage3) .route-stats {
+        min-height: 101px;
+        border-radius: 16px;
+    }
+
+    /* Mobile — Relay Prices */
+    :is(.page__body--stage2, .page__body--stage3) .price-artwork {
+        background-image: url("../images/relay/prices-mobile.webp"), url("../images/relay/prices-mobile.svg");
+    }
+
+    :is(.page__body--stage2, .page__body--stage3) .price-artwork::before,
+    :is(.page__body--stage2, .page__body--stage3) .price-artwork::after,
+    :is(.page__body--stage2, .page__body--stage3) .schedule-art::after,
+    :is(.page__body--stage2, .page__body--stage3) .team-grid__article--secondary::before {
+        content: none;
+    }
+
+    :is(.page__body--stage2, .page__body--stage3) .price-content {
+        padding: 14px 20px;
+    }
+
+    :is(.page__body--stage2, .page__body--stage3) .price-content__title {
+        margin-bottom: 20px;
+    }
+
+    :is(.page__body--stage2, .page__body--stage3) .data-row:not(.schedule__row) {
+        min-height: 51px;
+    }
+
+    /* Mobile — Relay Benefits and Start Number */
+    :is(.page__body--stage2, .page__body--stage3) .benefits__title {
+        line-height: 30px;
+    }
+
+    :is(.page__body--stage2, .page__body--stage3) .benefit-list {
+        max-width: 335px;
+    }
+
+    :is(.page__body--stage2, .page__body--stage3) .information {
+        padding-block: 29px 38px;
+        border-radius: 16px;
+    }
+
+    :is(.page__body--stage2, .page__body--stage3) .information__title {
+        margin-bottom: 20px;
+    }
+
+    :is(.page__body--stage2, .page__body--stage3) .information-panel__summary {
+        gap: 20px;
+    }
+
+    :is(.page__body--stage2, .page__body--stage3) .information-panel__label {
+        max-width: 279px;
+    }
+
+    :is(.page__body--stage2, .page__body--stage3) .information-panel__details--separated {
+        margin-top: 20px;
+    }
+
+    /* Mobile — Relay Teams */
+    :is(.page__body--stage2, .page__body--stage3) .teams__title-break {
+        display: none;
+    }
+
+    :is(.page__body--stage2, .page__body--stage3) .team-grid {
+        width: min(calc(100% - 40px), 334px);
+        row-gap: 40px;
+    }
+
+    :is(.page__body--stage2, .page__body--stage3) .team-description {
+        margin-bottom: 0;
+    }
+
+    :is(.page__body--stage2, .page__body--stage3) .team-description__paragraph {
+        margin-top: 6px;
+    }
+
+    :is(.page__body--stage2, .page__body--stage3) .team-grid__link {
+        margin: 20px 0 10px;
+    }
+
+    :is(.page__body--stage2, .page__body--stage3) .team-lead {
+        max-width: 316px;
+    }
+
+    :is(.page__body--stage2, .page__body--stage3) .team-grid__image--mobile {
+        height: 46px;
+    }
+
+    :is(.page__body--stage2, .page__body--stage3) .team-grid__note {
+        min-height: 0;
+        padding-inline: 12px;
+    }
+
+    /* Mobile — Relay Schedule */
+    :is(.page__body--stage2, .page__body--stage3) .schedule {
+        clip-path: none;
+        background: none;
+        padding-block: 20px 50px;
+    }
+
+    :is(.page__body--stage2, .page__body--stage3) .schedule-art {
+        background-image: url("../images/relay/starts-mobile.webp"), url("../images/relay/starts-mobile.svg");
+    }
+
+    :is(.page__body--stage2, .page__body--stage3) .schedule__title {
+        margin-bottom: 28px;
+        text-align: end;
+    }
+
+    :is(.page__body--stage2, .page__body--stage3) .schedule__rows {
+        gap: 14px;
+    }
+
+    :is(.page__body--stage2, .page__body--stage3) .schedule__row {
+        min-height: 51px;
+        padding-bottom: 14px;
+    }
+
+    :is(.page__body--stage2, .page__body--stage3) .schedule__row--closing {
+        border: 0;
+        min-height: 36px;
+        padding: 0;
+    }
+
+    /* Mobile — Relay Location, Photos and Partners */
+    :is(.page__body--stage2, .page__body--stage3) .location {
+        gap: 20px;
+    }
+
+    :is(.page__body--stage2, .page__body--stage3) .transport {
+        margin: 0;
+        gap: 40px;
+    }
+
+    :is(.page__body--stage2, .page__body--stage3) .transport__article {
+        min-height: 140px;
+    }
+
+    :is(.page__body--stage2, .page__body--stage3) .transport__text {
+        max-width: 335px;
+    }
+
+    :is(.page__body--stage2, .page__body--stage3) .transport__article--auto {
+        min-height: 152px;
+    }
+
+    :is(.page__body--stage2, .page__body--stage3) .transport__subtitle {
+        margin-bottom: 10px;
+    }
+
+    :is(.page__body--stage2, .page__body--stage3) .transport__link {
+        margin-top: 20px;
+    }
+
+    :is(.page__body--stage2, .page__body--stage3) .location-copy__text--secondary {
+        margin-top: 10px;
+    }
+
+    :is(.page__body--stage2, .page__body--stage3) .partner-radio {
+        width: min(90px, 90%);
+    }
+
+    :is(.page__body--stage2, .page__body--stage3) .partner-race {
+        width: min(60px, 85%);
+    }
+
+    :is(.page__body--stage2, .page__body--stage3) .photos__title {
+        margin-bottom: 20px;
+    }
+
+    :is(.page__body--stage2, .page__body--stage3) .race-photos__button {
+        border-radius: 16px;
+    }
+
+    :is(.page__body--stage2, .page__body--stage3) .partners {
+        width: calc(100% - 40px);
+    }
+
+    :is(.page__body--stage2, .page__body--stage3) .partners__title {
+        margin-bottom: 14px;
+    }
+
+    :is(.page__body--stage2, .page__body--stage3) .partner-card {
+        height: 79px;
+        border-radius: 16px;
+    }
+}
+
+/* Spring race — Teams */
+.team-description__mobile-break {
+    display: none;
+}
+
+/* Spring race — Hero */
+.page__body--stage3 .hero-slider__content--spring {
+    --race-heading-top: 6.408cqw;
+    --race-title-size: 18.084cqw;
+    --race-title-line: 19.664cqw;
+    --race-title-row: 27.944cqw;
+}
+
+.hero .hero-slider__figure--spring {
+    --hero-figure-top: 25.97%;
+    --hero-figure-left: 39.57%;
+    --hero-figure-width: 56.78%;
+    --hero-figure-height: 77.11%;
+}
+
+.hero-slider__content--spring .hero-slider__heading {
+    z-index: auto;
+}
+
+.hero-slider__content--spring .hero-slider__title {
+    position: relative;
+    z-index: 2;
+}
+
+.hero-slider__content--spring .hero-slider__wordmark {
+    z-index: 4;
+}
+
+/* Spring race — Gallery and location */
+.page__body--stage3 .location-map {
+    aspect-ratio: 460 / 295;
+    background: url("../images/spring/location.webp") center / cover;
+}
+
+.page__body--stage3 .video-cover::after {
+    content: none;
+}
+
+/* Spring race — Tracks */
+.page__body--stage3 .map-preview {
+    padding: 0;
+    background: transparent;
+}
+
+/* Spring race — Prices and start schedule */
+.page__body--stage3 .price-artwork {
+    background-image: url("../images/spring/prices.webp");
+}
+
+.page__body--stage3 .schedule-art {
+    background-image: url("../images/spring/schedule.webp");
+}
+
+.schedule__group,
+.schedule__heats,
+.schedule__heat,
+.schedule__start {
+    display: grid;
+}
+
+.schedule__group {
+    gap: 19px;
+}
+
+.schedule__group + .schedule__group {
+    padding-top: 20px;
+    border-top: 1px solid var(--cyan);
+}
+
+.schedule__group-title {
+    font: 700 24px/30px "Ski Factory 2027 TT Bluescreens Pro Extended", sans-serif;
+}
+
+.schedule__note,
+.schedule__heat {
+    font: 500 18px/25px "Ski Factory 2027 TT Bluescreens Pro Expanded", sans-serif;
+}
+
+.schedule__note {
+    margin-inline-start: 9px;
+}
+
+.schedule__start {
+    grid-template-columns: 15.4% minmax(0, 1fr);
+    gap: 9px;
+}
+
+.schedule__heats {
+    gap: 24px;
+}
+
+.schedule__heat {
+    grid-template-columns: minmax(0, 1fr) auto;
+    align-items: start;
+    column-gap: 12px;
+}
+
+@media (width >= 768px) {
+    /* Desktop — Spring hero and race sections */
+    .page__body--stage3 {
+        --wide-banner-width: calc(100% - 26px);
+    }
+
+    .page__body--stage3 {
+        padding-block: 14px 7px;
+    }
+
+    .page__body--stage3 .information-panel:has(.information-panel__summary[aria-expanded="true"]) {
+        padding-block: 93px 74px;
+    }
+
+    .page__body--stage3 .hero-slider__sponsor {
+        inset-block-start: 18.33cqw;
+        z-index: 2;
+        width: 30.105cqw;
+    }
+
+    .page__body--stage3 .intro {
+        max-width: 964px;
+        padding: 0;
+        margin-block: 100px 80px;
+    }
+
+    .page__body--stage3 .tabs {
+        max-width: 450px;
+    }
+
+    .page__body--stage3 .tabs__button--relay {
+        width: min(272px, 62%);
+        white-space: nowrap;
+        padding-inline: 6px;
+    }
+
+    .page__body--stage3 .routes:has(.tabs__button--compact[aria-selected="false"]) {
+        min-height: 0;
+        row-gap: 28px;
+    }
+
+    .page__body--stage3 .schedule__title {
+        margin-bottom: 67px;
+    }
+
+    .page__body--stage3 .schedule__rows {
+        gap: 20px;
+        padding-bottom: 135px;
+    }
+
+    .page__body--stage3 .price-content .data-row__emphasis {
+        font-size: 24px;
+    }
+
+    .page__body--stage3 .price-panel {
+        min-height: 699px;
+    }
+
+    .page__body--stage3 .price-artwork {
+        bottom: 23px;
+    }
+
+    .page__body--stage3 .price-content {
+        padding-bottom: 52px;
+    }
+}
+
+@media (width < 768px) {
+    /* Mobile — Spring hero and tracks */
+    .page__body--stage3 .hero-slider__sponsor {
+        margin-block: 1.86cqw 2.27cqw;
+        position: relative;
+        z-index: 4;
+    }
+
+    .hero-slider__content--spring .hero-slider__year {
+        line-height: 39px;
+    }
+    .hero-slider__content--spring .hero-slider__backdrop {
+        inset: 0;
+        width: 100%;
+        height: 100%;
+    }
+
+    .hero .hero-slider__figure--spring {
+        --hero-figure-top: 27.37%;
+        --hero-figure-left: 19.47%;
+        --hero-figure-width: 104.27%;
+        --hero-figure-height: 59.72%;
+    }
+
+    .hero-slider__content--spring .hero-slider__title {
+        max-width: 75cqw;
+    }
+
+    .page__body--stage3 .tabs {
+        max-width: 270px;
+    }
+
+    .page__body--stage3 .tabs__button--relay {
+        width: 186px;
+    }
+
+    .page__body--stage3 .location-map {
+        aspect-ratio: 335 / 185;
+        background-image: url("../images/spring/location-mobile.webp");
+    }
+
+    .page__body--stage3 .team-description__mobile-break {
+        display: inline;
+    }
+
+    /* Mobile — Spring prices and schedule */
+    .page__body--stage3 .price-content__title {
+        margin-bottom: 19px;
+    }
+
+    .page__body--stage3 .data-row:not(.schedule__row) {
+        min-height: 43px;
+        padding-block: 2px;
+    }
+
+    .page__body--stage3 .price-artwork {
+        background-image: url("../images/spring/prices-mobile.webp");
+    }
+
+    .page__body--stage3 .schedule-art {
+        background-image: url("../images/spring/schedule-mobile.webp");
+    }
+
+    .page__body--stage3 .schedule {
+        padding-bottom: 0;
+    }
+
+    .page__body--stage3 .schedule__description {
+        grid-area: 1 / 1;
+        max-width: none;
+    }
+
+    .page__body--stage3 .schedule__start > .schedule__value {
+        color: var(--white);
+    }
+
+    .page__body--stage3 .schedule__rows {
+        gap: 16px;
+        padding-bottom: 66px;
+    }
+
+    .page__body--stage3 .schedule__title {
+        margin-bottom: 19px;
+    }
+
+    .schedule__group {
+        gap: 10px;
+    }
+
+    .schedule__group + .schedule__group {
+        padding-top: 16px;
+    }
+
+    .schedule__start {
+        grid-template-columns: 1fr;
+        gap: 4px;
+    }
+
+    .schedule__group-title,
+    .page__body--stage3 .schedule__value {
+        font-size: 14px;
+        line-height: 18px;
+    }
+
+    .schedule__note {
+        display: block;
+        margin: 2px 0 0;
+        font-size: 10px;
+        line-height: 18px;
+    }
+
+    .schedule__heat {
+        grid-template-columns: minmax(0, 1fr) 22%;
+        font-size: 12px;
+        line-height: 18px;
+    }
+
+    .schedule__heats {
+        gap: 14px;
+    }
+}
+
+/* Race photo slider */
+.photos--slider.container {
+    width: calc(100% - 26px);
+    max-width: var(--wide-banner-width, 100%);
+}
+
+.photos--slider .race-photos__track {
+    display: block;
+    width: 100%;
+}
+
+.photos--slider .race-photos__cycle {
+    gap: 0;
+    padding: 0;
+}
+
+.photos--slider .race-photos__group {
+    min-width: 0;
+}
+
+.photos--slider .race-photos__track:not(.swiper-initialized) {
+    overflow-x: auto;
+}
+
+.photos--slider .photos__arrow:not([hidden]) {
+    display: flex;
+    z-index: 2;
+}
+
+@media (width < 768px) {
+    /* Mobile — Race photo slider */
+    .photos--slider.container {
+        width: 100%;
+    }
+
+    .photos--slider .photos__arrow {
+        width: 28px;
+        height: 96px;
+        bottom: 82px;
+        align-items: center;
+    }
+
+    .photos--slider .photos__arrow-icon {
+        width: 100%;
+        height: 100%;
     }
 }
