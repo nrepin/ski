@@ -190,12 +190,21 @@ h3:where(.ski-factory-2027, .ski-factory-2027 *, [data-ski-page], [data-ski-page
     outline-offset: 4px;
 }
 /* Buttons — Outline Reset */
-button:where(.ski-factory-2027, .ski-factory-2027 *, [data-ski-page], [data-ski-page] *),
-[role="button"]:where(.ski-factory-2027, .ski-factory-2027 *, [data-ski-page], [data-ski-page] *),
-.button:where(.ski-factory-2027, .ski-factory-2027 *, [data-ski-page], [data-ski-page] *),
-button:focus-visible:where(.ski-factory-2027, .ski-factory-2027 *, [data-ski-page], [data-ski-page] *),
-[role="button"]:focus-visible:where(.ski-factory-2027, .ski-factory-2027 *, [data-ski-page], [data-ski-page] *),
-.button:focus-visible:where(.ski-factory-2027, .ski-factory-2027 *, [data-ski-page], [data-ski-page] *) {
+:is(
+    button,
+    summary,
+    [role="button"],
+    [role="tab"],
+    .button,
+    .header__action-link,
+    .header__phone,
+    .header__social-link,
+    .hero-stages__current,
+    .burger-menu__social-link,
+    .footer-social__link,
+    .sliding-footer__pill,
+    .sliding-footer__social-link
+):is(:focus, :focus-visible):where(.ski-factory-2027, .ski-factory-2027 *, [data-ski-page], [data-ski-page] *) {
     outline: none;
 }
 [hidden]:where(.ski-factory-2027, .ski-factory-2027 *, [data-ski-page], [data-ski-page] *) {
@@ -289,10 +298,6 @@ dialog:where(.ski-factory-2027, .ski-factory-2027 *, [data-ski-page], [data-ski-
     text-align: center;
     max-width: 100%;
     transition: background-color 200ms ease, color 200ms ease;
-}
-.button:focus-visible:where(.ski-factory-2027, .ski-factory-2027 *, [data-ski-page], [data-ski-page] *) {
-    background-color: var(--hover-cyan);
-    color: #fff;
 }
 
 /* Hero */
@@ -438,42 +443,144 @@ dialog:where(.ski-factory-2027, .ski-factory-2027 *, [data-ski-page], [data-ski-
     position: relative;
     isolation: isolate;
     overflow: clip;
-    display: flex;
+    container-type: inline-size;
+    display: grid;
+    grid-template-columns: 42.9674% 1fr;
     align-items: center;
-    justify-content: space-between;
-    gap: 50px;
-    padding: 43px;
-    border-radius: 23px;
-    background: radial-gradient(ellipse at 35% 20%, #08183b 40%, #1ec4e8 90%);
+    aspect-ratio: 1166 / 177;
+    border-radius: 42px;
+    background: #1ec4e8;
+}
+.organizers:where(.ski-factory-2027, .ski-factory-2027 *, [data-ski-page], [data-ski-page] *)::before,
+.organizers__pattern:where(.ski-factory-2027, .ski-factory-2027 *, [data-ski-page], [data-ski-page] *) {
+    position: absolute;
+    pointer-events: none;
 }
 .organizers:where(.ski-factory-2027, .ski-factory-2027 *, [data-ski-page], [data-ski-page] *)::before {
     content: "";
-    position: absolute;
+    z-index: -2;
+    top: 24.6713%;
+    left: 42.1175%;
+    width: 146.5695cqw;
+    aspect-ratio: 1709 / 415;
+    background: url("../images/organizers/shade-desktop.svg") center / 100% 100% no-repeat;
+    transform: translate(-50%, -50%) rotate(-3.99deg);
+}
+.organizers__pattern:where(.ski-factory-2027, .ski-factory-2027 *, [data-ski-page], [data-ski-page] *) {
     inset: 0;
     z-index: -1;
-    background: url("../images/figwright/organizers-background.svg") center/cover;
-    opacity: 0.8;
-    pointer-events: none;
+    mix-blend-mode: overlay;
+}
+.organizers__pattern:where(.ski-factory-2027, .ski-factory-2027 *, [data-ski-page], [data-ski-page] *)::before,
+.organizers__pattern:where(.ski-factory-2027, .ski-factory-2027 *, [data-ski-page], [data-ski-page] *)::after {
+    content: "";
+    position: absolute;
+    top: 100.2528%;
+    left: 22.3124%;
+    width: 46.5061cqw;
+    aspect-ratio: 542.261 / 447.255;
+    transform: translate(-50%, -50%) rotate(9.36deg);
+    background: url("../images/organizers/lines-desktop-left.svg") center / 100% 100% no-repeat;
+}
+.organizers__pattern:where(.ski-factory-2027, .ski-factory-2027 *, [data-ski-page], [data-ski-page] *)::after {
+    left: 74.37%;
+    background-image: url("../images/organizers/lines-desktop-right.svg");
 }
 .organizers__title:where(.ski-factory-2027, .ski-factory-2027 *, [data-ski-page], [data-ski-page] *) {
-    font-size: 72px;
-    line-height: 91px;
+    margin-inline-start: 3.6878cqw;
+    font-size: 6.175cqw;
+    line-height: 1.2639;
+    white-space: nowrap;
+    font-feature-settings: "lnum" 1, "pnum" 1;
 }
 .organizers__group:where(.ski-factory-2027, .ski-factory-2027 *, [data-ski-page], [data-ski-page] *) {
     display: flex;
     align-items: center;
-    gap: 101px;
+    gap: 8.6621cqw;
+    margin-block-start: 0.056cqw;
 }
 .organizers__link:where(.ski-factory-2027, .ski-factory-2027 *, [data-ski-page], [data-ski-page] *) {
     display: block;
-    flex-shrink: 0;
+    flex: none;
 }
-.organizers__image:where(.ski-factory-2027, .ski-factory-2027 *, [data-ski-page], [data-ski-page] *) {
-    width: 229px;
+.organizers__link:where(.ski-factory-2027, .ski-factory-2027 *, [data-ski-page], [data-ski-page] *):hover {
+    opacity: 0.85;
+}
+.organizers__link:where(.ski-factory-2027, .ski-factory-2027 *, [data-ski-page], [data-ski-page] *) img {
+    display: block;
+    width: 100%;
     height: auto;
 }
-.organizers__image--secondary:where(.ski-factory-2027, .ski-factory-2027 *, [data-ski-page], [data-ski-page] *) {
-    width: 232.34px;
+.organizers__brand:where(.ski-factory-2027, .ski-factory-2027 *, [data-ski-page], [data-ski-page] *) {
+    display: grid;
+    grid-template-areas: "wordmark";
+    align-items: start;
+    width: 19.6394cqw;
+    aspect-ratio: 228.996 / 56.4385;
+}
+.organizers__wordmark:where(.ski-factory-2027, .ski-factory-2027 *, [data-ski-page], [data-ski-page] *) {
+    grid-area: wordmark;
+}
+.organizers__wordmark--ski:where(.ski-factory-2027, .ski-factory-2027 *, [data-ski-page], [data-ski-page] *) {
+    width: 27.0917%;
+    margin-inline-start: 14.7863%;
+    margin-block-start: 15.8955%;
+}
+.organizers__wordmark--factory:where(.ski-factory-2027, .ski-factory-2027 *, [data-ski-page], [data-ski-page] *) {
+    width: 45.5654%;
+    margin-inline-start: 40.9832%;
+    margin-block-start: 15.7557%;
+}
+.organizers__park:where(.ski-factory-2027, .ski-factory-2027 *, [data-ski-page], [data-ski-page] *) {
+    width: 19.112cqw;
+}
+
+@media (width < 768px) {
+    .organizers:where(.ski-factory-2027, .ski-factory-2027 *, [data-ski-page], [data-ski-page] *) {
+        grid-template-columns: auto auto;
+        justify-content: center;
+        max-width: 560px;
+        min-height: 126px;
+        aspect-ratio: auto;
+        border-radius: 16px;
+    }
+    .organizers:where(.ski-factory-2027, .ski-factory-2027 *, [data-ski-page], [data-ski-page] *)::before {
+        top: 57.798%;
+        left: 45.3642%;
+        width: 1156.03px;
+        aspect-ratio: 1156.03 / 327.575;
+        background-image: url("../images/organizers/shade-mobile.svg");
+    }
+    .organizers__pattern:where(.ski-factory-2027, .ski-factory-2027 *, [data-ski-page], [data-ski-page] *)::before {
+        top: 57.3532%;
+        left: calc(50% - 30.807px);
+        width: 371.998px;
+        aspect-ratio: 371.998 / 307.083;
+        transform: translate(-50%, -50%) rotate(-45deg);
+        background-image: url("../images/organizers/lines-mobile.svg");
+    }
+    .organizers__pattern:where(.ski-factory-2027, .ski-factory-2027 *, [data-ski-page], [data-ski-page] *)::after {
+        content: none;
+    }
+    .organizers__title:where(.ski-factory-2027, .ski-factory-2027 *, [data-ski-page], [data-ski-page] *) {
+        margin-inline-start: 0;
+        margin-inline-end: min(12.2388cqw, 41px);
+        font-size: min(9.5522cqw, 32px);
+        line-height: 0.9375;
+    }
+    .organizers__group:where(.ski-factory-2027, .ski-factory-2027 *, [data-ski-page], [data-ski-page] *) {
+        flex-direction: column;
+        gap: 16.278px;
+        margin-block-start: 0;
+        margin-block-end: 0.32px;
+    }
+    .organizers__brand:where(.ski-factory-2027, .ski-factory-2027 *, [data-ski-page], [data-ski-page] *) {
+        width: min(36.0009cqw, 120.584px);
+        aspect-ratio: 120.584 / 29.7196;
+    }
+    .organizers__park:where(.ski-factory-2027, .ski-factory-2027 *, [data-ski-page], [data-ski-page] *) {
+        width: min(33.4331cqw, 112.001px);
+    }
 }
 
 /* Video */
@@ -578,10 +685,6 @@ dialog:where(.ski-factory-2027, .ski-factory-2027 *, [data-ski-page], [data-ski-
 .tabs__button[aria-selected="true"]:where(.ski-factory-2027, .ski-factory-2027 *, [data-ski-page], [data-ski-page] *) {
     background: var(--cyan);
 }
-.tabs__button:focus-visible:where(.ski-factory-2027, .ski-factory-2027 *, [data-ski-page], [data-ski-page] *) {
-    outline: 2px solid var(--cyan);
-    outline-offset: 3px;
-}
 @media (hover: hover) {
     .tabs__button[aria-selected="false"]:hover:where(.ski-factory-2027, .ski-factory-2027 *, [data-ski-page], [data-ski-page] *) {
         opacity: 0.8;
@@ -593,7 +696,7 @@ dialog:where(.ski-factory-2027, .ski-factory-2027 *, [data-ski-page], [data-ski-
     container-type: inline-size;
     grid-template-columns: repeat(3, minmax(0, 1fr));
     background: var(--ink);
-    border-radius: 20px;
+    border-radius: 19.848px;
     color: white;
     padding: 15px 20px;
     gap: 12px;
@@ -1242,7 +1345,8 @@ dialog:where(.ski-factory-2027, .ski-factory-2027 *, [data-ski-page], [data-ski-
 }
 .race-photos:where(.ski-factory-2027, .ski-factory-2027 *, [data-ski-page], [data-ski-page] *) {
     --photo-gap: var(--photo-desktop-gap, 7px);
-    --skeleton-radius: 9.283px;
+    --photo-radius: 42px;
+    --skeleton-radius: var(--photo-radius);
     width: 100%;
     overflow-x: auto;
     scrollbar-width: thin;
@@ -1272,7 +1376,7 @@ dialog:where(.ski-factory-2027, .ski-factory-2027 *, [data-ski-page], [data-ski-
     height: 100%;
     padding: 0;
     border: 0;
-    border-radius: 9.283px;
+    border-radius: var(--photo-radius);
     overflow: hidden;
     background: var(--ink);
 }
@@ -1297,9 +1401,6 @@ dialog:where(.ski-factory-2027, .ski-factory-2027 *, [data-ski-page], [data-ski-
     width: 100%;
     height: auto;
     color: #fff;
-}
-.race-photos__button:focus-visible .race-photos__zoom-icon:where(.ski-factory-2027, .ski-factory-2027 *, [data-ski-page], [data-ski-page] *) {
-    color: var(--hover-cyan);
 }
 @media (min-width: 768px) and (hover: hover) {
     .race-photos__button:hover .race-photos__zoom-icon:where(.ski-factory-2027, .ski-factory-2027 *, [data-ski-page], [data-ski-page] *) {
@@ -1487,22 +1588,6 @@ dialog:where(.ski-factory-2027, .ski-factory-2027 *, [data-ski-page], [data-ski-
         font-size: 56px;
     }
 
-    /* Responsive — Organizers */
-    .organizers:where(.ski-factory-2027, .ski-factory-2027 *, [data-ski-page], [data-ski-page] *) {
-        gap: 20px;
-        padding: 32px;
-    }
-    .organizers__title:where(.ski-factory-2027, .ski-factory-2027 *, [data-ski-page], [data-ski-page] *) {
-        font-size: 48px;
-    }
-    .organizers__group:where(.ski-factory-2027, .ski-factory-2027 *, [data-ski-page], [data-ski-page] *) {
-        gap: 30px;
-    }
-    .organizers__image:where(.ski-factory-2027, .ski-factory-2027 *, [data-ski-page], [data-ski-page] *),
-    .organizers__image--secondary:where(.ski-factory-2027, .ski-factory-2027 *, [data-ski-page], [data-ski-page] *) {
-        width: 160px;
-    }
-
     /* Responsive — Video */
     .video:where(.ski-factory-2027, .ski-factory-2027 *, [data-ski-page], [data-ski-page] *) {
         gap: 35px;
@@ -1627,10 +1712,6 @@ dialog:where(.ski-factory-2027, .ski-factory-2027 *, [data-ski-page], [data-ski-
     background: none;
     color: var(--white);
 }
-.information-panel__summary:focus-visible:where(.ski-factory-2027, .ski-factory-2027 *, [data-ski-page], [data-ski-page] *) {
-    outline: 2px solid var(--cyan);
-    outline-offset: 5px;
-}
 .information-panel__icon:where(.ski-factory-2027, .ski-factory-2027 *, [data-ski-page], [data-ski-page] *) {
     display: block;
     flex: 0 0 33px;
@@ -1648,9 +1729,6 @@ dialog:where(.ski-factory-2027, .ski-factory-2027 *, [data-ski-page], [data-ski-
 }
 
 /* Video Play — color the inline triangle */
-.video-cover:focus-visible .video-play:where(.ski-factory-2027, .ski-factory-2027 *, [data-ski-page], [data-ski-page] *) {
-    color: var(--hover-cyan);
-}
 .video-play:where(.ski-factory-2027, .ski-factory-2027 *, [data-ski-page], [data-ski-page] *) {
     transition: color 200ms ease;
 }
@@ -1721,42 +1799,17 @@ dialog:where(.ski-factory-2027, .ski-factory-2027 *, [data-ski-page], [data-ski-
         line-height: 30px;
         margin: 0 auto 16px;
     }
+    .page__body--stage1 .intro {
+        container-type: inline-size;
+    }
+    .page__body--stage1 .intro__title {
+        max-width: none;
+        font-size: min(32px, 12cqw);
+        white-space: nowrap;
+    }
     .intro__text:where(.ski-factory-2027, .ski-factory-2027 *, [data-ski-page], [data-ski-page] *) {
         font-size: 12px;
         line-height: 18px;
-    }
-
-    /* Mobile — Organizers */
-    .organizers:where(.ski-factory-2027, .ski-factory-2027 *, [data-ski-page], [data-ski-page] *) {
-        max-width: 560px;
-        display: flex;
-        flex-direction: column;
-        gap: 15px;
-        padding: 15px 20px 22.17px;
-        border-radius: 5.52px;
-        background: radial-gradient(
-            ellipse at 35% 75%,
-            #08183b 35%,
-            #1ec4e8 100%
-        );
-    }
-    .organizers__title:where(.ski-factory-2027, .ski-factory-2027 *, [data-ski-page], [data-ski-page] *) {
-        font-size: 32px;
-        line-height: 30px;
-    }
-    .organizers__group:where(.ski-factory-2027, .ski-factory-2027 *, [data-ski-page], [data-ski-page] *) {
-        flex-direction: column;
-        gap: 14px;
-    }
-    .organizers__image:where(.ski-factory-2027, .ski-factory-2027 *, [data-ski-page], [data-ski-page] *) {
-        width: 103.7px;
-    }
-    .organizers__image--secondary:where(.ski-factory-2027, .ski-factory-2027 *, [data-ski-page], [data-ski-page] *) {
-        width: 96.65px;
-    }
-    .organizers:where(.ski-factory-2027, .ski-factory-2027 *, [data-ski-page], [data-ski-page] *)::before {
-        background-image: url(../images/figwright/organizers-background-mobile.svg);
-        background-size: 371px 307px;
     }
 
     /* Mobile — Video */
@@ -1832,10 +1885,10 @@ dialog:where(.ski-factory-2027, .ski-factory-2027 *, [data-ski-page], [data-ski-
     }
     .route-stats:where(.ski-factory-2027, .ski-factory-2027 *, [data-ski-page], [data-ski-page] *) {
         order: 3;
-        min-height: 101.76px;
+        min-height: 101px;
         padding: 9px 12px;
         gap: 7px;
-        border-radius: 12px;
+        border-radius: 16px;
         font-size: 7.4px;
         line-height: 15.42px;
     }
@@ -2133,22 +2186,18 @@ dialog:where(.ski-factory-2027, .ski-factory-2027 *, [data-ski-page], [data-ski-
         max-width: 560px;
     }
     .teams__title:where(.ski-factory-2027, .ski-factory-2027 *, [data-ski-page], [data-ski-page] *) {
-        max-width: 280px;
+        max-width: 335px;
         margin: 0 auto 20px;
         font-size: 32px;
         line-height: 30px;
         letter-spacing: 0.02em;
     }
-    .teams__title-break:where(.ski-factory-2027, .ski-factory-2027 *, [data-ski-page], [data-ski-page] *),
-    .team-description__break:where(.ski-factory-2027, .ski-factory-2027 *, [data-ski-page], [data-ski-page] *) {
-        display: inline;
-    }
     .team-grid:where(.ski-factory-2027, .ski-factory-2027 *, [data-ski-page], [data-ski-page] *) {
         display: flex;
         flex-direction: column;
-        row-gap: 64.34px;
+        row-gap: 40px;
         align-items: stretch;
-        width: min(calc(100% - 40px), 281px);
+        width: min(calc(100% - 40px), 334px);
         margin-inline: auto;
     }
     .team-grid__article:where(.ski-factory-2027, .ski-factory-2027 *, [data-ski-page], [data-ski-page] *) {
@@ -2170,6 +2219,7 @@ dialog:where(.ski-factory-2027, .ski-factory-2027 *, [data-ski-page], [data-ski-
     }
     .team-grid__image--mobile:where(.ski-factory-2027, .ski-factory-2027 *, [data-ski-page], [data-ski-page] *) {
         display: block;
+        height: 46px;
     }
     .team-grid__subtitle:where(.ski-factory-2027, .ski-factory-2027 *, [data-ski-page], [data-ski-page] *) {
         font-size: 14px;
@@ -2178,6 +2228,7 @@ dialog:where(.ski-factory-2027, .ski-factory-2027 *, [data-ski-page], [data-ski-
         margin-bottom: 10px;
     }
     .team-grid__text--team-lead:where(.ski-factory-2027, .ski-factory-2027 *, [data-ski-page], [data-ski-page] *) {
+        max-width: 316px;
         font-size: 12px;
         line-height: 16px;
         margin-bottom: 8px;
@@ -2195,11 +2246,8 @@ dialog:where(.ski-factory-2027, .ski-factory-2027 *, [data-ski-page], [data-ski-
     }
     .team-grid__link:where(.ski-factory-2027, .ski-factory-2027 *, [data-ski-page], [data-ski-page] *) {
         width: 228px;
-        margin: 25px 0 12px;
+        margin: 20px 0 10px;
         letter-spacing: 0.02em;
-    }
-    .team-grid__link--corporate:where(.ski-factory-2027, .ski-factory-2027 *, [data-ski-page], [data-ski-page] *) {
-        margin-block-start: 35px;
     }
     .team-grid__note:where(.ski-factory-2027, .ski-factory-2027 *, [data-ski-page], [data-ski-page] *) {
         font-family: "Ski Factory 2027 TT Bluescreens Pro Extended", sans-serif;
@@ -2213,60 +2261,26 @@ dialog:where(.ski-factory-2027, .ski-factory-2027 *, [data-ski-page], [data-ski-
     .schedule:where(.ski-factory-2027, .ski-factory-2027 *, [data-ski-page], [data-ski-page] *) {
         width: 100%;
         max-width: 600px;
-        background: var(--ink);
-        clip-path: polygon(
-            0 38px,
-            calc(50% - 127px) 38px,
-            calc(50% - 102px) 0,
-            calc(50% + 102px) 0,
-            calc(50% + 127px) 38px,
-            100% 38px,
-            100% 100%,
-            0 100%
-        );
-        padding: 8px 20px 36px;
-        padding-bottom: 34px;
+        padding: 20px 20px 50px;
     }
     .schedule-art:where(.ski-factory-2027, .ski-factory-2027 *, [data-ski-page], [data-ski-page] *) {
-        background: none;
         overflow: hidden;
-    }
-    .schedule-art:where(.ski-factory-2027, .ski-factory-2027 *, [data-ski-page], [data-ski-page] *)::after {
-        position: absolute;
-        bottom: 0;
-        left: 0;
-        right: 0;
-        background-size: 320px auto;
-        background-position: center -148px;
-        content: "";
-        height: 49px;
-        background:
-            url("../images/schedule/schedule-bottom-base-mobile.svg") center bottom / 320px 49px
-                no-repeat,
-            url("../images/schedule/schedule-bottom-inset-mobile.svg") center bottom / 318px 26px
-                no-repeat,
-            url("../images/schedule/schedule-bottom-edge-mobile.svg") center bottom / 318px 5px
-                no-repeat,
-            url("../images/schedule/schedule-bottom-shape-mobile.svg") center bottom / 320px 38px
-                no-repeat,
-            url("../images/schedule/schedule-bottom-line-mobile.svg") center bottom / 320px 14px
-                no-repeat;
     }
     .schedule__title:where(.ski-factory-2027, .ski-factory-2027 *, [data-ski-page], [data-ski-page] *) {
         padding: 0;
         font-size: 32px;
-        text-align: center;
-        margin-bottom: 22px;
+        text-align: end;
+        margin-bottom: 28px;
         line-height: 30px;
     }
     .schedule__rows:where(.ski-factory-2027, .ski-factory-2027 *, [data-ski-page], [data-ski-page] *) {
         padding: 0;
         display: flex;
         flex-direction: column;
-        gap: 12px;
+        gap: 14px;
     }
     .schedule__row:where(.ski-factory-2027, .ski-factory-2027 *, [data-ski-page], [data-ski-page] *) {
-        border-bottom: 1px solid #6d869d;
+        border-bottom: 1px solid #3f97ee;
         gap: 0;
         font-size: 12px;
         line-height: 18px;
@@ -2274,15 +2288,8 @@ dialog:where(.ski-factory-2027, .ski-factory-2027 *, [data-ski-page], [data-ski-
         grid-template-rows: 18px auto;
         align-content: start;
         align-items: start;
-        border-color: #3f97ee;
-        min-height: 48px;
-        padding: 0 0 11px;
-    }
-    .schedule__row--opening:where(.ski-factory-2027, .ski-factory-2027 *, [data-ski-page], [data-ski-page] *) {
-        align-items: start;
-        padding-top: 0;
-        min-height: 60px;
-        padding-bottom: 5px;
+        min-height: 51px;
+        padding: 0 0 14px;
     }
     .schedule__row--closing:where(.ski-factory-2027, .ski-factory-2027 *, [data-ski-page], [data-ski-page] *) {
         border: 0;
@@ -2383,7 +2390,7 @@ dialog:where(.ski-factory-2027, .ski-factory-2027 *, [data-ski-page], [data-ski-
         padding: 0 8px;
         font-size: 32px;
         line-height: 30px;
-        margin-bottom: 16px;
+        margin-bottom: 20px;
     }
     .photos__break:where(.ski-factory-2027, .ski-factory-2027 *, [data-ski-page], [data-ski-page] *) {
         display: none;
@@ -2392,12 +2399,9 @@ dialog:where(.ski-factory-2027, .ski-factory-2027 *, [data-ski-page], [data-ski-
         width: 189px;
         height: 260px;
     }
-    .race-photos__button:where(.ski-factory-2027, .ski-factory-2027 *, [data-ski-page], [data-ski-page] *) {
-        border-radius: 6px;
-    }
     .race-photos:where(.ski-factory-2027, .ski-factory-2027 *, [data-ski-page], [data-ski-page] *) {
         --photo-gap: 10px;
-        --skeleton-radius: 6px;
+        --photo-radius: 16px;
     }
     .race-photos__zoom:where(.ski-factory-2027, .ski-factory-2027 *, [data-ski-page], [data-ski-page] *) {
         display: none;
@@ -2695,10 +2699,6 @@ dialog:where(.ski-factory-2027, .ski-factory-2027 *, [data-ski-page], [data-ski-
     color: white;
     z-index: 5;
 }
-.media-dialog__close:focus-visible:where(.ski-factory-2027, .ski-factory-2027 *, [data-ski-page], [data-ski-page] *) {
-    outline: 2px solid currentColor;
-    outline-offset: 2px;
-}
 @media (width >= 768px) and (hover: hover) {
     :is(.media-dialog__close, .burger-menu__close):hover > svg:where(.ski-factory-2027, .ski-factory-2027 *, [data-ski-page], [data-ski-page] *) {
         color: var(--hover-cyan);
@@ -2726,27 +2726,36 @@ dialog:where(.ski-factory-2027, .ski-factory-2027 *, [data-ski-page], [data-ski-
     overscroll-behavior: contain;
 }
 .gallery__stage:where(.ski-factory-2027, .ski-factory-2027 *, [data-ski-page], [data-ski-page] *) {
+    --gallery-photo-ratio: 1.5;
+    --gallery-max-height: max(100px, 100dvh - 250px);
+    --gallery-photo-width: min(100cqw, var(--gallery-natural-width, 1007px), calc(var(--gallery-max-height) * var(--gallery-photo-ratio)));
+    --gallery-close-inset: 22px;
     position: relative;
-    width: min(1007px, calc(100vw - 100px), calc((100dvh - 250px) * 1.4985));
+    container-type: inline-size;
+    width: min(1007px, calc(100% - 100px));
     margin-inline: auto;
 }
 .gallery__main:where(.ski-factory-2027, .ski-factory-2027 *, [data-ski-page], [data-ski-page] *) {
     width: 100%;
-    aspect-ratio: 1007/672;
+    height: calc(var(--gallery-photo-width) / var(--gallery-photo-ratio));
     overflow: hidden;
-    border-radius: 20px;
 }
 .gallery__slide:where(.ski-factory-2027, .ski-factory-2027 *, [data-ski-page], [data-ski-page] *) {
     display: grid;
+    grid-template: minmax(0, 1fr) / minmax(0, 1fr);
     place-items: center;
     overflow: hidden;
 }
 .gallery__image:where(.ski-factory-2027, .ski-factory-2027 *, [data-ski-page], [data-ski-page] *) {
-    width: 100%;
-    height: 100%;
-    max-height: none;
-    object-fit: cover;
-    background: #141414;
+    width: auto;
+    height: auto;
+    max-width: 100%;
+    max-height: 100%;
+    object-fit: contain;
+    border-radius: 20px;
+}
+.media-dialog__close.gallery__close:where(.ski-factory-2027, .ski-factory-2027 *, [data-ski-page], [data-ski-page] *) {
+    inset-inline-end: calc((100% - var(--gallery-photo-width)) / 2 + var(--gallery-close-inset));
 }
 /* Figma 106:2495: viewport edges; arrow center is 40px below the photo center. */
 .gallery__arrows:where(.ski-factory-2027, .ski-factory-2027 *, [data-ski-page], [data-ski-page] *) {
@@ -2824,29 +2833,18 @@ dialog:where(.ski-factory-2027, .ski-factory-2027 *, [data-ski-page], [data-ski-
         border-radius: 4px;
         background: #161616cc;
     }
-    .media-dialog__close:focus-visible:where(.ski-factory-2027, .ski-factory-2027 *, [data-ski-page], [data-ski-page] *) {
-        outline: none;
-    }
-    .media-dialog__close:focus-visible:where(.ski-factory-2027, .ski-factory-2027 *, [data-ski-page], [data-ski-page] *)::before {
-        outline: 2px solid currentColor;
-        outline-offset: 2px;
-    }
     .media-dialog__close .media-dialog__close-icon:where(.ski-factory-2027, .ski-factory-2027 *, [data-ski-page], [data-ski-page] *) {
         grid-area: 1 / 1;
         width: 15px;
         height: 15px;
     }
     .gallery__stage:where(.ski-factory-2027, .ski-factory-2027 *, [data-ski-page], [data-ski-page] *) {
-        width: min(100%, calc((100dvh - 120px) * 320 / 345));
-    }
-    .gallery__main:where(.ski-factory-2027, .ski-factory-2027 *, [data-ski-page], [data-ski-page] *) {
+        --gallery-max-height: max(70px, 100dvh - 100px);
+        --gallery-close-inset: 8px;
         width: 100%;
-        aspect-ratio: 320/345;
-        max-height: calc(100dvh - 140px);
-        border-radius: 10px;
     }
     .gallery__image:where(.ski-factory-2027, .ski-factory-2027 *, [data-ski-page], [data-ski-page] *) {
-        object-fit: cover;
+        border-radius: 10px;
     }
     .gallery__arrows:where(.ski-factory-2027, .ski-factory-2027 *, [data-ski-page], [data-ski-page] *) {
         z-index: 2;
@@ -2944,9 +2942,6 @@ dialog:where(.ski-factory-2027, .ski-factory-2027 *, [data-ski-page], [data-ski-
     color: var(--navy);
     transition: color 200ms ease;
 }
-.gallery__arrow:focus-visible:where(.ski-factory-2027, .ski-factory-2027 *, [data-ski-page], [data-ski-page] *) {
-    color: var(--hover-cyan);
-}
 .gallery__icon:where(.ski-factory-2027, .ski-factory-2027 *, [data-ski-page], [data-ski-page] *) {
     display: block;
     width: 100%;
@@ -2990,9 +2985,11 @@ dialog:where(.ski-factory-2027, .ski-factory-2027 *, [data-ski-page], [data-ski-
 }
 
 /* Header */
-.page--js:not(.page--header-ready) .header__actions:where(.ski-factory-2027, .ski-factory-2027 *, [data-ski-page], [data-ski-page] *),
-.page--js:not(.page--header-ready) .header__contact:where(.ski-factory-2027, .ski-factory-2027 *, [data-ski-page], [data-ski-page] *) {
-    visibility: hidden;
+@media (width >= 768px) {
+    .page--js:not(.page--header-ready) .header__actions:where(.ski-factory-2027, .ski-factory-2027 *, [data-ski-page], [data-ski-page] *),
+    .page--js:not(.page--header-ready) .header__contact:where(.ski-factory-2027, .ski-factory-2027 *, [data-ski-page], [data-ski-page] *) {
+        visibility: hidden;
+    }
 }
 .header:where(.ski-factory-2027, .ski-factory-2027 *, [data-ski-page], [data-ski-page] *) {
     --header-unit: max(1px, 0.0745156cqw);
@@ -3036,11 +3033,6 @@ dialog:where(.ski-factory-2027, .ski-factory-2027 *, [data-ski-page], [data-ski-
     letter-spacing: 0.02em;
     text-decoration: none;
     transition: background-color 200ms ease, color 200ms ease;
-}
-.header__action-link:focus-visible:where(.ski-factory-2027, .ski-factory-2027 *, [data-ski-page], [data-ski-page] *),
-.header__phone:focus-visible:where(.ski-factory-2027, .ski-factory-2027 *, [data-ski-page], [data-ski-page] *) {
-    background-color: var(--hover-cyan);
-    color: #fff;
 }
 .header__contact:where(.ski-factory-2027, .ski-factory-2027 *, [data-ski-page], [data-ski-page] *) {
     justify-content: flex-end;
@@ -3086,9 +3078,6 @@ dialog:where(.ski-factory-2027, .ski-factory-2027 *, [data-ski-page], [data-ski-
 .header__social-icon:where(.ski-factory-2027, .ski-factory-2027 *, [data-ski-page], [data-ski-page] *) {
     width: 100%;
 }
-.header__social-link:focus-visible:where(.ski-factory-2027, .ski-factory-2027 *, [data-ski-page], [data-ski-page] *) {
-    color: var(--hover-cyan);
-}
 .header__social-link:active:where(.ski-factory-2027, .ski-factory-2027 *, [data-ski-page], [data-ski-page] *) {
     opacity: 0.5;
 }
@@ -3104,11 +3093,6 @@ dialog:where(.ski-factory-2027, .ski-factory-2027 *, [data-ski-page], [data-ski-
     color: var(--white);
     background: none;
     transition: color 200ms ease;
-}
-.header__menu-toggle:focus-visible:where(.ski-factory-2027, .ski-factory-2027 *, [data-ski-page], [data-ski-page] *) {
-    color: var(--hover-cyan);
-    outline: 2px solid var(--hover-cyan);
-    outline-offset: 3px;
 }
 .header__menu-lines:where(.ski-factory-2027, .ski-factory-2027 *, [data-ski-page], [data-ski-page] *) {
     display: flex;
@@ -3400,9 +3384,6 @@ dialog:where(.ski-factory-2027, .ski-factory-2027 *, [data-ski-page], [data-ski-
     color: var(--navy);
     transition: color 200ms ease;
 }
-.hero-slider__arrow:focus-visible:where(.ski-factory-2027, .ski-factory-2027 *, [data-ski-page], [data-ski-page] *) {
-    color: var(--hover-cyan);
-}
 .hero-slider__image:where(.ski-factory-2027, .ski-factory-2027 *, [data-ski-page], [data-ski-page] *) {
     width: 21px;
     height: 46px;
@@ -3419,9 +3400,6 @@ dialog:where(.ski-factory-2027, .ski-factory-2027 *, [data-ski-page], [data-ski-
 }
 .hero-slider__arrow:disabled:where(.ski-factory-2027, .ski-factory-2027 *, [data-ski-page], [data-ski-page] *) {
     opacity: 0.55;
-}
-.hero-slider__arrow:focus-visible:where(.ski-factory-2027, .ski-factory-2027 *, [data-ski-page], [data-ski-page] *) {
-    outline-offset: -4px;
 }
 .hero-slider__artwork--foreground:where(.ski-factory-2027, .ski-factory-2027 *, [data-ski-page], [data-ski-page] *) {
     z-index: 3;
@@ -3475,18 +3453,24 @@ dialog:where(.ski-factory-2027, .ski-factory-2027 *, [data-ski-page], [data-ski-
         align-items: center;
         justify-content: space-between;
         min-height: 0;
-        height: 46px;
-        padding: 0 min(32px, 8%);
-        background: url("../images/figwright/header-background-mobile.svg") center / 100% 100%
-            no-repeat;
+        height: 51px;
+        padding: 0 22px 0 20px;
+        background:
+            linear-gradient(#f7feff, #f7feff) left / 32px 100% no-repeat,
+            linear-gradient(#f7feff, #f7feff) right / 32px 100% no-repeat,
+            url("../images/relay/header-mobile.svg") center / 100% 100% no-repeat;
     }
     .header__actions:where(.ski-factory-2027, .ski-factory-2027 *, [data-ski-page], [data-ski-page] *) {
         display: none;
     }
     .header__brand:where(.ski-factory-2027, .ski-factory-2027 *, [data-ski-page], [data-ski-page] *) {
-        align-self: center;
-        width: 65.446px;
-        margin-right: auto;
+        align-self: flex-start;
+        width: 66px;
+        margin-block-start: 10px;
+        margin-inline-end: auto;
+    }
+    .header .header__logo--mobile .header__logo-mark {
+        fill: #20dbfe;
     }
     .header__contact:where(.ski-factory-2027, .ski-factory-2027 *, [data-ski-page], [data-ski-page] *) {
         gap: 8px;
@@ -3503,17 +3487,29 @@ dialog:where(.ski-factory-2027, .ski-factory-2027 *, [data-ski-page], [data-ski-
     .header__phone-icon:where(.ski-factory-2027, .ski-factory-2027 *, [data-ski-page], [data-ski-page] *) {
         width: 31px;
     }
+    .header__phone-icon:where(.ski-factory-2027, .ski-factory-2027 *, [data-ski-page], [data-ski-page] *) circle {
+        r: 12.1613px;
+        stroke-width: 1.6774px;
+    }
     .header__social:where(.ski-factory-2027, .ski-factory-2027 *, [data-ski-page], [data-ski-page] *) {
         display: none;
     }
     .header__menu-toggle:where(.ski-factory-2027, .ski-factory-2027 *, [data-ski-page], [data-ski-page] *) {
         flex-basis: 31px;
         width: 31px;
-        color: var(--navy);
+        border-width: 2px;
+    }
+    .header__phone:where(.ski-factory-2027, .ski-factory-2027 *, [data-ski-page], [data-ski-page] *),
+    .header__menu-toggle:where(.ski-factory-2027, .ski-factory-2027 *, [data-ski-page], [data-ski-page] *) {
+        color: #081a3e;
     }
     .header__menu-lines:where(.ski-factory-2027, .ski-factory-2027 *, [data-ski-page], [data-ski-page] *) {
-        width: 16.24px;
-        gap: 3px;
+        gap: 1.69px;
+        width: 18.24px;
+    }
+    .header__menu-line:where(.ski-factory-2027, .ski-factory-2027 *, [data-ski-page], [data-ski-page] *) {
+        height: 2px;
+        border-radius: 1px;
     }
 
     /* Mobile — Hero Slider */
@@ -3814,7 +3810,7 @@ dialog:where(.ski-factory-2027, .ski-factory-2027 *, [data-ski-page], [data-ski-
     line-height: 20px;
     transition: background-color 200ms ease;
 }
-.burger-menu__link--race:where(.ski-factory-2027, .ski-factory-2027 *, [data-ski-page], [data-ski-page] *) {
+:is(.burger-menu__link--race, .burger-menu__link--camp):where(.ski-factory-2027, .ski-factory-2027 *, [data-ski-page], [data-ski-page] *) {
     color: #20dbfe;
     font-weight: 800;
 }
@@ -3873,9 +3869,6 @@ dialog:where(.ski-factory-2027, .ski-factory-2027 *, [data-ski-page], [data-ski-
     width: 100%;
     height: 100%;
     max-height: none;
-}
-.burger-menu__social-link:focus-visible:where(.ski-factory-2027, .ski-factory-2027 *, [data-ski-page], [data-ski-page] *) {
-    color: var(--hover-cyan);
 }
 .burger-menu__social-link:active:where(.ski-factory-2027, .ski-factory-2027 *, [data-ski-page], [data-ski-page] *) {
     opacity: 0.5;
@@ -3937,7 +3930,6 @@ dialog:where(.ski-factory-2027, .ski-factory-2027 *, [data-ski-page], [data-ski-
         display: flex;
         flex-direction: column;
         align-items: center;
-        margin-top: 0;
         padding: 12px 0 0;
     }
     .burger-menu__home:where(.ski-factory-2027, .ski-factory-2027 *, [data-ski-page], [data-ski-page] *) {
@@ -3968,12 +3960,9 @@ dialog:where(.ski-factory-2027, .ski-factory-2027 *, [data-ski-page], [data-ski-
     }
 }
 
-/* Burger Menu — link focus and close feedback */
+/* Burger Menu — link focus */
 .burger-menu__link:focus-visible:where(.ski-factory-2027, .ski-factory-2027 *, [data-ski-page], [data-ski-page] *) {
     background-color: var(--menu-link-highlight);
-}
-.burger-menu__close:focus-visible:where(.ski-factory-2027, .ski-factory-2027 *, [data-ski-page], [data-ski-page] *) {
-    outline: 2px solid currentColor;
 }
 .burger-menu__close:where(.ski-factory-2027, .ski-factory-2027 *, [data-ski-page], [data-ski-page] *) {
     display: grid;
@@ -4180,8 +4169,7 @@ dialog:where(.ski-factory-2027, .ski-factory-2027 *, [data-ski-page], [data-ski-
 
 .footer__link:focus-visible:where(.ski-factory-2027, .ski-factory-2027 *, [data-ski-page], [data-ski-page] *),
 .footer-contact__link:focus-visible:where(.ski-factory-2027, .ski-factory-2027 *, [data-ski-page], [data-ski-page] *),
-.footer-inquiry__link:focus-visible:where(.ski-factory-2027, .ski-factory-2027 *, [data-ski-page], [data-ski-page] *),
-.footer-social__link:focus-visible:where(.ski-factory-2027, .ski-factory-2027 *, [data-ski-page], [data-ski-page] *) {
+.footer-inquiry__link:focus-visible:where(.ski-factory-2027, .ski-factory-2027 *, [data-ski-page], [data-ski-page] *) {
     color: var(--hover-cyan);
     outline-offset: 4px;
 }
@@ -4453,10 +4441,7 @@ dialog:where(.ski-factory-2027, .ski-factory-2027 *, [data-ski-page], [data-ski-
         background: transparent;
     }
 
-    .sliding-footer__brand:focus-visible:where(.ski-factory-2027, .ski-factory-2027 *, [data-ski-page], [data-ski-page] *),
-    .sliding-footer__pill:focus-visible:where(.ski-factory-2027, .ski-factory-2027 *, [data-ski-page], [data-ski-page] *),
-    .sliding-footer__social-link:focus-visible:where(.ski-factory-2027, .ski-factory-2027 *, [data-ski-page], [data-ski-page] *),
-    .sliding-footer__menu-toggle:focus-visible:where(.ski-factory-2027, .ski-factory-2027 *, [data-ski-page], [data-ski-page] *) {
+    .sliding-footer__brand:focus-visible:where(.ski-factory-2027, .ski-factory-2027 *, [data-ski-page], [data-ski-page] *) {
         outline: 2px solid #fff;
         outline-offset: 3px;
     }
@@ -4543,30 +4528,23 @@ main:where(.ski-factory-2027, .ski-factory-2027 *, [data-ski-page], [data-ski-pa
     position: relative;
     overflow: hidden;
 }
-.route-stats:where(.ski-factory-2027, .ski-factory-2027 *, [data-ski-page], [data-ski-page] *)::before {
-    content: "";
-    position: absolute;
-    pointer-events: none;
-    background-repeat: no-repeat;
-    background-size: 100% 100%;
-    left: 0;
-    background-image: url("../images/section9/track-notch-left.svg");
-}
-.route-stats:where(.ski-factory-2027, .ski-factory-2027 *, [data-ski-page], [data-ski-page] *)::after {
-    content: "";
-    position: absolute;
-    pointer-events: none;
-    background-repeat: no-repeat;
-    background-size: 100% 100%;
-    right: -1px;
-    background-image: url("../images/section9/track-notch-right.svg");
-}
 .route-stats:where(.ski-factory-2027, .ski-factory-2027 *, [data-ski-page], [data-ski-page] *)::before,
 .route-stats:where(.ski-factory-2027, .ski-factory-2027 *, [data-ski-page], [data-ski-page] *)::after {
-    top: 50%;
-    width: 14.475px;
+    content: "";
+    position: absolute;
+    pointer-events: none;
+    top: calc(50% + 0.045px);
+    width: 22.477px;
     height: 90.394px;
+    background: url("../images/section9/track-notches.svg") left center / auto 100% no-repeat;
     transform: translateY(-50%);
+}
+.route-stats:where(.ski-factory-2027, .ski-factory-2027 *, [data-ski-page], [data-ski-page] *)::before {
+    left: -8px;
+}
+.route-stats:where(.ski-factory-2027, .ski-factory-2027 *, [data-ski-page], [data-ski-page] *)::after {
+    right: -8.477px;
+    background-position: right center;
 }
 
 /* Start Number Accordion */
@@ -4654,42 +4632,23 @@ main:where(.ski-factory-2027, .ski-factory-2027 *, [data-ski-page], [data-ski-pa
     /* Mobile — Tracks */
     .route-stats:where(.ski-factory-2027, .ski-factory-2027 *, [data-ski-page], [data-ski-page] *)::before,
     .route-stats:where(.ski-factory-2027, .ski-factory-2027 *, [data-ski-page], [data-ski-page] *)::after {
-        width: 9.097px;
-        height: 48px;
+        top: calc(50% + 0.434px);
+        width: 18px;
+        height: 73px;
+        background-image: url("../images/section9/track-notch-mobile.svg");
     }
     .route-stats:where(.ski-factory-2027, .ski-factory-2027 *, [data-ski-page], [data-ski-page] *)::before {
-        background-image: url("../images/section9/track-notch-left-mobile.svg");
+        left: -7px;
     }
     .route-stats:where(.ski-factory-2027, .ski-factory-2027 *, [data-ski-page], [data-ski-page] *)::after {
-        background-image: url("../images/section9/track-notch-right-mobile.svg");
+        right: -7px;
+        transform: translateY(-50%) rotate(180deg);
     }
 
     /* Mobile — Start Number Accordion */
     .information-panel:where(.ski-factory-2027, .ski-factory-2027 *, [data-ski-page], [data-ski-page] *)::before,
     .information-panel:where(.ski-factory-2027, .ski-factory-2027 *, [data-ski-page], [data-ski-page] *)::after {
         content: none;
-    }
-
-    /* Mobile — Teams */
-    .team-grid__article--secondary:where(.ski-factory-2027, .ski-factory-2027 *, [data-ski-page], [data-ski-page] *) {
-        position: relative;
-    }
-    .team-grid__article--secondary:where(.ski-factory-2027, .ski-factory-2027 *, [data-ski-page], [data-ski-page] *)::before {
-        content: "";
-        position: absolute;
-        z-index: -1;
-        top: -157.782px;
-        left: 50%;
-        width: 320px;
-        height: 269.816px;
-        transform: translateX(-50%);
-        background: url("../images/section9/schedule-bottom-decoration-mobile.svg") center / 100% 100%
-            no-repeat;
-        pointer-events: none;
-    }
-    .teams:where(.ski-factory-2027, .ski-factory-2027 *, [data-ski-page], [data-ski-page] *) {
-        isolation: isolate;
-        overflow: clip;
     }
 }
 
@@ -4871,9 +4830,7 @@ main:where(.ski-factory-2027, .ski-factory-2027 *, [data-ski-page], [data-ski-pa
     pointer-events: auto;
 }
 
-.hero-stages__current:where(.ski-factory-home, .ski-factory-home *, [data-ski-page="home"], [data-ski-page="home"] *),
-.hero-stages__button:focus-visible:where(.ski-factory-home, .ski-factory-home *, [data-ski-page="home"], [data-ski-page="home"] *),
-.hero-stages__current:focus-visible:where(.ski-factory-home, .ski-factory-home *, [data-ski-page="home"], [data-ski-page="home"] *) {
+.hero-stages__current:where(.ski-factory-home, .ski-factory-home *, [data-ski-page="home"], [data-ski-page="home"] *) {
     opacity: 1;
 }
 
@@ -4882,11 +4839,6 @@ main:where(.ski-factory-2027, .ski-factory-2027 *, [data-ski-page], [data-ski-pa
     .hero-stages__button:enabled:hover:where(.ski-factory-home, .ski-factory-home *, [data-ski-page="home"], [data-ski-page="home"] *) {
         opacity: 1;
     }
-}
-
-.hero-stages__button:focus-visible:where(.ski-factory-home, .ski-factory-home *, [data-ski-page="home"], [data-ski-page="home"] *) {
-    outline: 2px solid var(--white);
-    outline-offset: 2px;
 }
 
 .hero-stages__button:disabled:where(.ski-factory-home, .ski-factory-home *, [data-ski-page="home"], [data-ski-page="home"] *) {
@@ -4917,15 +4869,10 @@ main:where(.ski-factory-2027, .ski-factory-2027 *, [data-ski-page], [data-ski-pa
 }
 
 @media (width < 768px) {
-    /* Mobile — Home Header */
-    .header--home:where(.ski-factory-home, .ski-factory-home *, [data-ski-page="home"], [data-ski-page="home"] *) {
-        padding-inline: min(32px, 10%);
-    }
-
     .hero__park-mark:where(.ski-factory-home, .ski-factory-home *, [data-ski-page="home"], [data-ski-page="home"] *) {
         position: absolute;
         z-index: 5;
-        inset-block-start: 36px;
+        inset-block-start: 51px;
         inset-inline-start: 50%;
         display: block;
         width: 79.334px;
@@ -5092,15 +5039,13 @@ main:where(.ski-factory-2027, .ski-factory-2027 *, [data-ski-page], [data-ski-pa
 }
 
 @media (width < 768px) {
-    /* Mobile — Relay Header and Hero */
-    :is(.hero--relay, .hero--spring):where(:not(.hero--home)) {
-        border-radius: 20px;
+    /* Mobile — Hero Bottom Corners */
+    :is(.hero--home, .hero--relay, .hero--spring) {
+        border-radius: 0 0 20px 20px;
     }
 
-    :is(.hero--relay, .hero--spring):where(:not(.hero--home)) .header {
-        height: 51px;
-        padding-inline: 20px 22px;
-        background-image: url("../images/relay/header-mobile.svg");
+    .hero--spring .hero__park-mark {
+        display: none;
     }
 
     :is(.hero-slider__content--relay, .hero-slider__content--event):where(.ski-factory-2027 *, [data-ski-page] *) {
@@ -5173,11 +5118,7 @@ main:where(.ski-factory-2027, .ski-factory-2027 *, [data-ski-page], [data-ski-pa
     }
 }
 
-/* Relay — Organizers and Video */
-:is(.page__body--stage2, .page__body--stage3) .organizers {
-    border-radius: 42px;
-}
-
+/* Relay and Spring Race — Video */
 :is(.page__body--stage2, .page__body--stage3) .video {
     grid-template-columns: minmax(0, 1fr);
     max-width: 1136px;
@@ -5458,11 +5399,6 @@ main:where(.ski-factory-2027, .ski-factory-2027 *, [data-ski-page], [data-ski-pa
     }
 }
 
-/* Relay — Photos */
-:is(.page__body--stage2, .page__body--stage3) .race-photos__button {
-    border-radius: 42px;
-}
-
 /* Relay — Partners */
 :is(.page__body--stage1, .page__body--stage2, .page__body--stage3) .partners__title {
     margin-bottom: 36px;
@@ -5539,40 +5475,8 @@ main:where(.ski-factory-2027, .ski-factory-2027 *, [data-ski-page], [data-ski-pa
 @media (width < 768px) {
     /* Mobile — Relay Intro, Organizers and Video */
     :is(.page__body--stage2, .page__body--stage3) .intro__title,
-    :is(.page__body--stage2, .page__body--stage3) .benefits__title,
-    :is(.page__body--stage2, .page__body--stage3) .teams__title {
+    :is(.page__body--stage2, .page__body--stage3) .benefits__title {
         max-width: 335px;
-    }
-
-    :is(.page__body--stage2, .page__body--stage3) .organizers {
-        flex-direction: row;
-        padding: 23px 16px;
-        gap: 10px;
-        border-radius: 16px;
-    }
-
-    :is(.page__body--stage2, .page__body--stage3) .organizers__group {
-        gap: 15px;
-        width: min(40%, 121px);
-        line-height: 0;
-    }
-
-    :is(.page__body--stage2, .page__body--stage3) .organizers__link {
-        width: 100%;
-    }
-
-    :is(.page__body--stage2, .page__body--stage3) .organizers__image {
-        max-width: 100%;
-        width: 121px;
-    }
-
-    :is(.page__body--stage2, .page__body--stage3) .organizers__image--secondary {
-        width: 113px;
-        height: 32px;
-    }
-
-    :is(.page__body--stage2, .page__body--stage3) .organizers__image:not(.organizers__image--secondary) {
-        height: 33px;
     }
 
     :is(.page__body--stage2, .page__body--stage3) .video {
@@ -5586,15 +5490,15 @@ main:where(.ski-factory-2027, .ski-factory-2027 *, [data-ski-page], [data-ski-pa
         line-height: 30px;
     }
 
-    :is(.page__body--stage2, .page__body--stage3) .video-cover {
+    .page__body .video-cover {
         border-radius: 16px;
     }
 
-    :is(.page__body--stage2, .page__body--stage3) .video-play {
+    .page__body .video-play {
         width: 50px;
     }
 
-    :is(.page__body--stage2, .page__body--stage3) .video-play__image {
+    .page__body .video-play__image {
         width: 19px;
         height: 22px;
     }
@@ -5629,20 +5533,13 @@ main:where(.ski-factory-2027, .ski-factory-2027 *, [data-ski-page], [data-ski-pa
         border-radius: 14px;
     }
 
-    :is(.page__body--stage2, .page__body--stage3) .route-stats {
-        min-height: 101px;
-        border-radius: 16px;
-    }
-
     /* Mobile — Relay Prices */
     :is(.page__body--stage2, .page__body--stage3) .price-artwork {
         background-image: url("../images/relay/prices-mobile.webp"), url("../images/relay/prices-mobile.svg");
     }
 
     :is(.page__body--stage2, .page__body--stage3) .price-artwork::before,
-    :is(.page__body--stage2, .page__body--stage3) .price-artwork::after,
-    :is(.page__body--stage2, .page__body--stage3) .schedule-art::after,
-    :is(.page__body--stage2, .page__body--stage3) .team-grid__article--secondary::before {
+    :is(.page__body--stage2, .page__body--stage3) .price-artwork::after {
         content: none;
     }
 
@@ -5688,70 +5585,21 @@ main:where(.ski-factory-2027, .ski-factory-2027 *, [data-ski-page], [data-ski-pa
         margin-top: 20px;
     }
 
-    /* Mobile — Relay Teams */
-    :is(.page__body--stage2, .page__body--stage3) .teams__title-break {
-        display: none;
-    }
-
-    :is(.page__body--stage2, .page__body--stage3) .team-grid {
-        width: min(calc(100% - 40px), 334px);
-        row-gap: 40px;
-    }
-
-    :is(.page__body--stage2, .page__body--stage3) .team-description {
-        margin-bottom: 0;
-    }
-
+    /* Mobile — Teams */
     :is(.page__body--stage2, .page__body--stage3) .team-description__paragraph {
         margin-top: 6px;
     }
 
-    :is(.page__body--stage2, .page__body--stage3) .team-grid__link {
-        margin: 20px 0 10px;
-    }
-
-    :is(.page__body--stage2, .page__body--stage3) .team-lead {
-        max-width: 316px;
-    }
-
-    :is(.page__body--stage2, .page__body--stage3) .team-grid__image--mobile {
-        height: 46px;
-    }
-
-    :is(.page__body--stage2, .page__body--stage3) .team-grid__note {
+    .page__body .team-grid__note {
         min-height: 0;
         padding-inline: 12px;
     }
 
-    /* Mobile — Relay Schedule */
-    :is(.page__body--stage2, .page__body--stage3) .schedule {
-        clip-path: none;
-        background: none;
-        padding-block: 20px 50px;
-    }
-
-    :is(.page__body--stage2, .page__body--stage3) .schedule-art {
-        background-image: url("../images/relay/starts-mobile.webp"), url("../images/relay/starts-mobile.svg");
-    }
-
-    :is(.page__body--stage2, .page__body--stage3) .schedule__title {
-        margin-bottom: 28px;
-        text-align: end;
-    }
-
-    :is(.page__body--stage2, .page__body--stage3) .schedule__rows {
-        gap: 14px;
-    }
-
-    :is(.page__body--stage2, .page__body--stage3) .schedule__row {
-        min-height: 51px;
-        padding-bottom: 14px;
-    }
-
-    :is(.page__body--stage2, .page__body--stage3) .schedule__row--closing {
-        border: 0;
-        min-height: 36px;
-        padding: 0;
+    /* Mobile — Schedule Artwork */
+    .page__body .schedule-art {
+        background:
+            url("../images/relay/starts-mobile.webp") center / 100% 100% no-repeat,
+            url("../images/relay/starts-mobile.svg") center / 100% 100% no-repeat;
     }
 
     /* Mobile — Relay Location, Photos and Partners */
@@ -5794,14 +5642,6 @@ main:where(.ski-factory-2027, .ski-factory-2027 *, [data-ski-page], [data-ski-pa
 
     :is(.page__body--stage1, .page__body--stage2, .page__body--stage3) .partner-race {
         width: min(60px, 85%);
-    }
-
-    :is(.page__body--stage2, .page__body--stage3) .photos__title {
-        margin-bottom: 20px;
-    }
-
-    :is(.page__body--stage2, .page__body--stage3) .race-photos__button {
-        border-radius: 16px;
     }
 
     :is(.page__body--stage1, .page__body--stage2, .page__body--stage3) .partners {
@@ -6156,7 +5996,7 @@ main:where(.ski-factory-2027, .ski-factory-2027 *, [data-ski-page], [data-ski-pa
     right: 0;
 }
 
-.photos--slider .photos__arrow:is(:hover, :focus-visible) {
+.photos--slider .photos__arrow:hover {
     color: #0074cb;
 }
 

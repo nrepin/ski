@@ -891,6 +891,14 @@ function openGallery(index, opener) {
             a11y: { enabled: true, slideLabelMessage: "Миниатюра фотографии" },
         });
     thumbnailSlider = createThumbnailSlider(index);
+    const fitActivePhoto = () => {
+        if (gallerySlider?.el !== main || gallerySlider.animating) return;
+        const image = gallerySlider.slides[gallerySlider.activeIndex]?.querySelector(".gallery__image");
+        if (!image?.naturalWidth || !image.naturalHeight) return;
+        stage.style.setProperty("--gallery-natural-width", image.naturalWidth + "px");
+        stage.style.setProperty("--gallery-photo-ratio", image.naturalWidth / image.naturalHeight);
+    };
+    main.addEventListener("load", fitActivePhoto, true);
     const sync = () => {
         const i = gallerySlider.realIndex % galleryPhotos.length;
         status.textContent =
@@ -931,9 +939,11 @@ function openGallery(index, opener) {
             slideChange: () => {
                 if (gallerySlider) sync();
             },
+            transitionEnd: fitActivePhoto,
         },
     });
     sync();
+    fitActivePhoto();
     galleryResizeObserver = new ResizeObserver(() => {
         const width = desktopViewport.matches ? 145.694 : 78.984;
         const minimum = 2 * (Math.ceil(thumbs.clientWidth / width) + 2);
@@ -973,27 +983,34 @@ function slideToLogicalPhoto(slider, index) {
     slider.slideToLoop(closest);
 }
 
-// Races without a combined map start on the first distance.
 const routeButtons = Array.from(document.querySelectorAll("[data-route]"));
-const routeOverview = document.querySelector("#routes-overview");
-const routeTemplate = routeOverview ?? document.querySelector("#route-panel-0");
-routeButtons.forEach((button, index) => {
-    if (!routeOverview && index === 0) return;
+const routeTemplate = document.querySelector("#route-panel-0");
+let routeOverview;
+const { overviewMap, overviewAlt } = document.querySelector("#routes")?.dataset ?? {};
+if (routeTemplate && overviewMap) {
+    routeOverview = routeTemplate.cloneNode(true);
+    routeOverview.id = "routes-overview";
+    routeOverview.removeAttribute("role");
+    routeOverview.removeAttribute("aria-labelledby");
+    routeOverview.removeAttribute("tabindex");
+    routeOverview.hidden = true;
+    const image = routeOverview.querySelector(".map-preview__image");
+    image.src = overviewMap;
+    image.alt = overviewAlt;
+    routeTemplate.before(routeOverview);
+}
+routeButtons.slice(1).forEach((button) => {
     const panel = routeTemplate.cloneNode(true);
     panel.id = button.getAttribute("aria-controls");
-    panel.setAttribute("role", "tabpanel");
     panel.setAttribute("aria-labelledby", button.id);
-    panel.tabIndex = 0;
     panel.hidden = true;
     const { route, routeMap, routeDescription, routeLaps, routeTurns, routeDifficulty } = button.dataset;
-    if (index !== 0) {
-        panel.querySelector(".routes__text").textContent = routeDescription.trim();
-        panel.querySelector(".stats-icon__em").textContent = `×${routeLaps}`;
-        panel.querySelector(".route-stats__emphasis--laps").textContent =
-            `${routeLaps} ${routeLaps === "1" ? "круг" : Number(routeLaps) < 5 ? "круга" : "кругов"}`;
-        panel.querySelector(".route-stats__emphasis--turns").textContent = routeTurns;
-        panel.querySelector(".route-stats__emphasis--difficulty").textContent = routeDifficulty;
-    }
+    panel.querySelector(".routes__text").textContent = routeDescription.trim();
+    panel.querySelector(".stats-icon__em").textContent = `×${routeLaps}`;
+    panel.querySelector(".route-stats__emphasis--laps").textContent =
+        `${routeLaps} ${routeLaps === "1" ? "круг" : Number(routeLaps) < 5 ? "круга" : "кругов"}`;
+    panel.querySelector(".route-stats__emphasis--turns").textContent = routeTurns;
+    panel.querySelector(".route-stats__emphasis--difficulty").textContent = routeDifficulty;
     const image = panel.querySelector(".map-preview__image");
     image.src = routeMap;
     image.alt = `Схема трассы на ${route}`;
@@ -1110,14 +1127,14 @@ function initializePhotoCarousel(section, viewer) {
     const originals = Array.from(cycle.children);
     const previous = section.querySelector(".photos__arrow--prev");
     const next = section.querySelector(".photos__arrow--next");
-    const desktop = matchMedia("(width >= 768px)");
     const reducedMotion = matchMedia("(prefers-reduced-motion: reduce)");
     const desktopGap = parseFloat(getComputedStyle(track).getPropertyValue("--photo-desktop-gap"));
     const mobileGap = 10;
     let slider;
-    let isVisible = false;
     let isCardHovered = false;
+    let isTouching = false;
     let autoplayTimer;
+    let hasAdvancedAutomatically = false;
 
     function prepareSlide(slide) {
         const image = slide.querySelector(".race-photos__image");
@@ -1151,13 +1168,17 @@ function initializePhotoCarousel(section, viewer) {
     }
 
     function updateAutoplay() {
-        clearInterval(autoplayTimer);
-        const playing = slider && desktop.matches && !reducedMotion.matches && isVisible && !isCardHovered &&
+        clearTimeout(autoplayTimer);
+        const playing = slider && !reducedMotion.matches && !isCardHovered && !isTouching &&
             !document.hidden && !viewer.open && !section.querySelector(":focus-visible");
         cycle.setAttribute("aria-live", playing ? "off" : "polite");
         if (!playing) return;
 
-        autoplayTimer = setInterval(() => slider.slideNext(1100), 2500);
+        autoplayTimer = setTimeout(() => {
+            hasAdvancedAutomatically = true;
+            slider.slideNext(1100);
+            updateAutoplay();
+        }, hasAdvancedAutomatically ? 2500 : 0);
     }
 
     function updateCardHover(event) {
@@ -1186,6 +1207,7 @@ function initializePhotoCarousel(section, viewer) {
         }
 
         slider?.destroy();
+        isTouching = false;
         while (cycle.children.length < requiredSlides) {
             originals.forEach((original) => {
                 const copy = original.cloneNode(true);
@@ -1221,8 +1243,14 @@ function initializePhotoCarousel(section, viewer) {
             on: { transitionEnd: syncTabStops },
         });
         syncTabStops(slider);
-        slider.on("touchEnd", updateAutoplay);
-        slider.on("touchStart", () => clearInterval(autoplayTimer));
+        slider.on("touchStart", () => {
+            isTouching = true;
+            updateAutoplay();
+        });
+        slider.on("touchEnd", () => {
+            isTouching = false;
+            updateAutoplay();
+        });
         previous.hidden = next.hidden = false;
         updateAutoplay();
     }
@@ -1234,16 +1262,11 @@ function initializePhotoCarousel(section, viewer) {
     section.addEventListener("click", updateAutoplay);
     viewer.addEventListener("close", updateAutoplay);
     document.addEventListener("visibilitychange", updateAutoplay);
-    desktop.addEventListener("change", updateAutoplay);
     reducedMotion.addEventListener("change", () => {
         if (!slider) return;
         slider.params.speed = reducedMotion.matches ? 0 : 350;
         updateAutoplay();
     });
-    new IntersectionObserver(([entry]) => {
-        isVisible = entry.isIntersecting;
-        updateAutoplay();
-    }).observe(track);
     resizeCarousel();
     new ResizeObserver(resizeCarousel).observe(track);
 }
