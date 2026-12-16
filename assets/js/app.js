@@ -993,7 +993,7 @@ if (routeTemplate && overviewMap) {
     routeOverview.removeAttribute("role");
     routeOverview.removeAttribute("aria-labelledby");
     routeOverview.removeAttribute("tabindex");
-    routeOverview.hidden = true;
+    routeOverview.inert = true;
     const image = routeOverview.querySelector(".map-preview__image");
     image.src = overviewMap;
     image.alt = overviewAlt;
@@ -1003,7 +1003,7 @@ routeButtons.slice(1).forEach((button) => {
     const panel = routeTemplate.cloneNode(true);
     panel.id = button.getAttribute("aria-controls");
     panel.setAttribute("aria-labelledby", button.id);
-    panel.hidden = true;
+    panel.inert = true;
     const { route, routeMap, routeDescription, routeLaps, routeTurns, routeDifficulty } = button.dataset;
     panel.querySelector(".routes__text").textContent = routeDescription.trim();
     panel.querySelector(".stats-icon__em").textContent = `×${routeLaps}`;
@@ -1016,36 +1016,51 @@ routeButtons.slice(1).forEach((button) => {
     image.alt = `Схема трассы на ${route}`;
     routeTemplate.parentElement.append(panel);
 });
+let shownRouteMap = routeTemplate?.querySelector(".map-preview");
 let routeMapAnimation;
-let routeMapVersion = 0;
 async function revealRouteMap(panel) {
-    const version = ++routeMapVersion;
     routeMapAnimation?.cancel();
-    if (matchMedia("(prefers-reduced-motion: reduce)").matches) return;
-    const image = panel.querySelector(".map-preview__image");
-    const animation = image.animate([{ opacity: 0 }, { opacity: 1 }], {
+    routeMapAnimation = null;
+    const nextMap = panel.querySelector(".map-preview");
+    const previousMap = shownRouteMap;
+    if (nextMap === previousMap || matchMedia("(prefers-reduced-motion: reduce)").matches) {
+        previousMap.classList.remove("map-preview--outgoing");
+        shownRouteMap = nextMap;
+        return;
+    }
+
+    // Keep the last map visible while the next image decodes.
+    previousMap.classList.add("map-preview--outgoing");
+    const animation = nextMap.animate([{ opacity: 0 }, { opacity: 1 }], {
         duration: 350,
         easing: "ease-out",
+        fill: "both",
     });
     routeMapAnimation = animation;
     animation.pause();
+    animation.currentTime = 0;
     try {
-        await image.decode?.();
+        await nextMap.querySelector(".map-preview__image").decode();
     } catch {
         // The error fallback must also become visible.
     }
-    if (version !== routeMapVersion || panel.hidden) return;
-    animation.onfinish = () => animation.cancel();
+    if (routeMapAnimation !== animation) return;
+    animation.onfinish = () => {
+        previousMap.classList.remove("map-preview--outgoing");
+        shownRouteMap = nextMap;
+        routeMapAnimation = null;
+        animation.cancel();
+    };
     animation.play();
 }
 function selectRoute(button, reset = false) {
     if (!reset && button.getAttribute("aria-selected") === "true") return;
-    if (routeOverview) routeOverview.hidden = !reset;
+    if (routeOverview) routeOverview.inert = !reset;
     routeButtons.forEach((tab) => {
         const selected = !reset && tab === button;
         tab.setAttribute("aria-selected", String(selected));
         tab.tabIndex = tab === button ? 0 : -1;
-        document.getElementById(tab.getAttribute("aria-controls")).hidden = !selected;
+        document.getElementById(tab.getAttribute("aria-controls")).inert = !selected;
     });
     const panel = reset ? routeOverview : document.getElementById(button.getAttribute("aria-controls"));
     revealRouteMap(panel);
